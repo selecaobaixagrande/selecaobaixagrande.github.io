@@ -1,3 +1,4 @@
+@import url('bluec-animations.css?v=20261205');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap');
 :root{--vermelho:#b5121b;--vermelho2:#ed2733;--bg:#070708;--surface:#0d0f11;--card:#121417;--line:#262a2f;--muted:#92979f;--white:#f7f7f8;--max:1180px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 85% 0,rgba(181,18,27,.10),transparent 28%),radial-gradient(circle at 8% 50%,rgba(181,18,27,.045),transparent 25%);z-index:-1}a{text-decoration:none;color:inherit}button{font:inherit}
