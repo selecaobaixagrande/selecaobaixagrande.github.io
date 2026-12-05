@@ -1,0 +1,43 @@
+/* Identidade visual e movimentos inspirados no site Bluec — adaptados à Seleção de Baixa Grande */
+:root{--bg:#08090d;--blue:#0754a6;--blue2:#1677d2;--red:#c91528;--red2:#f12d43;--gold:#e7edf5;--motion:cubic-bezier(.2,.75,.2,1)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background-color:#08090d}
+::selection{background:#c91528;color:#fff}
+#bg-progress{position:fixed;z-index:3000;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#0754a6,#f12d43,#fff);box-shadow:0 0 14px #c9152877;pointer-events:none}
+#bg-glow{position:fixed;z-index:1;left:0;top:0;width:420px;height:420px;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(22,119,210,.13),rgba(201,21,40,.07) 38%,transparent 68%);transition:opacity .35s}
+body.bg-has-pointer #bg-glow{opacity:1}
+#bg-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#bg-confetti{position:fixed;inset:0;width:100%;height:100%;z-index:2500;pointer-events:none}
+#bg-loader{position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#07080c;transition:opacity .55s var(--motion),visibility .55s}
+#bg-loader.done{opacity:0;visibility:hidden;pointer-events:none}
+#bg-loader img{width:100px;height:100px;object-fit:contain;filter:drop-shadow(0 0 24px #1677d277);animation:bgCrest 2s ease-in-out infinite}
+#bg-loader strong{font:800 13px/1.2 Inter,Arial,sans-serif;letter-spacing:3px;color:#fff;text-align:center}
+#bg-loader strong span{color:#f12d43}
+#bg-loader i{display:block;width:170px;height:3px;background:#242833;overflow:hidden;border-radius:8px}
+#bg-loader i:after{content:"";display:block;width:45%;height:100%;background:linear-gradient(90deg,#0754a6,#f12d43);animation:bgLoad 1.15s var(--motion) infinite}
+@keyframes bgLoad{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
+@keyframes bgCrest{50%{transform:translateY(-5px) scale(1.04);filter:drop-shadow(0 0 30px #1677d2aa)}}
+.bg-ticker{position:relative;z-index:3;overflow:hidden;border-block:1px solid #ffffff12;background:linear-gradient(90deg,#071a32,#101116 50%,#350b13);padding:11px 0;white-space:nowrap}
+.bg-ticker-track{display:flex;width:max-content;animation:bgTicker 32s linear infinite}
+.bg-ticker span{font:800 10px/1 Inter,Arial,sans-serif;letter-spacing:2px;color:#e9edf5;padding-right:30px}
+.bg-ticker b{color:#ff4055}
+@keyframes bgTicker{to{transform:translateX(-50%)}}
+.bg-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--motion),transform .7s var(--motion);transition-delay:var(--bg-delay,0s)}
+.bg-reveal.bg-in{opacity:1;transform:none}
+.bg-card{transform-style:preserve-3d;will-change:transform}
+header,.header{transition:background .35s,box-shadow .35s,backdrop-filter .35s}
+header.bg-scrolled,.header.bg-scrolled{box-shadow:0 12px 34px #0008;border-bottom-color:#1c4776;background-color:rgba(5,8,14,.96)}
+.card,.jogo,.social,.category-card,.quick,.news-home-card,.result-feature,.stat-home,.gender-selector-card{transition:transform .35s var(--motion),border-color .35s,box-shadow .35s}
+.card:hover,.quick:hover,.news-home-card:hover,.gender-selector-card:hover{border-color:#1769b5;box-shadow:0 20px 55px #061a35aa}
+button,.btn,.botao,.section-link,.category-content a{transition:transform .25s var(--motion),filter .25s,box-shadow .25s}
+button:hover,.btn:hover,.botao:hover,.section-link:hover,.category-content a:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.hero-kicker,.section-kicker,.titulo small,.category-number,.jogo-label,.quick small{color:#ff4055}
+.hero-title:after{background:linear-gradient(90deg,#0754a6,#f12d43)}
+.banner-pagina:after{border-color:#1769b544;box-shadow:0 0 100px #0754a622}
+.card:before{background:linear-gradient(90deg,transparent,#0754a6,#f12d43,transparent)}
+.destaque,.botao-vermelho,.btn,.hero-primary,.category-content a{background:linear-gradient(110deg,#0754a6,#c91528);border-color:#f12d43}
+.jogo:before{background:radial-gradient(circle at 50% 45%,#0754a633,transparent 48%)}
+nav a.ativo:after{background:#f12d43}
+@media(pointer:coarse){#bg-glow{width:300px;height:300px;background:radial-gradient(circle,rgba(22,119,210,.18),transparent 68%)}}
+@media(max-width:760px){.bg-ticker span{font-size:9px}.bg-reveal{transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.bg-reveal{opacity:1;transform:none}}
