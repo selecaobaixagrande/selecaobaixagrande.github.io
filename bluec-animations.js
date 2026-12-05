@@ -3,7 +3,7 @@ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const crest='1000001685.png';
 const $=(s,c=document)=>c.querySelector(s);
 const make=(tag,attrs={},parent=document.body)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e};
-if(!$('#bg-loader')){const l=make('div',{id:'bg-loader','aria-hidden':'true'});l.innerHTML='<img src="'+crest+'" alt=""><strong>SELEÇÃO DE <span>BAIXA GRANDE</span></strong><i></i>';}
+if(!$('#bg-loader')){const l=make('div',{id:'bg-loader','aria-hidden':'true'});l.innerHTML='<div class="bg-loader-stage"><span class="bg-loader-orbit bg-loader-orbit-a"></span><span class="bg-loader-orbit bg-loader-orbit-b"></span><span class="bg-loader-halo"></span><img src="'+crest+'" alt=""><span class="bg-loader-star">★</span></div><strong>SELEÇÃO DE <span>BAIXA GRANDE</span></strong><small>BAIXA GRANDE · BAHIA</small><i></i><em>PREPARANDO O SITE OFICIAL</em>';}
 if(!$('#bg-progress'))make('div',{id:'bg-progress','aria-hidden':'true'});
 if(!$('#bg-glow'))make('div',{id:'bg-glow','aria-hidden':'true'});
 if(!$('#bg-confetti'))make('canvas',{id:'bg-confetti','aria-hidden':'true'});
