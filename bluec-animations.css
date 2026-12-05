@@ -8,13 +8,32 @@ body{background-color:#08090d}
 body.bg-has-pointer #bg-glow{opacity:1}
 #bg-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #bg-confetti{position:fixed;inset:0;width:100%;height:100%;z-index:2500;pointer-events:none}
-#bg-loader{position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#07080c;transition:opacity .55s var(--motion),visibility .55s}
+#bg-loader{position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(7,84,166,.17) 0%,rgba(7,84,166,.055) 24%,transparent 48%),radial-gradient(ellipse at 50% 58%,rgba(201,21,40,.11),transparent 52%),#050609;transition:opacity .65s var(--motion),visibility .65s;isolation:isolate}
+#bg-loader:before,#bg-loader:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(255,255,255,.045);border-radius:50%;width:min(88vw,650px);aspect-ratio:1;animation:bgLoaderBreath 4s ease-in-out infinite}
+#bg-loader:after{width:min(110vw,820px);border-color:rgba(7,84,166,.10);animation-delay:-2s}
 #bg-loader.done{opacity:0;visibility:hidden;pointer-events:none}
-#bg-loader img{width:100px;height:100px;object-fit:contain;filter:drop-shadow(0 0 24px #1677d277);animation:bgCrest 2s ease-in-out infinite}
-#bg-loader strong{font:800 13px/1.2 Inter,Arial,sans-serif;letter-spacing:3px;color:#fff;text-align:center}
+.bg-loader-stage{position:relative;width:190px;height:190px;display:grid;place-items:center;isolation:isolate;animation:bgLoaderReveal 1s cubic-bezier(.2,.8,.2,1) both}
+#bg-loader img{position:relative;z-index:3;width:118px;height:118px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(22,119,210,.35)) drop-shadow(0 12px 25px #000b);animation:bgCrest 3.4s ease-in-out infinite}
+.bg-loader-halo{position:absolute;z-index:1;width:126px;height:126px;border-radius:50%;background:radial-gradient(circle,rgba(7,84,166,.3),rgba(201,21,40,.14) 48%,transparent 72%);filter:blur(10px);animation:bgLoaderHalo 3s ease-in-out infinite}
+.bg-loader-orbit{position:absolute;z-index:2;inset:13px;border:1px solid rgba(255,255,255,.13);border-radius:50%;transform:scaleY(.48) rotate(-22deg)}
+.bg-loader-orbit:before{content:"";position:absolute;top:12%;left:13%;width:6px;height:6px;border-radius:50%;background:#f12d43;box-shadow:0 0 12px #f12d43,0 0 25px #f12d4377}
+.bg-loader-orbit-a{border-color:rgba(241,45,67,.36);animation:bgLoaderOrbit 7s linear infinite}
+.bg-loader-orbit-b{inset:5px 29px;border-color:rgba(22,119,210,.48);transform:scaleY(.55) rotate(55deg);animation:bgLoaderOrbit 9s linear infinite reverse}
+.bg-loader-orbit-b:before{background:#4a9dff;box-shadow:0 0 12px #1677d2,0 0 25px #1677d277}
+.bg-loader-star{position:absolute;z-index:4;right:21px;top:28px;color:#f12d43;font-size:12px;text-shadow:0 0 12px #f12d43;animation:bgLoaderTwinkle 2s ease-in-out infinite}
+#bg-loader strong{position:relative;z-index:2;font:900 clamp(12px,2.5vw,16px)/1.2 Inter,Arial,sans-serif;letter-spacing:clamp(2px,.65vw,4px);color:#f7f8fb;text-align:center;margin-top:2px;animation:bgLoaderText .8s .25s both}
 #bg-loader strong span{color:#f12d43}
-#bg-loader i{display:block;width:170px;height:3px;background:#242833;overflow:hidden;border-radius:8px}
-#bg-loader i:after{content:"";display:block;width:45%;height:100%;background:linear-gradient(90deg,#0754a6,#f12d43);animation:bgLoad 1.15s var(--motion) infinite}
+#bg-loader small{position:relative;z-index:2;color:#8d9aaa;font:700 9px/1 Inter,Arial,sans-serif;letter-spacing:3px;margin-top:2px;animation:bgLoaderText .8s .38s both}
+#bg-loader i{position:relative;z-index:2;display:block;width:min(44vw,360px);height:5px;background:linear-gradient(90deg,#151b26,#252a35);overflow:hidden;border-radius:10px;margin-top:26px;box-shadow:0 0 0 1px #ffffff08,0 5px 22px #0008}
+#bg-loader i:after{content:"";display:block;width:34%;height:100%;border-radius:10px;background:linear-gradient(90deg,#0754a6,#1677d2 48%,#f12d43);box-shadow:0 0 14px #1677d2aa;animation:bgLoad 1.35s var(--motion) infinite}
+#bg-loader em{position:relative;z-index:2;color:#626d7d;font:700 8px/1 Inter,Arial,sans-serif;letter-spacing:2.4px;font-style:normal;margin-top:0;animation:bgLoaderText .8s .5s both}
+@keyframes bgLoaderOrbit{to{rotate:360deg}}
+@keyframes bgLoaderHalo{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes bgLoaderBreath{0%,100%{transform:scale(.96);opacity:.55}50%{transform:scale(1.04);opacity:1}}
+@keyframes bgLoaderTwinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes bgLoaderReveal{from{opacity:0;transform:translateY(12px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bgLoaderText{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.bg-loader-stage{width:166px;height:166px}#bg-loader img{width:106px;height:106px}.bg-loader-orbit{inset:9px}.bg-loader-orbit-b{inset:4px 25px}#bg-loader i{margin-top:24px}}
 @keyframes bgLoad{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
 @keyframes bgCrest{50%{transform:translateY(-5px) scale(1.04);filter:drop-shadow(0 0 30px #1677d2aa)}}
 .bg-ticker{position:relative;z-index:3;overflow:hidden;border-block:1px solid #ffffff12;background:linear-gradient(90deg,#071a32,#101116 50%,#350b13);padding:11px 0;white-space:nowrap}
