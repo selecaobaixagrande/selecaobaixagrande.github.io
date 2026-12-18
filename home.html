@@ -150,6 +150,20 @@ body:after{content:"";position:fixed;inset:0;z-index:2900;pointer-events:none;op
  .fg{grid-template-columns:1fr}.pm-top{right:12px;bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){.ld,.pm-aurora,.pm-cu{display:none}body:after{display:none}*,*:before,*:after{animation:none!important;transition:none!important}.big i{transform:none}.lead,.cta{opacity:1}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* ===== MENU NOVO ===== */
+@media(max-width:1320px){
+body .mb{display:block!important;position:relative;z-index:70}
+body nav{position:fixed!important;inset:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:8px!important;padding:96px 22px 40px!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;z-index:65;counter-reset:n;transform:translateY(-100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);background:radial-gradient(60% 40% at 92% 0,rgba(212,17,46,.38),transparent 70%),radial-gradient(60% 40% at 0 100%,rgba(23,71,201,.38),transparent 70%),rgba(5,6,10,.98)!important}
+body nav.open{transform:none!important}
+body nav a{display:flex!important;align-items:center;gap:14px;padding:15px 18px!important;font:600 22px/1 Oswald,sans-serif!important;letter-spacing:.06em;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.04);opacity:1!important;counter-increment:n;transition:.25s}
+body nav a:before{content:counter(n,decimal-leading-zero);font:600 12px Inter,sans-serif;color:#ff2d46;letter-spacing:2px;min-width:22px}
+body nav a:after{content:"→"!important;position:static!important;height:auto!important;background:none!important;transform:none!important;margin-left:auto;color:#ff2d46;font-size:20px}
+body nav a:hover,body nav a:active{border-color:#ff2d46;background:rgba(255,45,70,.12)}
+body nav a.on{border-color:#ff2d46;background:linear-gradient(110deg,rgba(23,71,201,.38),rgba(212,17,46,.42))}
+body nav a:last-child{background:linear-gradient(110deg,#1747c9,#d4112e);border-color:transparent}
+body nav a:last-child:after{color:#fff}
+}
+@media(max-width:380px){body nav a{font-size:19px!important;padding:13px 15px!important}}
 </style></head><body>
 <div class="ld" aria-hidden="true"><img src="1000001685.png" alt=""><i></i></div>
 <div class="pg" id="pg"></div>
@@ -209,15 +223,16 @@ body:after{content:"";position:fixed;inset:0;z-index:2900;pointer-events:none;op
 <footer><div class="w"><div class="fg"><div><a href="home.html" class="brand"><img src="1000001685.png" alt="">Seleção de <em>Baixa Grande</em></a><p style="color:var(--m);max-width:340px">Uma cidade, uma Seleção. Atletas, comissão, famílias e torcida unidos pelo futebol.</p></div>
 <div><h4>Navegue</h4><a href="jogos.html">Jogos</a><a href="resultados.html">Resultados</a><a href="elenco.html">Elenco</a><a href="noticias.html">Notícias</a><a href="galeria.html">Galeria</a></div>
 <div><h4>Base</h4><a href="sub13.html">Sub-13</a><a href="sub15.html">Sub-15</a><a href="sub17.html">Sub-17</a><a href="sub20.html">Sub-20</a><a href="atleta.html">Área de acesso</a></div></div>
-<p class="cp">© 2026 Seleção de Baixa Grande • Baixa Grande — Bahia • Site v2.0</p></div></footer>
+<p class="cp">© 2026 Seleção de Baixa Grande • Baixa Grande — Bahia • Site v2.1</p></div></footer>
 
 <script>
 const topo=document.getElementById('top'),nav=document.getElementById('nav'),mb=document.getElementById('mb'),vid=document.querySelector('.hero video'),pg=document.getElementById('pg');
 if(vid&&(matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData)))vid.remove();
 const sc=()=>{topo.classList.toggle('sc',scrollY>40);pg.style.transform='scaleX('+(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';if(vid&&scrollY<innerHeight)vid.style.transform='translateY('+scrollY*.18+'px)'};sc();addEventListener('scroll',sc,{passive:true});
-const fecha=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='☰';mb.setAttribute('aria-label','Abrir menu')};
-mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰';mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',fecha));addEventListener('resize',()=>{if(innerWidth>1180)fecha()});
+const fecha=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='☰';mb.setAttribute('aria-label','Abrir menu');document.body.style.overflow=''};
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰';mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');document.body.style.overflow=o?'hidden':''});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',fecha));addEventListener('resize',()=>{if(innerWidth>1320)fecha()});
+addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
 const conta=el=>{const n=+el.dataset.n,t0=performance.now(),d=1500;(function f(t){const p=Math.min((t-t0)/d,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)};
 setTimeout(()=>document.body.classList.add("go"),1400);
 const reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
