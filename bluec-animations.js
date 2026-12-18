@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(pointer: coarse)').matches||window.innerWidth<=900;
 const crest='1000001685.png';
 const $=(s,c=document)=>c.querySelector(s);
 const make=(tag,attrs={},parent=document.body)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e};
