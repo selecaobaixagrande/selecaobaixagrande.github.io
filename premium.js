@@ -28,11 +28,7 @@ up.onclick=()=>scrollTo({top:0,behavior:R?'auto':'smooth'});
 const hh=$('.home-hero');let tk=0;
 addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{tk=0;const y=scrollY;
  if(hh&&!R&&y<innerHeight*1.2)hh.style.setProperty('--py',(y*.25)+'px');up.classList.toggle('on',y>700)})},{passive:true});
-const cu=add('div','pm-curtain');
-document.addEventListener('click',e=>{const a=e.target.closest('a[href]');
- if(!a||R||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank'||a.hasAttribute('download'))return;
- const u=new URL(a.href,location.href);
- if(u.origin!==location.origin||u.pathname===location.pathname||!/(\.html|\/)$/.test(u.pathname))return;
- e.preventDefault();cu.classList.add('on');setTimeout(()=>{location.href=u.href},480)});
-addEventListener('pageshow',e=>{if(e.persisted)cu.classList.remove('on')});
+/* Navegação instantânea: removida a cortina e o setTimeout de 480 ms. */
+document.querySelectorAll('.pm-curtain').forEach(el=>el.remove());
+
 })();
