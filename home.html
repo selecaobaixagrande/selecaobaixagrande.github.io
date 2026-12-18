@@ -243,10 +243,21 @@ body nav a:last-child:after{color:#fff}
  header.top #mb{position:fixed!important;top:max(14px,env(safe-area-inset-top))!important;right:18px!important;z-index:10003!important}
 }
 @media(min-width:1321px){header.top nav#nav{position:static!important;transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}}
+
+/* MENU SUPERIOR ENXUTO: somente acessos de atleta e comissão */
+@media(max-width:1320px){
+ header.top nav#nav{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important;padding:100px 20px max(48px,env(safe-area-inset-bottom))!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;z-index:10002!important;transform:translate3d(0,-105%,0)!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;transition:transform .25s ease,opacity .2s ease,visibility .25s!important;background:#080a10!important}
+ header.top nav#nav.open{transform:translate3d(0,0,0)!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+ header.top nav#nav a{display:flex!important;flex:0 0 auto!important;min-height:64px!important;align-items:center!important;width:100%!important;box-sizing:border-box!important}
+ header.top #mb{position:fixed!important;top:max(14px,env(safe-area-inset-top))!important;right:18px!important;z-index:10003!important}
+}
+@media(min-width:1321px){header.top nav#nav{position:static!important;transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}}
+footer .fg>div:nth-child(2),footer .fg>div:nth-child(3){display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+footer .fg h4{margin-bottom:8px}
 </style></head><body>
 <div class="pg" id="pg"></div>
 <header class="top" id="top"><a href="home.html" class="brand"><img src="1000001685.png" alt="Escudo da Seleção de Baixa Grande">Seleção de <em>Baixa Grande</em></a>
-<nav id="nav" aria-label="Menu principal"><a href="home.html" class="on">Início</a><a href="jogos.html">Jogos</a><a href="resultados.html">Resultados</a><a href="categorias.html">Categorias</a><a href="elenco.html">Elenco</a><a href="noticias.html">Notícias</a><a href="galeria.html">Galeria</a><a href="quiz-selecao.html">Quiz</a><a href="museu-futebol.html">Museu</a><a href="mural-torcida.html">Torcida</a><a href="atleta.html">Acesso</a></nav>
+<nav id="nav" aria-label="Acesso restrito"><a href="atleta.html">Área do Atleta</a><a href="comissao-tecnica.html">Área da Comissão</a></nav>
 <button class="mb" id="mb" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button></header>
 
 <main>
@@ -306,8 +317,8 @@ body nav a:last-child:after{color:#fff}
 </main>
 
 <footer><div class="w"><div class="fg"><div><a href="home.html" class="brand"><img src="1000001685.png" alt="">Seleção de <em>Baixa Grande</em></a><p style="color:var(--m);max-width:340px">Uma cidade, uma Seleção. Atletas, comissão, famílias e torcida unidos pelo futebol.</p></div>
-<div><h4>Navegue</h4><a href="jogos.html">Jogos</a><a href="resultados.html">Resultados</a><a href="elenco.html">Elenco</a><a href="noticias.html">Notícias</a><a href="galeria.html">Galeria</a></div>
-<div><h4>Base</h4><a href="sub13.html">Sub-13</a><a href="sub15.html">Sub-15</a><a href="sub17.html">Sub-17</a><a href="atleta.html">Área de acesso</a></div></div>
+<div><h4>Navegação completa</h4><a href="home.html">Início</a><a href="jogos.html">Jogos</a><a href="resultados.html">Resultados</a><a href="categorias.html">Categorias</a><a href="elenco.html">Elenco</a><a href="noticias.html">Notícias</a><a href="galeria.html">Galeria</a><a href="quiz-selecao.html">Quiz</a><a href="museu-futebol.html">Museu</a><a href="mural-torcida.html">Torcida</a></div>
+<div><h4>Categorias e acesso</h4><a href="sub13.html">Sub-13</a><a href="sub15.html">Sub-15</a><a href="sub17.html">Sub-17</a><a href="atleta.html">Área do Atleta</a><a href="comissao-tecnica.html">Área da Comissão</a></div></div>
 <p class="cp">© 2026 Seleção de Baixa Grande • Baixa Grande — Bahia • Site v2.1</p></div></footer>
 
 <script>
