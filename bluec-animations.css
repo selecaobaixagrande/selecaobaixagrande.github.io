@@ -60,3 +60,6 @@ nav a.ativo:after{background:#f12d43}
 @media(pointer:coarse){#bg-glow{width:300px;height:300px;background:radial-gradient(circle,rgba(22,119,210,.18),transparent 68%)}}
 @media(max-width:760px){.bg-ticker span{font-size:9px}.bg-reveal{transform:translateY(18px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.bg-reveal{opacity:1;transform:none}}
+
+/* Correção definitiva: a camada de carregamento não pode cobrir o site. */
+#bg-loader{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
