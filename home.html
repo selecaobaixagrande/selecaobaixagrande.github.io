@@ -233,6 +233,16 @@ body nav a:last-child:after{color:#fff}
   pointer-events:auto!important;
  }
 }
+
+/* MENU MOBILE ESTÁVEL — sem mover elementos no DOM nem bloquear o scroll do body */
+@media(max-width:1320px){
+ header.top{z-index:10001!important}
+ header.top nav#nav{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:10px!important;padding:100px 20px max(48px,env(safe-area-inset-bottom))!important;margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;touch-action:pan-y!important;background:rgba(5,6,10,.995)!important;z-index:10002!important;transform:translate3d(0,-105%,0)!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;transition:transform .28s ease,opacity .2s ease,visibility .28s!important}
+ header.top nav#nav.open{transform:translate3d(0,0,0)!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+ header.top nav#nav a{display:flex!important;position:relative!important;flex:0 0 auto!important;width:100%!important;min-height:60px!important;box-sizing:border-box!important;padding:16px 18px!important;white-space:normal!important}
+ header.top #mb{position:fixed!important;top:max(14px,env(safe-area-inset-top))!important;right:18px!important;z-index:10003!important}
+}
+@media(min-width:1321px){header.top nav#nav{position:static!important;transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}}
 </style></head><body>
 <div class="pg" id="pg"></div>
 <header class="top" id="top"><a href="home.html" class="brand"><img src="1000001685.png" alt="Escudo da Seleção de Baixa Grande">Seleção de <em>Baixa Grande</em></a>
@@ -302,15 +312,12 @@ body nav a:last-child:after{color:#fff}
 
 <script>
 const topo=document.getElementById('top'),nav=document.getElementById('nav'),mb=document.getElementById('mb'),vid=document.querySelector('.hero video'),pg=document.getElementById('pg');
-/* No iOS, o menu fixo não pode ficar dentro do cabeçalho fixo.
-   Retira-o do header em telas pequenas para ocupar a viewport inteira. */
-const posicionaMenu=()=>{if(innerWidth<=1320){if(nav.parentElement!==document.body)document.body.appendChild(nav)}else if(nav.parentElement!==topo){topo.insertBefore(nav,mb)}};
-posicionaMenu();addEventListener('resize',posicionaMenu,{passive:true});
+/* Mantém o menu no cabeçalho: evita reparenting do DOM no Safari/iOS. */
 
 if(vid&&(matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData)))vid.remove();
 const sc=()=>{topo.classList.toggle('sc',scrollY>40);pg.style.transform='scaleX('+(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';if(vid&&scrollY<innerHeight)vid.style.transform='translateY('+scrollY*.18+'px)'};sc();addEventListener('scroll',sc,{passive:true});
-const fecha=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='☰';mb.setAttribute('aria-label','Abrir menu');document.body.style.overflow=''};
-mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰';mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');document.body.style.overflow=o?'hidden':''});
+const fecha=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='☰';mb.setAttribute('aria-label','Abrir menu')};
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',String(o));mb.textContent=o?'✕':'☰';mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',fecha));addEventListener('resize',()=>{if(innerWidth>1320)fecha()});
 addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
 const conta=el=>{const n=+el.dataset.n,t0=performance.now(),d=1500;(function f(t){const p=Math.min((t-t0)/d,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)};
