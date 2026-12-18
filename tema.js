@@ -19,7 +19,7 @@ const go=()=>{
   if(!a||R||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank'||a.hasAttribute('download'))return;
   const u=new URL(a.href,location.href);
   if(u.origin!==location.origin||u.pathname===location.pathname||!/\.html$/.test(u.pathname))return;
-  e.preventDefault();cu.classList.add('on');setTimeout(()=>{location.href=u.href},480)});
+  e.preventDefault();location.href=u.href});
  addEventListener('pageshow',e=>{if(e.persisted)cu.classList.remove('on')});
 };
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();
