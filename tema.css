@@ -165,3 +165,42 @@ html body footer strong{font:700 24px Oswald,sans-serif;letter-spacing:.06em;col
    max-height:calc(100dvh - 64px)!important;
  }
 }
+
+
+/* FIX DEFINITIVO DO MENU EM TODAS AS PÁGINAS — painel fora do cabeçalho */
+@media(max-width:1400px){
+ body>nav#nav{
+  display:flex!important;position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  max-height:100dvh!important;box-sizing:border-box!important;
+  margin:0!important;padding:100px 20px max(36px,env(safe-area-inset-bottom))!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+  flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+  gap:10px!important;z-index:9998!important;
+  background:radial-gradient(60% 40% at 92% 0,rgba(212,17,46,.32),transparent 70%),radial-gradient(60% 40% at 0 100%,rgba(23,71,201,.28),transparent 70%),rgba(5,6,10,.99)!important;
+  border:0!important;border-radius:0!important;
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  transform:translate3d(0,-12px,0)!important;
+  transition:opacity .22s ease,transform .22s ease,visibility .22s ease!important;
+ }
+ body>nav#nav.open,body>nav#nav.menu-open{
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  transform:translate3d(0,0,0)!important;
+ }
+ body>header,body>header.header{position:relative!important;z-index:9999!important;overflow:visible!important}
+ body>header #menuBtn,body>header #mb,body>header #menu,body>header .menu-toggle{
+  position:relative!important;z-index:10001!important;display:inline-flex!important;
+ }
+ body>nav#nav a{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex:0 0 auto!important;width:100%!important;min-height:58px!important;
+  box-sizing:border-box!important;padding:14px 18px!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+  font:600 22px/1.1 Oswald,sans-serif!important;letter-spacing:.06em!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:15px!important;background:rgba(255,255,255,.045)!important;
+ }
+ body>nav#nav a:before{content:none!important}
+}
+@media(max-width:600px){body>nav#nav{padding-top:92px!important}}
