@@ -251,3 +251,65 @@ html body footer strong{font:700 24px Oswald,sans-serif;letter-spacing:.06em;col
   overflow-wrap:anywhere!important;
  }
 }
+
+
+/* MENU MOBILE — força lista vertical rolável com o dedo (iPhone/Safari) */
+@media (max-width: 1400px) {
+  html body nav#nav,
+  html body nav#mainNav,
+  html body nav.site-mobile-menu {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100vh !important;
+    max-height: 100dvh !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    overflow-y: scroll !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    overscroll-behavior-y: contain !important;
+    padding: 105px 20px max(44px, env(safe-area-inset-bottom)) !important;
+    margin: 0 !important;
+    columns: 1 !important;
+    column-count: 1 !important;
+    column-width: auto !important;
+    background:
+      radial-gradient(60% 40% at 92% 0,rgba(212,17,46,.32),transparent 70%),
+      radial-gradient(60% 40% at 0 100%,rgba(23,71,201,.28),transparent 70%),
+      rgba(5,6,10,.99) !important;
+    z-index: 10000 !important;
+  }
+  html body nav#nav > a,
+  html body nav#mainNav > a,
+  html body nav.site-mobile-menu > a {
+    display: block !important;
+    position: relative !important;
+    float: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 58px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    margin: 0 0 10px !important;
+    padding: 16px 18px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    clear: both !important;
+  }
+  html body nav#nav.open,
+  html body nav#nav.menu-open,
+  html body nav#mainNav.open,
+  html body nav#mainNav.menu-open,
+  html body nav.site-mobile-menu.open,
+  html body nav.site-mobile-menu.menu-open {
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+}
