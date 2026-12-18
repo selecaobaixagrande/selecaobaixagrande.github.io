@@ -3,11 +3,11 @@ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const crest='1000001685.png';
 const $=(s,c=document)=>c.querySelector(s);
 const make=(tag,attrs={},parent=document.body)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e};
-if(!$('#bg-loader')){const l=make('div',{id:'bg-loader','aria-hidden':'true'});l.innerHTML='<div class="bg-loader-stage"><span class="bg-loader-orbit bg-loader-orbit-a"></span><span class="bg-loader-orbit bg-loader-orbit-b"></span><span class="bg-loader-halo"></span><img src="'+crest+'" alt=""><span class="bg-loader-star">★</span></div><strong>SELEÇÃO DE <span>BAIXA GRANDE</span></strong><small>BAIXA GRANDE · BAHIA</small><i></i><em>PREPARANDO O SITE OFICIAL</em>';}
+/* Navegação imediata: não criar tela de carregamento que bloqueia os links. */
 if(!$('#bg-progress'))make('div',{id:'bg-progress','aria-hidden':'true'});
 if(!$('#bg-glow'))make('div',{id:'bg-glow','aria-hidden':'true'});
 if(!$('#bg-confetti'))make('canvas',{id:'bg-confetti','aria-hidden':'true'});
-const loader=$('#bg-loader');const done=()=>{if(loader&&!loader.classList.contains('done')){loader.classList.add('done');setTimeout(()=>loader.remove(),700)}};window.addEventListener('load',()=>setTimeout(done,reduce?0:850),{once:true});setTimeout(done,2400);
+const loader=$('#bg-loader');if(loader)loader.remove();
 const progress=$('#bg-progress');const scroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';document.querySelectorAll('header,.header').forEach(h=>h.classList.toggle('bg-scrolled',scrollY>35))};addEventListener('scroll',scroll,{passive:true});scroll();
 const header=$('header');if(header&&!$('.bg-ticker')){const t=document.createElement('div');t.className='bg-ticker';t.setAttribute('aria-label','Seleção de Baixa Grande');t.innerHTML='<div class="bg-ticker-track"><span>★ <b>SELEÇÃO DE BAIXA GRANDE</b> • ORGULHO DA NOSSA TERRA • FUTEBOL • RAÇA • UNIÃO • <b>BAIXA GRANDE — BAHIA</b> • </span><span>★ <b>SELEÇÃO DE BAIXA GRANDE</b> • ORGULHO DA NOSSA TERRA • FUTEBOL • RAÇA • UNIÃO • <b>BAIXA GRANDE — BAHIA</b> • </span></div>';header.insertAdjacentElement('afterend',t)}
 if(!reduce){const glow=$('#bg-glow');let x=-500,y=-500,gx=x,gy=y;const coarse=matchMedia('(pointer:coarse)').matches;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;document.body.classList.add('bg-has-pointer')},{passive:true});if(!coarse){(function follow(){gx+=(x-gx)*.09;gy+=(y-gy)*.09;glow.style.transform='translate('+(gx-210)+'px,'+(gy-210)+'px)';requestAnimationFrame(follow)})()}}
