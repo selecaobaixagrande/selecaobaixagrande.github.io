@@ -1,6 +1,6 @@
 (()=>{if(window.__tema)return;window.__tema=1;
 const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(!document.querySelector('link[href*="tema.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='tema.css?v=1';document.head.appendChild(l)}
+if(!document.querySelector('link[href*="tema.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='tema.css?v=20261218-menu-fix';document.head.appendChild(l)}
 const L=[['home','Início'],['jogos','Jogos'],['resultados','Resultados'],['categorias','Categorias'],['elenco','Elenco'],['noticias','Notícias'],['galeria','Galeria'],['quiz-selecao','Quiz'],['museu-futebol','Museu'],['mural-torcida','Torcida'],['atleta','Acesso']];
 const go=()=>{
  const nav=document.querySelector('header nav');
