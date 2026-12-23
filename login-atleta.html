@@ -28,7 +28,7 @@ form.addEventListener('submit',async e=>{
     const user=sessao.data?.user;
     if(!user?.id)throw new Error('Não foi possível identificar sua conta.');
     const p=await Promise.race([
-      client.from('atletas_publicos').select('id,nome,categoria,posicao').eq('id',user.id).maybeSingle(),
+      client.from('Atletas').select('id,nome,categoria,posicao').eq('id',user.id).maybeSingle(),
       new Promise((_,rej)=>setTimeout(()=>rej(new Error('Não foi possível verificar o perfil do atleta.')),8000))
     ]);
     if(p.error)throw p.error;
