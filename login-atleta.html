@@ -19,7 +19,7 @@ form.addEventListener('submit',async e=>{
       new Promise((_,rej)=>setTimeout(()=>rej(new Error('A conexão demorou demais. Tente novamente.')),12000))
     ]);
     const resultado=await resposta.json().catch(()=>({}));
-    if(!resposta.ok||!resultado.session)throw new Error(resultado.error||'Nome ou senha incorretos.');
+    if(!resposta.ok||!resultado.session)throw new Error(resultado.error||'Nome completo não encontrado no cadastro.');
     const sessao=await client.auth.setSession({
       access_token:resultado.session.access_token,
       refresh_token:resultado.session.refresh_token
