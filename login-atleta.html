@@ -38,7 +38,7 @@ form.addEventListener('submit',async e=>{
     localStorage.setItem('atleta_categoria',p.data.categoria||'');
     localStorage.setItem('atleta_posicao',p.data.posicao||'');
     mostrar('Acesso liberado! Abrindo seu perfil...','sucesso');
-    location.href='painel-atleta.html?v=20261223';
+    location.href='painel-atleta.html?v=20261223b';
   }catch(error){
     console.error('Login atleta:',error);
     mostrar(error.message||'Não foi possível entrar.','erro');
