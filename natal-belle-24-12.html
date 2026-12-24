@@ -523,6 +523,29 @@ button:hover{filter:brightness(1.025)!important}
 @media(max-width:520px){.reasons-section{padding:25px 14px}.reasons-grid{gap:8px}.reason-card{min-height:118px!important;padding:11px 7px!important}.teddy-message{align-items:flex-end;gap:4px}.teddy-paper{padding:20px 16px}.teddy-bear{font-size:76px}.winter-wish{padding:48px 20px 30px;min-height:330px}}
 @media(prefers-reduced-motion:reduce){.letter-envelope,.envelope-flap,.envelope-letter,.reason-card,.winter-wish:before,.winter-moon,.teddy-bear,#belle-finale.show .final-card,#belle-finale.show .final-santa{animation:none!important;transition:none!important}}
 
+
+/* Redesign delicado da abertura: papelaria de Natal, limpa e acolhedora */
+#music-intro{padding:24px 18px!important;overflow:hidden;background:radial-gradient(ellipse at 15% 12%,rgba(255,255,255,.8),transparent 34%),radial-gradient(ellipse at 88% 82%,rgba(255,255,255,.55),transparent 32%),linear-gradient(145deg,#f8e4ed 0%,#f2d9e8 48%,#e8e0f1 100%)!important}
+#music-intro:before,#music-intro:after{content:"♡";color:#fff;opacity:.48;font-size:100px}
+#music-intro .intro-card{width:min(510px,100%)!important;padding:34px 27px 30px!important;border:1px solid #f0d5e1!important;border-radius:30px!important;background:linear-gradient(160deg,#fffefd 0%,#fff9fb 62%,#fff1f5 100%)!important;color:#72586a!important;box-shadow:0 22px 55px rgba(135,91,119,.17),0 5px 0 #ead1df!important}
+#music-intro .intro-card:before{inset:10px!important;border:1px dashed #e9bfd0!important;border-radius:22px!important}
+#music-intro .intro-ribbon{padding:8px 15px!important;border:1px solid #f0d1df!important;background:#fff0f5!important;color:#a76583!important;font-size:10px!important;letter-spacing:.13em!important;border-radius:999px!important}
+#music-intro .intro-icons{gap:22px!important;margin:22px 0 16px!important}
+#music-intro .intro-icons span{font-size:31px!important;filter:drop-shadow(0 4px 5px #bd8ba233)}
+#music-intro .intro-kicker{color:#b17a96!important;font-size:10px!important;letter-spacing:.19em!important}
+#music-intro h1{margin:12px 0 8px!important;color:#b45f83!important;font:800 clamp(43px,10vw,58px)/1.02 'Baloo 2','Nunito',sans-serif!important;letter-spacing:-.035em!important;text-shadow:none!important}
+#music-intro h1 em{display:block!important;margin-top:8px!important;color:#806a91!important;font-size:clamp(23px,5.7vw,30px)!important;font-weight:800!important;line-height:1.2!important}
+#music-intro .intro-divider{color:#d9a2ba!important;margin:18px 0!important;font-size:14px!important}
+#music-intro .intro-card>p:not(#intro-message){max-width:390px!important;margin:0 auto 23px!important;color:#796b78!important;font-size:15px!important;line-height:1.85!important;font-weight:600!important}
+#intro-play{width:100%!important;min-height:62px!important;padding:15px 22px!important;border:1px solid #fff!important;border-radius:18px!important;background:linear-gradient(135deg,#f8d8e5,#efb9d0)!important;color:#87516e!important;font:900 16px 'Nunito',sans-serif!important;box-shadow:0 4px 0 #dca9c1,0 10px 22px rgba(173,105,140,.18)!important;animation:softButtonFloat 3.2s ease-in-out infinite!important}
+@keyframes softButtonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#intro-play:hover{filter:brightness(1.035)!important}
+#dancing-santa{width:min(145px,38vw)!important;height:118px!important;margin:12px auto 0!important}
+#intro-message{color:#a76b89!important;font-size:12px!important}
+#peek-santa{position:absolute!important;right:12px!important;bottom:0!important;width:clamp(68px,18vw,105px)!important;max-height:125px!important;object-fit:contain!important;opacity:.8!important;filter:drop-shadow(0 5px 7px rgba(104,73,91,.15))!important}
+#music-intro .intro-sparkles i{color:#fff!important;text-shadow:0 2px 8px #c18ca8!important;opacity:.7!important}
+@media(max-width:430px){#music-intro{padding:18px 15px!important}#music-intro .intro-card{padding:30px 21px 27px!important;border-radius:27px!important}#music-intro .intro-icons{margin:18px 0 14px!important}#music-intro .intro-card>p:not(#intro-message){font-size:14px!important;line-height:1.78!important}#intro-play{min-height:60px!important}#peek-santa{right:3px!important;max-height:94px!important;width:68px!important}}
+@media(prefers-reduced-motion:reduce){#intro-play{animation:none!important}}
 </style></head>
 <body>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas><div class="cute-atmosphere" aria-hidden="true"><span class="float-butterfly butterfly-one">🦋</span><span class="float-butterfly butterfly-two">🦋</span><span class="float-bow bow-one">🎀</span><span class="float-bow bow-two">🎀</span><span class="magic-star star-one">✦</span><span class="magic-star star-two">✧</span><span class="magic-star star-three">✧</span><span class="soft-cloud cloud-one"></span><span class="soft-cloud cloud-two"></span><span class="cute-sticker sticker-bear">🧸</span><span class="cute-sticker sticker-candy">🍬</span><span class="cute-sticker sticker-bell">🔔</span><span class="cute-sticker sticker-gift">🎁</span><span class="cute-sticker sticker-snowman">☃️</span><span class="cute-sticker sticker-cookie">🍪</span><span class="extra-cute" style="left:18%;top:18%;font-size:25px">🌷</span><span class="extra-cute" style="right:17%;top:73%;font-size:27px">🩷</span><span class="extra-cute" style="left:46%;top:9%;font-size:22px">🧁</span><span class="extra-cute" style="right:24%;bottom:8%;font-size:25px">🐰</span><span class="extra-cute" style="left:24%;bottom:10%;font-size:23px">🍓</span></div>
