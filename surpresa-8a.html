@@ -144,6 +144,27 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
 @media(prefers-reduced-motion:reduce){.memory-card,.memory-card:before,.memories .memory-stars,.memory-toggle{animation:none}}
 
 
+
+/* Participação da turma: pote de lembranças e cartas para 2027 */
+.community-section{margin:28px auto;padding:clamp(22px,5vw,34px);border:1px solid #e7c994;border-radius:28px;background:linear-gradient(145deg,#fffaf2,#fcebf0);box-shadow:0 14px 35px #6e334018;color:#704652}
+.community-section h2{text-align:center;color:#8f1025;font:700 clamp(27px,6vw,37px) "Playfair Display",serif;margin:0 0 9px}
+.community-section .community-lead{text-align:center;max-width:650px;margin:0 auto 22px;line-height:1.8;color:#79515a;font-size:14px}
+.community-form{max-width:650px;margin:0 auto;padding:19px;border-radius:20px;background:#fff;border:1px solid #efd9dc}
+.community-form label{display:block;margin:0 0 7px;color:#843d50;font-weight:800;font-size:13px}
+.community-form input{width:100%;margin:0 0 14px;padding:13px 14px;border:1px solid #e4b7bd;border-radius:13px;background:#fffdfb;color:#56313a;font:inherit}
+.community-form textarea{min-height:105px;margin-bottom:12px}
+.community-submit{display:block;width:min(100%,340px);margin:8px auto 0;padding:15px 18px;border:0;border-radius:16px;background:linear-gradient(135deg,#9b1d34,#cf4b60);color:white;font:800 15px "DM Sans",sans-serif;box-shadow:0 6px 0 #681326,0 12px 22px #8f102533;cursor:pointer}
+.community-submit:disabled{opacity:.6;cursor:wait}
+.community-status{min-height:24px;text-align:center;margin:12px 0 0;color:#8f1025;font-weight:800;font-size:13px}
+.jar-heading{text-align:center;margin:25px 0 12px;color:#8f1025;font:700 22px "Playfair Display",serif}
+.memory-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}
+.shared-memory{padding:16px;border:1px solid #efd9dc;border-radius:17px;background:#fffdfb;box-shadow:0 5px 15px #6e33400b;animation:memoryAppear .5s both}
+.shared-memory p{margin:0 0 10px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.shared-memory small{color:#a47739;font-weight:800}
+.letter-lock{max-width:650px;margin:18px auto 0;padding:19px;border:1px dashed #d9b77d;border-radius:18px;background:#fff8e9;text-align:center;color:#855a50;line-height:1.8}
+.letter-lock strong{display:block;color:#8f1025;font:700 21px "Playfair Display",serif;margin-bottom:5px}
+@media(max-width:520px){.community-form{padding:15px}.community-section{border-radius:23px}}
+
 </style>
 </head>
 <body>
@@ -208,6 +229,40 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
   <p class="memory-note">E existem tantas outras histórias que nem caberiam nesta página. Talvez a gente não tenha percebido, mas cada aula, cada brincadeira, cada discussão, cada pedido de desculpas e cada reconciliação estava construindo uma lembrança. Nem tudo foi bonito, nem tudo foi fácil — mas tudo isso fez parte de quem fomos nessa turma.</p>
   <p class="memory-note" style="background:#fff;border:1px solid #efd9dc;font-family:'Playfair Display',serif;font-size:clamp(17px,4vw,21px);color:#8f1025">Um dia, a sala vai estar diferente. Talvez a gente não se encontre todos os dias, não sente nos mesmos lugares e não dê as mesmas risadas. Mas espero que, quando alguém perguntar como foi o nosso 7º A, a gente sorria com os olhos cheios de lágrimas e diga: “Foi uma bagunça… mas foi a nossa bagunça. E eu nunca vou esquecer.” 🥹❤️</p>
   <div class="memory-stars" style="margin-top:17px">✦ ♡ ✦</div>
+  </div>
+ </section>
+
+
+ <section class="community-section" id="memory-jar">
+  <h2>💌 Pote das lembranças</h2>
+  <p class="community-lead">Tem uma lembrança engraçada, emocionante ou inesquecível do nosso 7º A? Coloque aqui! Cada história vai entrar no nosso potinho para a turma recordar. ❤️</p>
+  <div class="community-form">
+   <label for="memory-author">Seu nome (opcional)</label>
+   <input id="memory-author" maxlength="60" placeholder="Quem está deixando essa lembrança?">
+   <label for="memory-message">Sua lembrança</label>
+   <textarea id="memory-message" maxlength="1200" placeholder="Conte aquele momento que você nunca vai esquecer... 🥹" required></textarea>
+   <button class="community-submit" id="send-memory" type="button">Guardar no potinho 💗</button>
+   <p class="community-status" id="memory-status" aria-live="polite"></p>
+  </div>
+  <h3 class="jar-heading">Lembranças que a turma já guardou ✨</h3>
+  <div class="memory-wall" id="memory-wall"><p class="community-lead">Abrindo nosso potinho de memórias…</p></div>
+ </section>
+
+ <section class="community-section" id="letter-2027">
+  <h2>✉️ Uma carta para abrir em 2027</h2>
+  <p class="community-lead">Escreva algo para nossa turma do futuro: um desejo, uma promessa, uma lembrança ou aquilo que você espera que nunca mude. As cartas ficarão guardadas e só poderão ser lidas a partir de 1º de janeiro de 2027. 🥹</p>
+  <div class="community-form" id="letter-form">
+   <label for="letter-author">Seu nome (opcional)</label>
+   <input id="letter-author" maxlength="60" placeholder="Quem está escrevendo?">
+   <label for="letter-message">Sua carta para o 8º ano</label>
+   <textarea id="letter-message" maxlength="2000" placeholder="Oi, turma do 8º ano… quando vocês estiverem lendo isso..." required></textarea>
+   <button class="community-submit" id="send-letter" type="button">Guardar minha carta ❤️</button>
+   <p class="community-status" id="letter-status" aria-live="polite"></p>
+  </div>
+  <div class="letter-lock" id="letter-lock"><strong>🔒 Cartas fechadas até 2027</strong>As mensagens estão sendo guardadas com carinho. No primeiro dia de 2027, esse baú poderá ser aberto para a turma ler tudo junto. 🎀</div>
+  <div id="letter-reveal" hidden>
+   <h3 class="jar-heading">As cartas que escrevemos para o nosso futuro 💌</h3>
+   <div class="memory-wall" id="letter-wall"></div>
   </div>
  </section>
 
@@ -337,6 +392,66 @@ ratingButton.addEventListener("click",async()=>{
   ratingButton.textContent="Nota enviada! ❤️";
  }catch(error){console.error("Falha ao enviar avaliação:",error);thanks.textContent="Não conseguimos enviar agora. Confira sua internet e tente novamente. ❤️";ratingButton.textContent="Tentar enviar novamente";ratingButton.disabled=false;}
 });
+
+/* Pote coletivo e cartas programadas para 2027 */
+const supabaseBase="https://lvxwziztdngntoqypzga.supabase.co/rest/v1/";
+const supabaseHeaders={"apikey":"sb_publishable_iCXNkHI8bgQ4c9BEVE9M3A_wOY1tvzY","Authorization":"Bearer sb_publishable_iCXNkHI8bgQ4c9BEVE9M3A_wOY1tvzY","Content-Type":"application/json"};
+function safeCard(author,message,date){
+ const card=document.createElement("article");card.className="shared-memory";
+ const p=document.createElement("p");p.textContent="“"+message+"”";
+ const small=document.createElement("small");small.textContent="♡ "+(author||"Anônimo")+" · "+new Date(date).toLocaleDateString("pt-BR");
+ card.append(p,small);return card;
+}
+async function loadMemories(){
+ const wall=document.getElementById("memory-wall");
+ try{
+  const r=await fetch(supabaseBase+"surpresa_8a_memorias?select=nome,mensagem,criado_em&order=criado_em.desc&limit=100",{headers:supabaseHeaders});
+  if(!r.ok)throw new Error("Não foi possível carregar.");
+  const rows=await r.json();wall.replaceChildren();
+  if(!rows.length){const p=document.createElement("p");p.className="community-lead";p.textContent="O potinho ainda está vazio. Seja a primeira pessoa a guardar uma lembrança! 💗";wall.append(p);return;}
+  rows.forEach(row=>wall.append(safeCard(row.nome,row.mensagem,row.criado_em)));
+ }catch(e){wall.textContent="Não conseguimos abrir o potinho agora. Tente atualizar a página. ❤️";}
+}
+document.getElementById("send-memory").addEventListener("click",async()=>{
+ const button=document.getElementById("send-memory"),status=document.getElementById("memory-status");
+ const message=document.getElementById("memory-message").value.trim(),name=document.getElementById("memory-author").value.trim()||"Anônimo";
+ if(message.length<3){status.textContent="Escreva uma lembrança um pouquinho maior. 🥺";return;}
+ button.disabled=true;button.textContent="Guardando…";status.textContent="";
+ try{
+  const r=await fetch(supabaseBase+"surpresa_8a_memorias",{method:"POST",headers:{...supabaseHeaders,"Prefer":"return=minimal"},body:JSON.stringify({nome:name,mensagem:message})});
+  if(!r.ok)throw new Error(await r.text());
+  document.getElementById("memory-message").value="";status.textContent="Sua lembrança foi guardada no potinho! Obrigado por fazer parte dessa história. ❤️";await loadMemories();
+ }catch(e){status.textContent="Não conseguimos guardar agora. Confira a internet e tente novamente. ❤️";}
+ finally{button.disabled=false;button.textContent="Guardar no potinho 💗";}
+});
+document.getElementById("send-letter").addEventListener("click",async()=>{
+ const button=document.getElementById("send-letter"),status=document.getElementById("letter-status");
+ const message=document.getElementById("letter-message").value.trim(),name=document.getElementById("letter-author").value.trim()||"Anônimo";
+ if(message.length<3){status.textContent="Escreva algumas palavras para a turma do futuro. 💌";return;}
+ button.disabled=true;button.textContent="Selando sua carta…";status.textContent="";
+ try{
+  const r=await fetch(supabaseBase+"surpresa_8a_cartas_2027",{method:"POST",headers:{...supabaseHeaders,"Prefer":"return=minimal"},body:JSON.stringify({nome:name,mensagem:message})});
+  if(!r.ok)throw new Error(await r.text());
+  document.getElementById("letter-message").value="";status.textContent="Sua carta foi selada e guardada! Ela só poderá ser lida em 2027. ❤️";button.textContent="Carta guardada! 🔒";
+ }catch(e){status.textContent="Não conseguimos guardar sua carta agora. Tente novamente. ❤️";button.disabled=false;button.textContent="Guardar minha carta ❤️";}
+});
+async function reveal2027Letters(){
+ const now=new Date();
+ const unlock=new Date("2027-01-01T00:00:00");
+ if(now<unlock)return;
+ document.getElementById("letter-lock").hidden=true;document.getElementById("letter-reveal").hidden=false;
+ const wall=document.getElementById("letter-wall");
+ try{
+  const r=await fetch(supabaseBase+"surpresa_8a_cartas_2027?select=nome,mensagem,criado_em&order=criado_em.asc&limit=200",{headers:supabaseHeaders});
+  if(!r.ok)throw new Error("Não foi possível abrir.");
+  const rows=await r.json();wall.replaceChildren();
+  if(!rows.length){wall.textContent="Ainda não há cartas guardadas. ❤️";return;}
+  rows.forEach(row=>wall.append(safeCard(row.nome,row.mensagem,row.criado_em)));
+ }catch(e){wall.textContent="Não conseguimos abrir as cartas agora. Tente atualizar a página. ❤️";}
+}
+loadMemories();reveal2027Letters();
+
+
 const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");let flakes=[];
 function resize(){canvas.width=innerWidth;canvas.height=innerHeight;flakes=Array.from({length:65},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:1+Math.random()*2.5,v:.4+Math.random()*1.1}))}
 function snow(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="rgba(255,248,235,.8)";flakes.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=Math.sin(f.y/40)*.25;if(f.y>canvas.height+5){f.y=-5;f.x=Math.random()*canvas.width}});requestAnimationFrame(snow)}
