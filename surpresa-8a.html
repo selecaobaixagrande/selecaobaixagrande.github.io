@@ -283,6 +283,27 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
  <footer>Uma lembrança feita com carinho para nossa turma. 🎄<br><strong style="display:inline-block;margin-top:8px;color:#ffe3aa;font-size:14px">Feito por Vini ♡</strong></footer>
 </main>
 <script>
+/* Registro de acessos: uma entrada por sessão do navegador */
+(function trackVisit(){
+  try {
+    if (sessionStorage.getItem("surpresa8a_visit_registered") === "1") return;
+    sessionStorage.setItem("surpresa8a_visit_registered", "1");
+    fetch("https://lvxwziztdngntoqypzga.supabase.co/rest/v1/surpresa_8a_visitas", {
+      method: "POST",
+      headers: {
+        "apikey": "sb_publishable_iCXNkHI8bgQ4c9BEVE9M3A_wOY1tvzY",
+        "Authorization": "Bearer sb_publishable_iCXNkHI8bgQ4c9BEVE9M3A_wOY1tvzY",
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({pagina: "/surpresa-8a.html"}),
+      keepalive: true
+    }).catch(error => console.warn("Não foi possível registrar este acesso.", error));
+  } catch (error) {
+    console.warn("Registro de acesso indisponível neste navegador.", error);
+  }
+})();
+
 const classmates=["Ana Clara","Ana Julia","Andrei","Beatriz","Benjamin","Brenda","Brayam","Emanoel","Elizabeth","Eloisa Vitória","Gabriela","Gleyce","Isabelle","João Pedro","Júlio","Kaun","Keven","Lara","Luís","Marcos","Marta","Nadson (Ratinho)","Pedro","Priscila","Pyetro","Rian","Sophia Leao","Sophia Luz","Thaina","Vinícius","Wania","Yasmin"];
 
 const personalMessages=[
