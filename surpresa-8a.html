@@ -116,7 +116,7 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
   <div class="gate-photo"><img src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/IMG_1844.jpeg" alt="Nossa turma reunida"></div>
   <div class="gate-instruction">🎅 Para abrir a surpresa, descubra o código:</div>
   <label class="gate-label" for="day-code">Que dia é hoje? Digite apenas 2 números</label>
-  <div class="code-row"><input id="day-code" type="tel" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="00" autocomplete="off" aria-label="Código de dois números"><button class="gold-btn" id="start" type="button">Confirmar ✨</button></div>
+  <div class="code-row"><input id="day-code" type="tel" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="00" autocomplete="off" aria-label="Código de dois números"><button class="gold-btn" id="start" type="button" onclick="unlockSurprise()">Confirmar ✨</button></div>
   <p id="code-error" class="code-error" aria-live="polite"></p>
   <div class="santa-stage"><img src="https://media1.tenor.com/m/CJP6wzRHF2kAAAAd/santa-claus-dancing.gif" alt="Papai Noel dançando"><span>Ho ho ho! Feliz Natal! 🎄</span></div>
   <div class="creator-credit">Feito com carinho por <strong>Vini</strong> ♡</div>
@@ -218,7 +218,7 @@ dayCode.addEventListener("input",()=>{
  dayCode.value=dayCode.value.replace(/[^0-9]/g,"").slice(0,2);
  codeError.textContent="";
 });
-function unlockSurprise(){
+window.unlockSurprise=function unlockSurprise(){
  if(dayCode.value.trim()!=="24"){
   codeError.textContent="Código incorreto! Que dia é hoje? Digite os dois números. ❤️";
   dayCode.value="";
@@ -239,7 +239,7 @@ function unlockSurprise(){
   if(playback && typeof playback.catch==="function") playback.catch(()=>{bgVideo.muted=true;});
  }catch(e){bgVideo.muted=true;}
 }
-document.getElementById("start").addEventListener("click",unlockSurprise);
+document.getElementById("start").addEventListener("click",window.unlockSurprise);
 dayCode.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();unlockSurprise();}});
 const score=document.getElementById("score");
 for(let i=0;i<=10;i++){const b=document.createElement("button");b.type="button";b.textContent=i;b.addEventListener("click",()=>{score.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.getElementById("thanks").textContent="Sua nota foi "+i+"/10! Obrigado por participar. ❤️";});score.appendChild(b)}
