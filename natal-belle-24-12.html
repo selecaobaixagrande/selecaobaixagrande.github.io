@@ -355,9 +355,41 @@ button.secondary{background:linear-gradient(135deg,#f1e9ff,#e8ddf8)!important;co
 #belle-finale .rating-emoji{filter:drop-shadow(0 5px 6px #d78aa650)}
 @media(max-width:520px){.sticker-bear{left:1%;top:22%}.sticker-candy{right:1%;top:42%}.sticker-bell{left:1%;bottom:16%}.sticker-gift{right:1%;bottom:18%}.sticker-snowman{right:2%;top:11%}.sticker-cookie{left:2%;top:65%}}
 @media(prefers-reduced-motion:reduce){.cute-sticker,.story-step.visible,.story-icon,.letter-heading>span,#peek-santa,#reveal-photos,.actions button:first-child{animation:none!important}}
+
+/* MAGIA EM CADA CANTINHO — movimento suave, adesivos e detalhes vivos */
+.cute-atmosphere .extra-cute{position:fixed;display:block;pointer-events:none;filter:drop-shadow(0 4px 8px #ad729a35);animation:extraCuteDrift 6s ease-in-out infinite}
+.extra-cute:nth-child(odd){animation-delay:-2s}
+@keyframes extraCuteDrift{0%,100%{translate:0 0;rotate:-10deg;scale:.94}50%{translate:0 -17px;rotate:10deg;scale:1.12}}
+.top,.card,.story-step,#memory-intro,.memory,.signature,#belle-finale .final-card{position:relative}
+.top:after{content:"🌸　✧　🎀";display:block;margin:12px auto 0;color:#fff;font-size:19px;letter-spacing:5px;animation:twinklePop 3s ease-in-out infinite}
+.card,.story-step,.memory,.fun-card{isolation:isolate}
+.card:before,.story-step:before,.memory:before,.fun-card:before{pointer-events:none}
+.story-step:before{content:"♡";position:absolute;left:13px;bottom:7px;color:#edb4c9;font-size:19px;opacity:.7;animation:twinklePop 3s ease-in-out infinite}
+.story-step:nth-child(2):before{content:"✿"}.story-step:nth-child(3):before{content:"✧"}.story-step:nth-child(4):before{content:"🎀"}
+.memory:after{content:"✨　♡　✨";display:block;margin-top:10px;color:#fff;font-size:17px;letter-spacing:7px;animation:twinklePop 2.8s ease-in-out infinite}
+.signature:before,.signature:after{content:"✧";display:inline-block;margin:0 12px;color:#ffe5ef;animation:twinklePop 2s ease-in-out infinite}
+button{position:relative;overflow:hidden;isolation:isolate}
+button:after{content:"";position:absolute;inset:-80% auto -80% -45%;width:28%;background:#fff9;filter:blur(8px);transform:rotate(25deg);animation:buttonShimmer 5s ease-in-out infinite;pointer-events:none}
+button:active{filter:saturate(1.2);transform:scale(.96)!important}
+#belle-finale .final-card:before{content:"🎀　✧　♡　✧　🎀";display:block;text-align:center;color:#d987aa;font-size:18px;letter-spacing:5px;margin:0 0 12px;animation:ribbonWave 3s ease-in-out infinite}
+#belle-finale .final-card>img{filter:drop-shadow(0 8px 10px #d38bab55)}
+#belle-finale .final-foot:after{content:"💗　🎄　💗";display:block;margin-top:12px;font-size:22px;animation:toyBounce 2.4s ease-in-out infinite}
+#belle-finale .feedback-success{animation:cardFloatIn .8s both}
+#belle-finale .success-hearts{animation:toyBounce 2s ease-in-out infinite}
+#belle-finale .final-send{animation:buttonGlow 2.8s ease-in-out infinite}
+#music-intro .intro-card:after{content:"♡　✧　♡";position:absolute;bottom:8px;left:0;right:0;color:#e8a4c2;font-size:16px;letter-spacing:9px;opacity:.75;animation:twinklePop 2.8s infinite}
+#music-intro .intro-card{will-change:transform}
+#main-surprise.reveal .top,#main-surprise.reveal>.card,#main-surprise.reveal>#memory-intro,#main-surprise.reveal>#memory,#main-surprise.reveal>.signature{animation:cardFloatIn .9s both}
+#main-surprise.reveal>.card{animation-delay:.12s}
+#main-surprise.reveal>#memory-intro{animation-delay:.2s}
+#main-surprise.reveal>#memory{animation-delay:.28s}
+#main-surprise.reveal>.signature{animation-delay:.35s}
+@media(max-width:520px){.cute-atmosphere .extra-cute{opacity:.58}.top:after{font-size:16px}.story-step:before{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.extra-cute,.top:after,.story-step:before,.memory:after,.signature:before,.signature:after,button:after,#belle-finale .final-card:before,#belle-finale .final-foot:after,#belle-finale .success-hearts,#belle-finale .final-send,#music-intro .intro-card:after{animation:none!important}}
+
 </style></head>
 <body>
-<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas><div class="cute-atmosphere" aria-hidden="true"><span class="float-butterfly butterfly-one">🦋</span><span class="float-butterfly butterfly-two">🦋</span><span class="float-bow bow-one">🎀</span><span class="float-bow bow-two">🎀</span><span class="magic-star star-one">✦</span><span class="magic-star star-two">✧</span><span class="magic-star star-three">✧</span><span class="soft-cloud cloud-one"></span><span class="soft-cloud cloud-two"></span><span class="cute-sticker sticker-bear">🧸</span><span class="cute-sticker sticker-candy">🍬</span><span class="cute-sticker sticker-bell">🔔</span><span class="cute-sticker sticker-gift">🎁</span><span class="cute-sticker sticker-snowman">☃️</span><span class="cute-sticker sticker-cookie">🍪</span></div>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas><div class="cute-atmosphere" aria-hidden="true"><span class="float-butterfly butterfly-one">🦋</span><span class="float-butterfly butterfly-two">🦋</span><span class="float-bow bow-one">🎀</span><span class="float-bow bow-two">🎀</span><span class="magic-star star-one">✦</span><span class="magic-star star-two">✧</span><span class="magic-star star-three">✧</span><span class="soft-cloud cloud-one"></span><span class="soft-cloud cloud-two"></span><span class="cute-sticker sticker-bear">🧸</span><span class="cute-sticker sticker-candy">🍬</span><span class="cute-sticker sticker-bell">🔔</span><span class="cute-sticker sticker-gift">🎁</span><span class="cute-sticker sticker-snowman">☃️</span><span class="cute-sticker sticker-cookie">🍪</span><span class="extra-cute" style="left:18%;top:18%;font-size:25px">🌷</span><span class="extra-cute" style="right:17%;top:73%;font-size:27px">🩷</span><span class="extra-cute" style="left:46%;top:9%;font-size:22px">🧁</span><span class="extra-cute" style="right:24%;bottom:8%;font-size:25px">🐰</span><span class="extra-cute" style="left:24%;bottom:10%;font-size:23px">🍓</span></div>
 <section id="music-intro"><div class="intro-sparkles" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>♡</i><i>✦</i><i>❄</i></div><div class="intro-card"><div class="intro-ribbon">♡ FELIZ NATAL, BELLE ♡</div><div class="intro-icons"><span>🎄</span><span>✨</span><span>🎀</span></div><div class="intro-kicker">UMA SURPRESINHA</div><h1>Oii, Belle!<br><em>Tem um mimo pra você! 💗</em></h1><div class="intro-divider">୨୧ ─── ♡ ─── ୨୧</div><p>Toque aqui e venha ver! 🥹</p><button id="intro-play" type="button">🎀 Abrir surpresa 🎶</button><img id="dancing-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel dançando"><div id="intro-message" aria-live="polite"></div></div><img id="peek-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel espiando discretamente"></section>
 <audio id="christmas-audio" preload="auto" loop src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/the_mountain-christmas-background-649200.mp3"></audio>
 <main id="main-surprise">
