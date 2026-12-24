@@ -546,6 +546,75 @@ button:hover{filter:brightness(1.025)!important}
 #music-intro .intro-sparkles i{color:#fff!important;text-shadow:0 2px 8px #c18ca8!important;opacity:.7!important}
 @media(max-width:430px){#music-intro{padding:18px 15px!important}#music-intro .intro-card{padding:30px 21px 27px!important;border-radius:27px!important}#music-intro .intro-icons{margin:18px 0 14px!important}#music-intro .intro-card>p:not(#intro-message){font-size:14px!important;line-height:1.78!important}#intro-play{min-height:60px!important}#peek-santa{right:3px!important;max-height:94px!important;width:68px!important}}
 @media(prefers-reduced-motion:reduce){#intro-play{animation:none!important}}
+
+/* REFORMA VISUAL COMPLETA DA PÁGINA PRINCIPAL */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+:root{--red:#b85f83;--deep:#805b7c;--green:#6f9b8a;--gold:#e9bfd0;--cream:#fffafd}
+html{background:#f6eaf1!important}
+body{font-family:'Nunito',sans-serif!important;color:#756476!important;background:radial-gradient(ellipse at 12% 8%,#fff9fc 0,transparent 34%),radial-gradient(ellipse at 90% 76%,#e9e1f2 0,transparent 36%),linear-gradient(145deg,#f7e8ef 0%,#f5edf4 55%,#e9e4f2 100%)!important}
+body:before{opacity:.18!important;background-image:radial-gradient(#fff 1.5px,transparent 2px)!important;background-size:29px 29px!important}
+.lights{height:23px!important;opacity:.75}
+.lights i{width:8px!important;height:11px!important;box-shadow:0 0 9px 3px currentColor!important}
+main#main-surprise{width:min(720px,calc(100% - 30px))!important;padding:58px 0 45px!important}
+.top{padding:20px 15px 10px!important}
+.eyebrow{display:inline-block!important;padding:8px 15px!important;border:1px solid #efd5e1!important;border-radius:999px!important;background:#fff9fc!important;color:#a76f8b!important;font-size:10px!important;letter-spacing:.13em!important}
+#main-surprise h1{font:800 clamp(42px,10vw,68px)/1.02 'Baloo 2','Nunito',sans-serif!important;color:#b65f84!important;text-shadow:none!important;letter-spacing:-.035em!important;margin:17px 0 12px!important}
+#main-surprise h1 span{color:#8d7198!important;font-style:normal!important}
+.subtitle{max-width:490px!important;color:#796d7c!important;font-size:15px!important;line-height:1.85!important}
+.santa-wrap{height:205px!important;margin:12px auto 0!important}
+.santa-wrap:before{width:190px!important;height:190px!important;background:#f3cddd88!important;filter:blur(35px)!important}
+.santa{height:195px!important;filter:drop-shadow(0 12px 14px #94768b22)!important}
+.card,.fun-card{border:1px solid #efd8e3!important;border-radius:27px!important;padding:27px 23px!important;background:linear-gradient(155deg,#fffefd 0%,#fffafd 65%,#fff1f6 100%)!important;color:#746575!important;box-shadow:0 17px 42px #9b789018,0 4px 0 #ecd8e3!important}
+.card:before{content:"🎀  ✧  ♡"!important;color:#d58eaa!important;letter-spacing:6px!important}
+.card h2,.fun-card h3{font:800 28px/1.15 'Baloo 2','Nunito',sans-serif!important;color:#b65f84!important}
+.card p,.fun-card>p{color:#756a78!important;font-size:14px!important;line-height:1.9!important}
+.highlight{color:#b44f78!important}
+.actions{gap:12px!important;margin:23px 0 10px!important}
+#open-letter-page,button,#main-surprise button{font-family:'Nunito',sans-serif!important;font-weight:900!important}
+#open-letter-page,#main-surprise button{min-height:52px!important;padding:14px 20px!important;border:1px solid #fff!important;border-radius:17px!important;background:linear-gradient(135deg,#f9dce8,#efbfd3)!important;color:#89536e!important;box-shadow:0 4px 0 #dba9c1,0 9px 20px #b77f9a22!important;text-decoration:none!important;transition:transform .2s,filter .2s!important}
+#main-surprise button.secondary{background:linear-gradient(135deg,#fff,#f8edf4)!important;color:#a15e7f!important;box-shadow:0 4px 0 #e6d4e0,0 8px 18px #9c789018!important}
+#main-surprise button:active,#open-letter-page:active{transform:translateY(2px) scale(.985)!important}
+#memory-intro{border:1px solid #efd8e3!important;border-radius:26px!important;background:linear-gradient(145deg,#fffefd,#fff0f5)!important;color:#756575!important;box-shadow:0 14px 32px #9b789018!important}
+#memory-intro h3{font:800 27px 'Baloo 2','Nunito',sans-serif!important;color:#b65f84!important}
+#memory-intro p{color:#756a78!important;line-height:1.85!important}
+.memory{border:1px solid #efd8e3!important;background:linear-gradient(155deg,#fffefd,#fff2f7)!important;border-radius:27px!important;padding:23px!important;box-shadow:0 14px 32px #9b789018!important}
+.memory h3{font:800 26px 'Baloo 2','Nunito',sans-serif!important;color:#b65f84!important}
+.memory p{color:#796b7a!important}
+.memory-frame{border:5px solid #fff!important;background:#f8e4ed!important;border-radius:20px!important;box-shadow:0 9px 22px #98768b20!important}
+.winter-wish{position:relative!important;overflow:hidden!important;margin:30px 0!important;padding:44px 25px 35px!important;border:1px solid #e8d3e2!important;border-radius:29px!important;background:radial-gradient(circle at 50% 0,#d9bfdc 0,#b99abd 40%,#8d789f 100%)!important;box-shadow:0 17px 40px #92738f30!important}
+.winter-wish h2{font:800 clamp(28px,7vw,39px)/1.15 'Baloo 2','Nunito',sans-serif!important;color:#fff8fc!important}
+.winter-wish p{color:#fff5fa!important;line-height:1.9!important}
+.winter-wish .winter-kicker{color:#ffe5ef!important;letter-spacing:.15em!important}
+.winter-moon{color:#fff0c7!important}
+.teddy-message{margin:32px auto!important;gap:12px!important}
+.teddy-paper{border:1px solid #efd8e3!important;border-radius:18px!important;background:linear-gradient(145deg,#fffefd,#fff4f8)!important;box-shadow:0 5px 0 #ecd8e3,0 13px 28px #98768b18!important}
+.teddy-paper h2{font:800 27px 'Baloo 2','Nunito',sans-serif!important;color:#b65f84!important}
+.teddy-paper p{color:#756a78!important;line-height:1.85!important}
+.teddy-sign{color:#a96c89!important}
+.keepsake-note{position:relative!important;margin:30px 0!important;padding:34px 25px!important;border:1px solid #ecd4df!important;border-radius:26px!important;background:linear-gradient(155deg,#fffefa,#fff3f7)!important;color:#746575!important;box-shadow:0 16px 38px #99768d1c,0 4px 0 #ecd8e3!important}
+.keepsake-note h2{font:800 clamp(25px,6vw,34px)/1.2 'Baloo 2','Nunito',sans-serif!important;color:#b65f84!important}
+.keepsake-note p{font-size:14px!important;line-height:1.9!important;color:#766a78!important}
+.note-label{color:#b47a94!important;letter-spacing:.15em!important}
+.note-sign{color:#a96786!important}
+.signature{color:#a87994!important}
+#belle-finale .final-card{border:1px solid #efd5e2!important;border-radius:30px!important;background:linear-gradient(155deg,#fffefd,#fff0f6)!important;color:#746575!important;box-shadow:0 20px 55px #8d69851f!important}
+#belle-finale .final-card h2{font:800 30px 'Baloo 2','Nunito',sans-serif!important;color:#b65f84!important}
+#belle-finale .final-card p{color:#766a78!important;line-height:1.85!important}
+#belle-finale label{color:#a15f7e!important}
+#belle-finale textarea,#belle-finale input{border:1px solid #efd5e2!important;border-radius:14px!important;background:#fffafd!important;color:#705d6d!important}
+#belle-finale .final-send{background:linear-gradient(135deg,#f9dce8,#efbfd3)!important;color:#89536e!important}
+@media(max-width:480px){
+ main#main-surprise{padding:43px 0 34px!important}
+ .top{padding:15px 7px 8px!important}
+ .santa-wrap{height:175px!important}
+ .santa{height:170px!important}
+ .card,.fun-card{padding:23px 18px!important;border-radius:24px!important}
+ .actions{flex-direction:column!important}
+ #open-letter-page,#main-surprise button{width:100%!important}
+ .teddy-message{align-items:flex-end!important}
+ .teddy-paper{padding:21px 17px!important}
+ .keepsake-note{padding:28px 19px!important}
+}
 </style></head>
 <body>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas><div class="cute-atmosphere" aria-hidden="true"><span class="float-butterfly butterfly-one">🦋</span><span class="float-butterfly butterfly-two">🦋</span><span class="float-bow bow-one">🎀</span><span class="float-bow bow-two">🎀</span><span class="magic-star star-one">✦</span><span class="magic-star star-two">✧</span><span class="magic-star star-three">✧</span><span class="soft-cloud cloud-one"></span><span class="soft-cloud cloud-two"></span><span class="cute-sticker sticker-bear">🧸</span><span class="cute-sticker sticker-candy">🍬</span><span class="cute-sticker sticker-bell">🔔</span><span class="cute-sticker sticker-gift">🎁</span><span class="cute-sticker sticker-snowman">☃️</span><span class="cute-sticker sticker-cookie">🍪</span><span class="extra-cute" style="left:18%;top:18%;font-size:25px">🌷</span><span class="extra-cute" style="right:17%;top:73%;font-size:27px">🩷</span><span class="extra-cute" style="left:46%;top:9%;font-size:22px">🧁</span><span class="extra-cute" style="right:24%;bottom:8%;font-size:25px">🐰</span><span class="extra-cute" style="left:24%;bottom:10%;font-size:23px">🍓</span></div>
