@@ -70,6 +70,55 @@ button:active{transform:scale(.96)}button:hover{transform:translateY(-3px);filte
 .long-letter{margin-top:24px}.letter-heading{text-align:center;padding:22px 10px 30px;color:#683a32}.letter-heading>span{display:inline-block;padding:8px 14px;border-radius:99px;background:#f8e2c5;color:#9a2336;font-size:12px;font-weight:800;letter-spacing:.06em}.letter-heading h2{font:800 clamp(27px,6vw,38px)/1.12 'Playfair Display',serif;color:#9a2336;margin:16px 0 9px}.letter-heading p{font-size:14px;color:#815b4c}.story-step{position:relative;margin:0 0 18px;padding:25px 22px 27px;border-radius:22px;background:linear-gradient(145deg,#fffdf7,#f9e8d8);border:1px solid #f0d5b4;box-shadow:0 10px 28px #6b35201a;color:#593323;opacity:0;transform:translateY(38px) scale(.985);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.story-step.visible{opacity:1;transform:none}.story-step:after{content:'✦';position:absolute;right:18px;top:14px;color:#d6a35f;font-size:19px;animation:twinkle 2s infinite alternate}.story-icon{font-size:31px;margin-bottom:8px;display:inline-block;animation:float 3s ease-in-out infinite}.story-label{display:block;color:#a34b53;text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:800;margin-bottom:9px}.story-step h3{font:700 clamp(21px,5vw,27px)/1.2 'Playfair Display',serif;color:#98253b;margin:0 24px 13px 0}.story-step p{font-size:15px;line-height:1.9;margin:0 0 12px}.final-step{background:linear-gradient(145deg,#fff5e8,#ffe2e8);border-color:#efc5c8}.letter-sign{text-align:center;font:italic 17px/1.8 'Playfair Display',serif;color:#963047;margin-top:23px}.letter-sign strong{font-size:22px;font-style:normal}.letter-foot{text-align:center;padding:18px 8px;color:#9a5a4b;font-size:12px;font-weight:700;letter-spacing:.04em}
 .fun-zone{margin:42px 0 24px}.fun-title{text-align:center;margin:0 auto 20px}.fun-title>span{font-size:10px;font-weight:800;letter-spacing:.2em;color:#f6d99a}.fun-title h2{font:800 clamp(29px,7vw,40px)/1.1 'Playfair Display',serif;color:#ffe2a5;margin:10px 0}.fun-title p{font-size:14px;color:#e7f0e7;line-height:1.6}.fun-card{position:relative;margin:16px 0;padding:24px 20px 25px;text-align:center;border-radius:24px;background:linear-gradient(145deg,#fffaf0,#f8e6d7);color:#593323;border:1px solid #f4d58a;box-shadow:0 14px 34px #0003;overflow:hidden}.fun-card h3{font:700 24px/1.2 'Playfair Display',serif;color:#9a2336;margin:8px 0}.fun-card>p{font-size:14px;line-height:1.65;margin:0 auto 16px;max-width:440px}.fun-icon{font-size:35px;animation:float 3s ease-in-out infinite}@media(max-width:480px){.fun-card{padding:22px 16px}.heart-hunt{height:170px}.globe-dome{width:145px;height:145px}}
 @media(max-width:480px){main{padding-top:66px}.santa-wrap{height:220px}.santa{height:220px}.card{padding:24px 19px}.card h2{font-size:24px}}
+
+/* Toque mais delicado, doce e acolhedor */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+:root{--red:#d85d7c;--deep:#8d3d61;--green:#276b58;--gold:#f6cf83;--cream:#fff8f5}
+body{font-family:'Nunito',sans-serif;background:radial-gradient(ellipse at 12% 8%,#8e647f 0,#573d60 34%,#283f46 100%)}
+body:after{content:"♡   ✧   ♡   ✧   ♡";position:fixed;inset:auto 0 10px;text-align:center;color:#ffe3ef;opacity:.22;font-size:22px;letter-spacing:18px;pointer-events:none;z-index:0}
+#music-intro{background:radial-gradient(ellipse at 50% 12%,#f3b8cb 0,#b56b8b 43%,#533b61 100%)}
+#music-intro .intro-card{border:2px solid #fff;background:linear-gradient(145deg,#fffdfc,#fff0f5 75%,#fce3e9);border-radius:34px;box-shadow:0 22px 65px #38203955,0 0 0 8px #ffffff22}
+#music-intro h1,h1,.card h2,.letter-heading h2,.story-step h3,.fun-title h2,.fun-card h3,#memory-intro h3,.memory h3{font-family:'Baloo 2','Nunito',sans-serif}
+#music-intro h1{color:#c34d76;font-size:clamp(34px,8vw,49px);line-height:1.02}
+#music-intro p{color:#765064}
+#intro-play,#start-music{border:2px solid #fff;background:linear-gradient(135deg,#ffe5ee,#ffc4d8 50%,#f7c7a7);color:#873d60;box-shadow:0 10px 28px #b45e8050,0 0 0 5px #fff8}
+h1{font-size:clamp(42px,9vw,73px);color:#fff7fb;text-shadow:0 5px 22px #261a3b55}
+h1 span{color:#ffd6e5}
+.eyebrow{display:inline-block;padding:8px 15px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff18;color:#ffe0eb;letter-spacing:.1em}
+.subtitle{color:#fff1f6}
+.santa-wrap:before{background:#ffd6e555;filter:blur(34px)}
+.card,.fun-card{border:2px solid #fff;background:linear-gradient(145deg,#fffdfb,#fff0f4);border-radius:30px;box-shadow:0 18px 45px #251a3445,0 0 0 5px #ffffff12}
+.card:before{content:"🎀  ✧  ♡";color:#dc7795;letter-spacing:5px}
+.card h2,.fun-card h3{color:#c34d76}
+.card p,.fun-card>p{color:#684957}
+.highlight{color:#c43f6d}
+button{border:2px solid #fff;background:linear-gradient(135deg,#ffe1eb,#ffc4d8);color:#873d60;box-shadow:0 8px 20px #a34d6d30;font-weight:900}
+button.secondary{background:linear-gradient(135deg,#fff,#fce8f0);color:#a34368}
+.story-step{border:2px solid #fff;background:linear-gradient(145deg,#fffefd,#fff0f4);border-radius:27px;box-shadow:0 12px 28px #281a301c}
+.story-step:after{content:"♡";color:#e58ba8}
+.story-label{color:#c25c7c}
+.story-step h3,.letter-heading h2{color:#bd4e75}
+.letter-heading>span{background:#ffe5ed;color:#b54c70;border:1px solid #f8c9d8}
+.letter-heading p{color:#ffe5ef}
+.final-step{background:linear-gradient(145deg,#fff8f0,#ffe4ec);border-color:#f5c4d4}
+.letter-sign{color:#b34b70}
+#memory-intro{border:2px solid #fff;background:linear-gradient(145deg,#fffdfb,#ffe8ef);border-radius:28px}
+#memory-intro h3{color:#c34d76}
+.memory{border:1px solid #ffffff70;background:#ffffff20;border-radius:26px}
+.memory h3{color:#ffe1ec}
+.memory p{color:#fff4f7}
+.memory-frame{border:5px solid #fff;border-radius:22px;background:#ffe2eb;box-shadow:0 10px 28px #26182e40}
+.fun-title h2{color:#ffe1ec}
+.fun-title p{color:#fff0f5}
+.fun-card{padding:28px 22px}
+.globe-button{background:transparent;border:0;box-shadow:none;padding:8px}
+.globe-button:hover{filter:none;transform:translateY(-3px) scale(1.02)}
+.globe-base{background:linear-gradient(90deg,#f5c1d1,#fff0f5,#e9a9bf);color:#8e3e60;border-radius:10px 10px 18px 18px;padding:10px 24px;font-weight:900;box-shadow:0 7px 14px #7b3a5830}
+.fun-result{color:#a44669}
+.signature{color:#ffe0eb;font-weight:800;letter-spacing:.06em}
+#love{background:linear-gradient(135deg,#ffe5ee,#ffc5d8);color:#913d62}
+@media(max-width:480px){.card{border-radius:25px}.story-step{padding:23px 19px}.fun-title h2{font-size:34px}}
+
 </style></head>
 <body>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas>
@@ -79,26 +128,26 @@ button:active{transform:scale(.96)}button:hover{transform:translateY(-3px);filte
 <header class="top">
 <div class="eyebrow">Uma surpresa especial de Natal ✨</div>
 <h1>Feliz Véspera<br><span>de Natal, Belle!</span></h1>
-<p class="subtitle">Hoje tem uma surpresa preparada com carinho, especialmente para você. 🎄❤️</p>
+<p class="subtitle">Preparei esse cantinho todinho pensando em você. Espero que cada detalhe te faça sorrir! 🎀💗</p>
 <div class="santa-wrap"><img class="santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel sorridente de roupa vermelha"></div>
 </header>
 
 <section class="card">
 <h2>Ho, ho, ho! Uma mensagem para você…</h2>
 <p>🎁 <span class="highlight">Você foi a segunda a receber esse link!</span> Meus parabéns, Belle!!</p>
-<p>Isso significa que você recebeu uma lembrancinha digital feita com muito carinho. Que seu Natal seja cheio de sorrisos sinceros, abraços apertados, paz, amor e momentos que virem recordações lindas.</p>
+<p>Isso significa que você ganhou um cantinho especial na internet, feito todinho com carinho, só para você. 🥹 Que seu Natal seja cheio de sorrisos sinceros, abraços apertados, paz, amor e momentos que virem recordações lindas.</p>
 <p>Que nunca faltem motivos para sorrir, sonhos para realizar e pessoas especiais para deixar seus dias mais felizes. Você merece um Natal mágico! ✨</p>
 <div class="actions"><button id="open" type="button">💌 Abrir cartinha da Belle</button><button class="secondary" id="show-memory" type="button">🎀 Uma recordação nossa</button><button class="secondary" id="love" type="button">💖 Chuva de carinho</button></div>
 <div id="letter" class="long-letter">
-<div class="letter-heading"><span>✉️ Uma cartinha feita com carinho</span><h2>Isa, leia até o final… ❤️</h2><p>Não tenha pressa. Cada pedacinho dessa mensagem foi pensado com carinho.</p></div>
+<div class="letter-heading"><span>✉️ Uma cartinha feita com carinho</span><h2>Isa, leia até o final… ❤️</h2><p>Leia no seu tempinho. Tem um abraço meu escondidinho em cada palavra. 🥹</p></div>
 <div class="story-step"><div class="story-icon">🎄</div><span class="story-label">Para começar</span><h3>Oi, Belle. Ou melhor… minha querida Isa! ❤️</h3><p>Eu queria fazer algo diferente neste Natal. Não queria simplesmente mandar um “feliz Natal” e pronto, como se fosse só mais uma mensagem qualquer. Queria preparar uma surpresa que tivesse um pouquinho de mim, que mostrasse o carinho que tenho por você e que, quando você lesse, sentisse que alguém tirou um tempinho do próprio dia só para te fazer sorrir.</p><p>Talvez seja só uma página na internet para quem olha de fora. Mas, para mim, cada detalhe aqui tem um motivo: lembrar você de que é especial e de que sua amizade é algo que eu valorizo de verdade.</p></div>
 <div class="story-step"><div class="story-icon">💗</div><span class="story-label">Sobre nossa amizade</span><h3>Tem pessoas que deixam os dias mais leves</h3><p>Isa, nem sempre a gente encontra palavras bonitas na hora certa. Às vezes a correria, as brincadeiras e as conversas do dia a dia fazem a gente esquecer de dizer o quanto certas pessoas são importantes. Então hoje eu quis parar um pouquinho e escrever.</p><p>Quero que você saiba que eu gosto muito de ter você por perto. Gosto da sua presença, das nossas conversas, das risadas e até daqueles momentos simples que talvez pareçam pequenos, mas que acabam virando lembranças boas. Amizade também é isso: construir carinho nas coisas mais comuns, sem precisar de grandes acontecimentos.</p></div>
 <div class="story-step"><div class="story-icon">✨</div><span class="story-label">Um desejo sincero</span><h3>Que você nunca duvide do seu valor</h3><p>Eu espero, de coração, que a vida seja gentil com você. Que nos dias difíceis você encontre força para continuar, que nos dias felizes consiga aproveitar cada segundo e que nunca faltem pessoas que te respeitem, te escutem e torçam pela sua felicidade.</p><p>Que você realize os sonhos que guarda em silêncio, conquiste coisas que hoje parecem distantes e descubra motivos para se orgulhar de si mesma. E, quando alguma coisa não sair como você imaginou, que você se lembre de que um momento ruim não define sua história inteira. Você ainda tem tanta coisa bonita para viver.</p></div>
-<div class="story-step"><div class="story-icon">🤍</div><span class="story-label">Uma coisa que quero que saiba</span><h3>Você não precisa estar bem o tempo todo</h3><p>Se algum dia bater tristeza, cansaço ou aquela sensação de que ninguém entende muito bem o que está acontecendo, espero que você se lembre de que não precisa fingir estar feliz o tempo inteiro. Você pode ter dias ruins, pode se sentir perdida, pode chorar e recomeçar quantas vezes precisar.</p><p>Não estou escrevendo isso esperando alguma resposta ou querendo que você diga algo bonito de volta. Só quero deixar registrado um carinho sincero. Torço para que você seja feliz de verdade, não só nas fotos ou nas datas especiais, mas também naqueles dias comuns em que ninguém está vendo.</p></div>
+<div class="story-step"><div class="story-icon">🤍</div><span class="story-label">Uma coisa que quero que saiba</span><h3>Até nos dias em que o sorriso demora</h3><p>Se algum dia bater tristeza, cansaço ou aquela sensação de que ninguém entende muito bem o que está acontecendo, espero que você se lembre de que não precisa fingir estar feliz o tempo inteiro. Você pode ter dias ruins, pode se sentir perdida, pode chorar e recomeçar quantas vezes precisar.</p><p>Não estou escrevendo isso esperando alguma resposta ou querendo que você diga algo bonito de volta. Só quero deixar registrado um carinho sincero. Torço para que você seja feliz de verdade, não só nas fotos ou nas datas especiais, mas também naqueles dias comuns em que ninguém está vendo.</p></div>
 <div class="story-step"><div class="story-icon">👭</div><span class="story-label">As pessoas especiais</span><h3>Que nunca faltem boas companhias</h3><p>Sei que a Ana é sua melhor amiga, e espero que vocês continuem colecionando muitas histórias, risadas e momentos especiais juntas. É muito bom quando a vida coloca pessoas queridas no nosso caminho e a gente encontra nelas companhia para tantas fases diferentes.</p><p>Também fico feliz por poder chamar você de amiga. Cada amizade tem seu jeitinho, seu espaço e suas lembranças, e a nossa merece ser tratada com carinho. Que a gente ainda tenha muitas conversas, brincadeiras e momentos bons pela frente.</p></div>
 <div class="story-step"><div class="story-icon">🎁</div><span class="story-label">Neste Natal</span><h3>Meu desejo para você, Belle</h3><p>Que nesta véspera de Natal sua casa tenha paz, seu coração tenha esperança e seu rosto encontre muitos motivos para sorrir. Que você receba amor em forma de abraço, cuidado em forma de atitudes e alegria nas pequenas surpresas. Que o próximo ano traga oportunidades, saúde, aprendizados e realizações.</p><p>E se em algum momento você esquecer o quanto é querida, volte aqui e leia essas palavras outra vez. Não porque sejam perfeitas, mas porque foram escritas com sinceridade. Eu queria que você tivesse uma lembrança bonita deste Natal — e que soubesse que alguém desejou coisas boas para você com todo o carinho.</p></div>
-<div class="story-step final-step"><div class="story-icon">❤️</div><span class="story-label">Do fundo do coração</span><h3>Obrigada por ser minha amiga</h3><p>Belle, Isa… espero que você tenha sentido um pouquinho do carinho que coloquei em cada parte desta surpresa. Talvez eu não consiga expressar tudo perfeitamente, mas uma coisa é verdade: desejo que você seja muito feliz. Que nunca perca esse brilho que faz você ser você, e que a vida te devolva em dobro todo o bem que merece.</p><p>Feliz Natal, minha amiga! Que essa data seja linda e que venham muitos outros Natais, novas histórias e lembranças boas. Guarde essa cartinha como um abraço meu, mesmo que seja através de uma tela. 🥹💗</p><div class="letter-sign">Com muito carinho,<br><strong>Vinicius (Vini) ❤️</strong></div></div>
-<div class="letter-foot">✨ Desça devagar… cada parte aparece com carinho. ✨</div>
+<div class="story-step final-step"><div class="story-icon">❤️</div><span class="story-label">Do fundo do coração</span><h3>Que bom que nossos caminhos se encontraram</h3><p>Belle, Isa… espero que você tenha sentido um pouquinho do carinho que coloquei em cada parte desta surpresa. Talvez eu não consiga expressar tudo perfeitamente, mas uma coisa é verdade: desejo que você seja muito feliz. Que nunca perca esse brilho que faz você ser você, e que a vida te devolva em dobro todo o bem que merece.</p><p>Feliz Natal, minha amiga! Que essa data seja linda e que venham muitos outros Natais, novas histórias e lembranças boas. Guarde essa cartinha como um abraço bem apertado meu. E, se um dia você se esquecer de como é querida, volta aqui. Talvez eu não esteja pertinho nesse instante, mas esse carinho vai continuar aqui, esperando por você. 🥹💗</p><div class="letter-sign">Com muito carinho,<br><strong>Vinicius (Vini) ❤️</strong></div></div>
+<div class="letter-foot">🎀 Vai descendo devagarinho… fiz tudo isso pensando no seu sorriso. 🎀</div>
 </div>
 </section>
 <section id="memory-intro">
@@ -122,12 +171,6 @@ button:active{transform:scale(.96)}button:hover{transform:translateY(-3px);filte
 <div class="fun-icon">❄️</div><h3>Um Natal dentro de um globo</h3><p>Toque no globo e faça a neve cair nesse pequeno mundo mágico.</p>
 <button type="button" class="globe-button" id="snow-globe" aria-label="Agitar globo de neve"><span class="globe-dome"><span class="globe-scene">🎄<br>✨</span><span class="globe-snow" id="globe-snow">❄️　·　❄️<br>·　❄️　·</span></span><span class="globe-base">Isa's Christmas ✨</span></button>
 <div class="fun-result visible-result" id="globe-result" aria-live="polite">Que a magia do Natal acompanhe você! 🤍</div>
-</div>
-<div class="fun-card hunt-card">
-<div class="fun-icon">💝</div><h3>Desafio: encontre os 5 corações!</h3><p>Tem cinco coraçõezinhos escondidos aqui. Toque em cada um para encontrar todos!</p>
-<div class="heart-hunt" id="heart-hunt"><button type="button" class="hidden-heart h1" aria-label="Encontrar coração 1">💗</button><button type="button" class="hidden-heart h2" aria-label="Encontrar coração 2">💗</button><button type="button" class="hidden-heart h3" aria-label="Encontrar coração 3">💗</button><button type="button" class="hidden-heart h4" aria-label="Encontrar coração 4">💗</button><button type="button" class="hidden-heart h5" aria-label="Encontrar coração 5">💗</button><span class="hunt-hint">Procure por toda a caixinha… 👀</span></div>
-<div class="hunt-progress" id="hunt-progress">0 de 5 corações encontrados</div>
-<div class="fun-result" id="final-gift" aria-live="polite"><strong>Tem um último presentinho esperando…</strong><br>Encontre todos os corações para desbloquear! 🎄</div>
 </div>
 </section>
 <div class="signature">Com carinho, <strong>Feito por Vini ❤️</strong></div>
