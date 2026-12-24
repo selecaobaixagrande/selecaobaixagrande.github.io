@@ -210,7 +210,7 @@ personalMessages.forEach(([name,message])=>{
 });
 
 const names=document.getElementById("names");
-classmates.forEach((name,i)=>{const el=document.createElement("div");el.className="name";el.textContent=name;el.style.animationDelay=(i*.045)+"s";names.appendChild(el)});
+if(names){classmates.forEach((name,i)=>{const el=document.createElement("div");el.className="name";el.textContent=name;el.style.animationDelay=(i*.045)+"s";names.appendChild(el)});}
 const bgVideo=document.getElementById("bg-video");
 const dayCode=document.getElementById("day-code");
 const codeError=document.getElementById("code-error");
