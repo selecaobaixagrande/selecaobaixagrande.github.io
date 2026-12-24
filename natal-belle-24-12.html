@@ -119,10 +119,35 @@ button.secondary{background:linear-gradient(135deg,#fff,#fce8f0);color:#a34368}
 #love{background:linear-gradient(135deg,#ffe5ee,#ffc5d8);color:#913d62}
 @media(max-width:480px){.card{border-radius:25px}.story-step{padding:23px 19px}.fun-title h2{font-size:34px}}
 
+/* Abertura mais fofinha */
+#music-intro{background:radial-gradient(circle at 50% 18%,#ffdce8 0,#e9a9c2 34%,#aa6f91 68%,#5c456d 100%)}
+#music-intro:before,#music-intro:after{content:"♡";position:absolute;color:#fff8;pointer-events:none;font-size:clamp(70px,15vw,150px);animation:introFloat 5s ease-in-out infinite}
+#music-intro:before{left:7%;top:10%}#music-intro:after{right:8%;bottom:8%;animation-delay:1.5s}
+@keyframes introFloat{50%{translate:0 -18px;rotate:12deg;opacity:.55}}
+#music-intro .intro-card{position:relative;width:min(540px,100%);padding:34px 25px 25px;border:3px solid #fff;border-radius:38px;background:linear-gradient(155deg,#fffefd,#fff3f7 58%,#ffe5ed);box-shadow:0 25px 75px #57314f66,0 0 0 9px #ffffff24;overflow:hidden}
+#music-intro .intro-card:before{content:"";position:absolute;inset:9px;border:1px dashed #efb4c7;border-radius:29px;pointer-events:none}
+.intro-ribbon{position:relative;z-index:1;display:inline-block;padding:7px 17px;border-radius:99px;background:#ffe4ed;color:#b44e76;font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.intro-icons{position:relative;z-index:1;display:flex;justify-content:center;gap:15px;margin:16px 0 3px;font-size:35px}
+.intro-icons span{display:inline-block;filter:drop-shadow(0 4px 5px #c77c9a40);animation:introIcon 2.4s ease-in-out infinite}
+.intro-icons span:nth-child(2){animation-delay:.3s}.intro-icons span:nth-child(3){animation-delay:.6s}
+@keyframes introIcon{50%{transform:translateY(-7px) rotate(5deg)}}
+.intro-kicker{position:relative;z-index:1;color:#bd7790;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-top:9px}
+#music-intro h1{position:relative;z-index:1;margin:12px 0;color:#bd5278;font:800 clamp(35px,8vw,49px)/.98 'Baloo 2','Nunito',sans-serif}
+#music-intro h1 em{display:inline-block;margin-top:8px;color:#8f668b;font-size:.72em;font-style:normal;line-height:1.12}
+.intro-divider{position:relative;z-index:1;color:#dc8da9;font-size:15px;letter-spacing:.1em;margin:15px 0}
+#music-intro .intro-card>p:not(#intro-message){position:relative;z-index:1;max-width:410px;margin:0 auto 20px;color:#76546a;font-size:15px;line-height:1.85}
+#intro-play{position:relative;z-index:1;min-height:66px;border:2px solid white;border-radius:22px;background:linear-gradient(135deg,#ffe5ef,#ffc4d9 55%,#f6c6b2);color:#914363;font:900 17px 'Nunito',sans-serif;box-shadow:0 10px 24px #bc668850,0 0 0 5px #f9dce755;animation:introPulse 2.2s ease-in-out infinite}
+@keyframes introPulse{50%{transform:translateY(-3px) scale(1.025);box-shadow:0 15px 30px #bc668866,0 0 0 9px #f9dce733}}
+#dancing-santa{position:relative;z-index:1;width:min(205px,58vw);height:185px;margin:9px auto -3px;filter:drop-shadow(0 9px 12px #8c547044)}
+#music-intro.dancing #dancing-santa{animation:santaDance .48s ease-in-out infinite alternate,introPop .55s ease-out}
+@keyframes introPop{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+#intro-message{position:relative;z-index:1;min-height:0;margin:8px 0 0!important;color:#bd5b7d!important;font-size:13px!important;font-weight:800}
+.intro-foot{position:relative;z-index:1;margin-top:17px;color:#b97890;font:italic 14px 'Baloo 2','Nunito',sans-serif}
+@media(max-width:420px){#music-intro{padding:15px}#music-intro .intro-card{padding:27px 19px 22px;border-radius:31px}.intro-icons{font-size:30px}#music-intro h1{font-size:37px}}
 </style></head>
 <body>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas>
-<section id="music-intro"><div class="intro-card"><div style="font-size:34px">🎄✨🎁</div><h1>Uma surpresa de Natal espera por você, Belle!</h1><p>Antes de abrir sua surpresa, aperte no botão e deixe uma musiquinha natalina tocar. ❤️</p><button id="intro-play" type="button">🎶 Ouvir música e continuar 🎶</button><img id="dancing-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel de corpo inteiro dançando"><p id="intro-message">Prometo que o Papai Noel vai fazer uma dancinha KKKKK 😂</p></div></section>
+<section id="music-intro"><div class="intro-card"><div class="intro-ribbon">♡ feito com carinho ♡</div><div class="intro-icons"><span>🎄</span><span>✨</span><span>🎁</span></div><div class="intro-kicker">uma cartinha de Natal para você</div><h1>Oii, Belle!<br><em>tem uma surpresa linda te esperando…</em></h1><div class="intro-divider">୨୧ ───── ♡ ───── ୨୧</div><p>Preparei esse cantinho especialmente para você. Antes de entrar, coloque a musiquinha e venha viver um pouquinho dessa magia comigo! 🥹💗</p><button id="intro-play" type="button">🎀 Tocar a musiquinha e abrir 🎶</button><img id="dancing-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel de corpo inteiro dançando"><p id="intro-message">O Papai Noel está ensaiando uma dancinha só pra você KKKKK 🎅💕</p><div class="intro-foot">com amor, Vini ❤️</div></div></section>
 <audio id="christmas-audio" preload="auto" loop src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/the_mountain-christmas-background-649200.mp3"></audio>
 <main id="main-surprise">
 <header class="top">
