@@ -37,13 +37,20 @@ button{border:1px solid #fff5;border-radius:999px;padding:14px 21px;background:l
 button.secondary{background:linear-gradient(135deg,#fff,#ffe9ed);color:#98253b}
 button:active{transform:scale(.96)}button:hover{transform:translateY(-3px);filter:brightness(1.06)}
 #letter{display:none;margin-top:16px;animation:arrive .8s both}#letter.show{display:block}
-#memory{scroll-margin-top:25px}
-.memory-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:650px;margin:18px auto}
+#memory{scroll-margin-top:25px;display:none}
+#memory.show{display:block;animation:memoryIn 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes memoryIn{0%{opacity:0;transform:translateY(35px) scale(.94);filter:blur(7px)}70%{filter:blur(0)}100%{opacity:1;transform:none}}
+#memory-intro{display:none;text-align:center;margin:18px 0 8px;padding:23px 18px;border-radius:22px;background:linear-gradient(145deg,#fff9f0,#ffe5e8);color:#673b35;box-shadow:0 12px 32px #0003;animation:memoryIn .8s both}
+#memory-intro.show{display:block}
+#memory-intro .bow{font-size:35px;animation:float 2.5s ease-in-out infinite}
+#memory-intro h3{font-family:'Playfair Display',serif;color:#a12642;font-size:25px;margin:8px 0}
+#memory-intro p{font-size:15px;line-height:1.8;margin:0 auto 17px;max-width:500px}
+#memory-photos{display:none}
+#memory-photos.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:650px;margin:18px auto;animation:memoryIn 1.1s both}
 .memory-frame{margin:0;border:6px solid #fff8ec;border-radius:17px;padding:6px;background:#f0d8b6;box-shadow:0 8px 25px #0003}
 .memory-frame:nth-child(odd){transform:rotate(-2deg)}.memory-frame:nth-child(even){transform:rotate(2deg)}
 .memory-frame img{display:block;width:100%;height:230px;object-fit:cover;border-radius:10px}
-.memory-frame .photo-note{color:#87503b;font-size:12px;padding:9px 5px 3px;font-weight:700}
-@media(max-width:480px){.memory-photos{grid-template-columns:1fr;max-width:390px}.memory-frame img{height:auto;max-height:420px;object-fit:contain}}
+@media(max-width:480px){#memory-photos.show{grid-template-columns:1fr;max-width:390px}.memory-frame img{height:auto;max-height:420px;object-fit:contain}}
 .pop{position:fixed;z-index:8;pointer-events:none;animation:pop .9s ease-out forwards}
 @keyframes pop{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translateY(-90px) scale(1.4);opacity:0}}
 .memory{margin-top:20px;border:1px solid #ffffff40;background:#ffffff10;border-radius:20px;padding:19px;text-align:center;backdrop-filter:blur(8px)}
@@ -68,16 +75,22 @@ button:active{transform:scale(.96)}button:hover{transform:translateY(-3px);filte
 <p>🎁 <span class="highlight">Você foi a segunda a receber esse link!</span> Meus parabéns, Belle!!</p>
 <p>Isso significa que você recebeu uma lembrancinha digital feita com muito carinho. Que seu Natal seja cheio de sorrisos sinceros, abraços apertados, paz, amor e momentos que virem recordações lindas.</p>
 <p>Que nunca faltem motivos para sorrir, sonhos para realizar e pessoas especiais para deixar seus dias mais felizes. Você merece um Natal mágico! ✨</p>
-<div class="actions"><button id="open" type="button">💌 Abrir cartinha da Belle</button><button class="secondary" id="go-memory" type="button">📸 Ver recordação</button><button class="secondary" id="love" type="button">💖 Chuva de carinho</button></div>
+<div class="actions"><button id="open" type="button">💌 Abrir cartinha da Belle</button><button class="secondary" id="show-memory" type="button">🎀 Uma recordação nossa</button><button class="secondary" id="love" type="button">💖 Chuva de carinho</button></div>
 <div id="letter">
 <p><strong>Belle,</strong> que essa pequena surpresa consiga arrancar um sorriso seu. Às vezes, os gestos mais simples guardam um carinho enorme. Espero que você guarde essa recordação com o mesmo carinho com que ela foi preparada. ❤️</p>
 <p style="text-align:center;font-family:'Playfair Display',serif;font-size:22px;color:#9a2336;margin-top:16px">Um Natal lindo para você! ✨</p>
 </div>
 </section>
+<section id="memory-intro">
+<div class="bow">🎀</div>
+<h3>Antes de abrir essa lembrança…</h3>
+<p>Belle, primeiro: desculpa pelo jeito que eu tô na foto KKKKK 😭😂❤️ Eu só tinha achado essas, mas queria colocar uma recordação nossa aqui porque até os momentos mais simples ficam especiais quando a gente guarda com carinho. Espero que você goste! 🥹💗</p>
+<button id="reveal-photos" type="button">💗 Agora pode ver a recordação</button>
+</section>
 <section class="memory" id="memory">
 <div class="emoji">📸 💝</div>
 <h3>Uma recordação especial</h3>
-<div class="memory-photos">
+<div class="memory-photos" id="memory-photos">
 <div class="memory-frame"><img src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/88E368ED-C818-46F4-AFFC-3790E9CD5CE8.png" alt="Recordação especial 1" loading="lazy"></div>
 <div class="memory-frame"><img src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/AB8470AA-269D-4AE1-AC1F-DD052625F530.png" alt="Recordação especial 2" loading="lazy"></div>
 </div>
@@ -91,7 +104,8 @@ function resize(){w=c.width=innerWidth;h=c.height=innerHeight;flakes=Array.from(
 function snow(){ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.86)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.d;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x<-5)f.x=w+5}requestAnimationFrame(snow)}
 addEventListener('resize',resize);resize();snow();
 document.getElementById('open').addEventListener('click',()=>{document.getElementById('letter').classList.add('show');document.getElementById('open').textContent='❤️ Cartinha aberta!';document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'});});
-document.getElementById('go-memory').addEventListener('click',()=>document.getElementById('memory').scrollIntoView({behavior:'smooth',block:'center'}));
+document.getElementById('show-memory').addEventListener('click',()=>{const intro=document.getElementById('memory-intro');intro.classList.add('show');document.getElementById('show-memory').textContent='🎀 Surpresa aberta!';intro.scrollIntoView({behavior:'smooth',block:'center'});for(let i=0;i<18;i++){setTimeout(()=>{const e=document.createElement('span');e.className='pop';e.textContent=['💗','🎀','✨','❄️'][Math.floor(Math.random()*4)];e.style.left=(5+Math.random()*90)+'vw';e.style.top=(35+Math.random()*45)+'vh';e.style.fontSize=(20+Math.random()*22)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)},i*65)}});
+document.getElementById('reveal-photos').addEventListener('click',()=>{const mem=document.getElementById('memory');mem.classList.add('show');document.getElementById('memory-photos').classList.add('show');document.getElementById('reveal-photos').textContent='🥹❤️ Recordação revelada!';mem.scrollIntoView({behavior:'smooth',block:'center'});for(let i=0;i<26;i++){setTimeout(()=>{const e=document.createElement('span');e.className='pop';e.textContent=['❤️','💖','✨','🎄'][Math.floor(Math.random()*4)];e.style.left=(5+Math.random()*90)+'vw';e.style.top=(35+Math.random()*45)+'vh';e.style.fontSize=(22+Math.random()*24)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)},i*55)}});
 document.getElementById('love').addEventListener('click',()=>{for(let i=0;i<24;i++){setTimeout(()=>{const e=document.createElement('span');e.className='pop';e.textContent=['❤️','💖','✨','🎄'][Math.floor(Math.random()*4)];e.style.left=(5+Math.random()*90)+'vw';e.style.top=(35+Math.random()*45)+'vh';e.style.fontSize=(22+Math.random()*22)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)},i*45)}document.getElementById('love').textContent='🥰 Um abraço virtual!';});
 function heart(){const e=document.createElement('span');e.className='heart';e.textContent=['❤️','❄️','✨','💚'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*18)+'px';e.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),11000)}
 setInterval(heart,850);
