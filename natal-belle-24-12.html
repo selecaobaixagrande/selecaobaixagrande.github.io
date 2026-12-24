@@ -722,8 +722,71 @@ body{background:transparent!important}body:before{content:'';position:fixed;inse
 #music-intro .intro-card{background:rgba(255,250,253,.88)!important;backdrop-filter:blur(12px)}
 #dancing-santa,#peek-santa{display:none!important}
 @media(prefers-reduced-motion:reduce){#bailao-background{display:none}}
+
+/* Abertura cinematográfica da árvore de Natal */
+#christmas-opening{position:fixed;inset:0;z-index:2147483640;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,#285b48 0%,#12382f 48%,#071b1b 100%);color:#fff8e8;transition:opacity .9s ease,visibility .9s ease}
+#christmas-opening::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,transparent 0 20%,#04141188 78%),linear-gradient(180deg,#ffffff08,#0005);pointer-events:none}
+#christmas-opening .opening-glow{position:absolute;width:min(80vw,560px);aspect-ratio:1;border-radius:50%;background:#f4d58a18;filter:blur(42px);top:12%;left:50%;transform:translateX(-50%)}
+#christmas-opening .opening-scene{position:relative;width:min(92vw,520px);height:min(88dvh,760px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 14px 20px}
+#christmas-opening .opening-kicker{position:absolute;top:4%;font:600 10px 'DM Sans',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#f4dca6;opacity:.9}
+#christmas-opening .tree-wrap{position:relative;width:min(76vw,360px);height:min(65dvh,520px);display:grid;place-items:center;transform-origin:50% 42%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),filter 1.1s}
+#christmas-opening .tree-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 20px 24px #0007)}
+#christmas-opening .falling-star{position:absolute;left:50%;top:-15%;width:58px;height:58px;transform:translate(-50%,-50%) rotate(-18deg);color:#ffe8a0;filter:drop-shadow(0 0 12px #ffe7a0) drop-shadow(0 0 30px #ffd66a);z-index:3;opacity:0}
+#christmas-opening .falling-star svg{width:100%;height:100%;fill:url(#openingStarGold)}
+#christmas-opening.star-fall .falling-star{animation:openingStarDrop 1.7s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes openingStarDrop{0%{top:-14%;opacity:0;transform:translate(-50%,-50%) rotate(-25deg) scale(.55)}12%{opacity:1}78%{top:13%;transform:translate(-50%,-50%) rotate(8deg) scale(1.12)}100%{top:13%;opacity:1;transform:translate(-50%,-50%) rotate(0) scale(1)}}
+#christmas-opening .tree-top-star{position:absolute;left:50%;top:13%;width:42px;height:42px;transform:translate(-50%,-50%) scale(0);opacity:0;color:#ffe8a0;filter:drop-shadow(0 0 15px #ffe49a)}
+#christmas-opening .tree-top-star svg{width:100%;height:100%;fill:#ffe8a0}
+#christmas-opening.star-set .tree-top-star{animation:starSet .65s .05s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes starSet{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#christmas-opening .opening-prompt{position:absolute;bottom:3%;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .7s,transform .7s}
+#christmas-opening.gift-ready .opening-prompt{opacity:1;transform:none;pointer-events:auto}
+#christmas-opening .opening-prompt p{margin:0;text-align:center;font:500 clamp(14px,3.5vw,17px) 'DM Sans',sans-serif;letter-spacing:.03em;color:#fff4dc;text-shadow:0 2px 12px #0008}
+#christmas-opening .gift-button{position:relative;width:108px;height:92px;border:0;padding:0;background:transparent;box-shadow:none;cursor:pointer;filter:drop-shadow(0 12px 15px #0006);animation:giftFloat 2s ease-in-out infinite}
+#christmas-opening .gift-box{position:absolute;left:7px;right:7px;bottom:4px;height:62px;border:2px solid #f8d994;border-radius:7px;background:linear-gradient(110deg,#a91f35,#d84b50 55%,#8d172d);overflow:hidden}
+#christmas-opening .gift-box::before{content:"";position:absolute;left:39px;top:0;bottom:0;width:17px;background:linear-gradient(90deg,#f8d994,#fff0b9,#d8a84f)}
+#christmas-opening .gift-lid{position:absolute;left:0;right:0;top:18px;height:19px;border:2px solid #f8d994;border-radius:6px;background:linear-gradient(180deg,#e65a5d,#a91f35);transform-origin:12% 100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#christmas-opening .gift-lid::before{content:"";position:absolute;left:39px;top:0;bottom:0;width:17px;background:linear-gradient(90deg,#f8d994,#fff0b9,#d8a84f)}
+#christmas-opening .gift-bow{position:absolute;top:0;left:50%;width:48px;height:27px;transform:translateX(-50%)}
+#christmas-opening .gift-bow::before,#christmas-opening .gift-bow::after{content:"";position:absolute;top:2px;width:23px;height:17px;border:4px solid #f8d994;border-radius:80% 80% 20% 80%;transform:rotate(28deg)}
+#christmas-opening .gift-bow::after{right:0;transform:scaleX(-1) rotate(28deg)}
+#christmas-opening .gift-button:focus-visible{outline:3px solid #fff;outline-offset:8px;border-radius:12px}
+#christmas-opening .gift-button span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 11px 'DM Sans',sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#f8dfa8}
+@keyframes giftFloat{50%{transform:translateY(-7px)}}
+#christmas-opening.opening-zoom .tree-wrap{transform:scale(2.7);filter:brightness(1.35);opacity:0;}
+#christmas-opening.opening-zoom .tree-top-star{transform:translate(-50%,-50%) scale(8);opacity:0;transition:transform 1s ease,opacity 1s ease}
+#christmas-opening.gift-open .gift-lid{transform:translate(-8px,-35px) rotate(-32deg)}
+#christmas-opening.gift-open .gift-button{animation:none;transform:scale(1.18)}
+#christmas-opening.leaving{opacity:0;visibility:hidden;pointer-events:none}
+@media(max-height:650px){#christmas-opening .tree-wrap{height:57dvh}#christmas-opening .opening-prompt{bottom:1%}#christmas-opening .gift-button{transform:scale(.82)}}
+@media(prefers-reduced-motion:reduce){#christmas-opening *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head>
 <body>
+<div id="christmas-opening" aria-label="Abertura de Natal">
+ <div class="opening-glow"></div>
+ <div class="opening-scene">
+  <div class="opening-kicker">Uma pequena magia de Natal</div>
+  <div class="tree-wrap">
+   <svg class="tree-svg" viewBox="0 0 360 520" role="img" aria-label="Árvore de Natal iluminada e enfeitada">
+    <defs><linearGradient id="treeGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3f9a68"/><stop offset=".48" stop-color="#176044"/><stop offset="1" stop-color="#0b382d"/></linearGradient><linearGradient id="treeGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b2"/><stop offset=".5" stop-color="#e5b957"/><stop offset="1" stop-color="#a9782e"/></linearGradient></defs>
+    <ellipse cx="180" cy="485" rx="125" ry="17" fill="#020e0b" opacity=".35"/>
+    <path d="M163 414h34v68h-34z" rx="5" fill="#79502e"/><path d="M168 420h9v55h-9z" fill="#a87848" opacity=".7"/>
+    <path d="M180 35 105 165h39L78 270h54L54 380h252l-78-110h54l-66-105h39z" fill="url(#treeGreen)" stroke="#6ab17a" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M180 47 119 164h25L91 268h40L69 369h78L180 47z" fill="#7ac18a" opacity=".12"/>
+    <path d="M95 263q83 40 170 0M75 374q105 45 210 0M125 161q55 30 110 0" fill="none" stroke="#d9e8a2" stroke-opacity=".32" stroke-width="3"/>
+    <path d="M108 205q70 54 144 0M80 315q100 68 200 0" fill="none" stroke="#f4d58a" stroke-opacity=".9" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <g fill="url(#treeGold)" stroke="#fff0b2" stroke-width="1"><circle cx="180" cy="112" r="7"/><circle cx="142" cy="204" r="8"/><circle cx="221" cy="218" r="8"/><circle cx="105" cy="300" r="9"/><circle cx="180" cy="277" r="8"/><circle cx="255" cy="303" r="9"/><circle cx="143" cy="365" r="9"/><circle cx="220" cy="378" r="8"/></g>
+    <g fill="#c83d4c" stroke="#ffd9a0" stroke-width="1.5"><circle cx="207" cy="158" r="8"/><circle cx="111" cy="245" r="8"/><circle cx="247" cy="257" r="8"/><circle cx="176" cy="337" r="9"/><circle cx="278" cy="352" r="7"/></g>
+    <g fill="#f3d77e"><circle cx="155" cy="143" r="3"/><circle cx="205" cy="190" r="3"/><circle cx="125" cy="284" r="3"/><circle cx="232" cy="286" r="3"/><circle cx="165" cy="393" r="3"/><circle cx="245" cy="395" r="3"/></g>
+    <path d="M150 435q30 12 60 0" fill="none" stroke="#d6b46c" stroke-width="3" opacity=".8"/>
+   </svg>
+   <div class="falling-star" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="m50 3 12 31 33 2-25 21 8 33-28-18-28 18 8-33L5 36l33-2z"/></svg></div>
+   <div class="tree-top-star" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="m50 3 12 31 33 2-25 21 8 33-28-18-28 18 8-33L5 36l33-2z"/></svg></div>
+  </div>
+  <div class="opening-prompt"><p>Uma estrela completou a árvore…<br>agora, abra seu presente. ✨</p><button class="gift-button" id="opening-gift" type="button" aria-label="Abrir presente de Natal"><i class="gift-bow"></i><i class="gift-lid"></i><i class="gift-box"></i><span>Toque para abrir</span></button></div>
+ </div>
+</div>
+
 <video id="bailao-background" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/PEDRO%20SAMPAIO%2C%20MC%20Marsha%2C%20MC%20Iguinho%20CT%2C%20Gordinho%20Bolado%20-%20BATE%20COXA.mp4" type="video/mp4"></video>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas><div class="cute-atmosphere" aria-hidden="true"><span class="float-butterfly butterfly-one">🦋</span><span class="float-butterfly butterfly-two">🦋</span><span class="float-bow bow-one">🎀</span><span class="float-bow bow-two">🎀</span><span class="magic-star star-one">✦</span><span class="magic-star star-two">✧</span><span class="magic-star star-three">✧</span><span class="soft-cloud cloud-one"></span><span class="soft-cloud cloud-two"></span><span class="cute-sticker sticker-bear">🧸</span><span class="cute-sticker sticker-candy">🍬</span><span class="cute-sticker sticker-bell">🔔</span><span class="cute-sticker sticker-gift">🎁</span><span class="cute-sticker sticker-snowman">☃️</span><span class="cute-sticker sticker-cookie">🍪</span><span class="extra-cute" style="left:18%;top:18%;font-size:25px">🌷</span><span class="extra-cute" style="right:17%;top:73%;font-size:27px">🩷</span><span class="extra-cute" style="left:46%;top:9%;font-size:22px">🧁</span><span class="extra-cute" style="right:24%;bottom:8%;font-size:25px">🐰</span><span class="extra-cute" style="left:24%;bottom:10%;font-size:23px">🍓</span></div>
 <section id="music-intro"><div class="intro-sparkles" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>♡</i><i>✦</i><i>❄</i></div><div class="intro-card"><div class="intro-ribbon">uma cartinha de Natal, feita por mim</div><div class="intro-icons"><span>🎄</span><span>✨</span><span>🎀</span></div><div class="intro-kicker">ABRA QUANDO QUISER SORRIR</div><h1>Oii, Belle!<br><em>Tem carinho seu aqui. ♡</em></h1><div class="intro-divider">୨୧ ─── ♡ ─── ୨୧</div><p>Eu queria te entregar algo diferente neste Natal. Então preparei esta pequena surpresa, com calma e carinho. Espero que, ao abrir cada pedacinho, você consiga sentir isso. ❤️</p><button id="intro-play" type="button">Abrir minha surpresa ♡</button><img id="dancing-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel dançando"><div id="intro-message" aria-live="polite"></div></div><img id="peek-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel espiando discretamente"></section>
@@ -872,4 +935,18 @@ coxaModal.addEventListener('click',e=>{if(e.target===coxaModal)closeCoxa();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&coxaModal.classList.contains('show'))closeCoxa();});
 coxaVideo.addEventListener('ended',closeCoxa);
 
+
+/* Sequência inicial: estrela na árvore e presente */
+(()=>{
+ const opening=document.getElementById('christmas-opening');
+ const gift=document.getElementById('opening-gift');
+ if(!opening||!gift)return;
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const revealGift=()=>{opening.classList.add('star-set');setTimeout(()=>opening.classList.add('gift-ready'),reduced?30:650);};
+ if(reduced){revealGift();}else{setTimeout(()=>opening.classList.add('star-fall'),350);setTimeout(revealGift,2100);}
+ gift.addEventListener('click',()=>{
+  if(gift.disabled)return;gift.disabled=true;opening.classList.add('gift-open');
+  setTimeout(()=>{opening.classList.add('leaving');setTimeout(()=>opening.remove(),950);},reduced?80:850);
+ });
+})();
 </script></body></html>
