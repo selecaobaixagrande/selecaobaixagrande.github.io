@@ -615,6 +615,67 @@ main#main-surprise{width:min(720px,calc(100% - 30px))!important;padding:58px 0 4
  .teddy-paper{padding:21px 17px!important}
  .keepsake-note{padding:28px 19px!important}
 }
+
+/* POLIMENTO VISUAL DA PÁGINA PRINCIPAL — edição delicada de Natal */
+:root{--pink:#d979a0;--rose:#a94f79;--lav:#8170a5;--paper:#fffdfd;--ink:#76556c}
+body{background:radial-gradient(ellipse at 12% 4%,#fff0f6 0,transparent 34%),radial-gradient(ellipse at 88% 25%,#e9e1fa 0,transparent 38%),linear-gradient(180deg,#f7e8f0 0%,#eee8f7 48%,#e7f2ed 100%)!important;color:var(--ink)!important}
+body:before{opacity:.38;background-image:radial-gradient(#fff 1.5px,transparent 2px);background-size:34px 34px}
+body:after{content:"♡　✧　🎀　✧　♡";color:#bd8da9;opacity:.28}
+.lights{position:absolute;filter:drop-shadow(0 2px 5px #d58bad66)}
+.lights i{box-shadow:0 0 12px 4px #fff9}
+main{width:min(720px,calc(100% - 30px));padding:66px 0 58px}
+.top{position:relative;padding:30px 22px 24px;margin:0 auto 22px;border:1px solid #fff;border-radius:38px;background:linear-gradient(150deg,#fffdfdE8,#fff0f6E8 58%,#f2edffEA);box-shadow:0 18px 48px #89627e20,0 0 0 7px #ffffff55;overflow:hidden}
+.top:before{content:"";position:absolute;inset:10px;border:1px dashed #e9b8cc;border-radius:29px;pointer-events:none}
+.top:after{content:"✧  ♡  ✧";display:block;margin:18px auto 0;color:#d28cab;font-size:17px;letter-spacing:12px;opacity:.85}
+.eyebrow{position:relative;z-index:1;background:#ffe8f0;border:1px solid #f5c9da;color:#a9577c;box-shadow:none;font-size:10px;letter-spacing:.15em}
+.top h1{position:relative;z-index:1;color:#a9517b!important;font:900 clamp(40px,9vw,67px)/1.02 'Baloo 2','Nunito',sans-serif!important;text-shadow:0 3px 0 #fff,0 8px 22px #b9789630!important;letter-spacing:-.035em}
+.top h1 span{color:#8d79ad!important}
+.subtitle{position:relative;z-index:1;max-width:490px;color:#80677d!important;font-size:16px;line-height:1.8}
+.santa-wrap{height:230px;margin:4px auto 0}
+.santa-wrap:before{width:220px;height:220px;background:#f5cddd88;filter:blur(35px)}
+.santa{height:225px;filter:drop-shadow(0 12px 16px #98718a44)}
+.card,.fun-card{border:1px solid #fff!important;border-radius:29px!important;background:linear-gradient(150deg,#fffefe 0%,#fff5f8 70%,#f8f2ff 100%)!important;color:#74536a!important;box-shadow:0 14px 38px #87647c20,0 0 0 5px #ffffff55!important}
+.card{padding:30px 27px;margin-top:20px}
+.card:before{color:#d28cab;opacity:.85}
+.card h2,.fun-card h3{color:#ad527b!important;font-size:clamp(25px,5vw,30px)!important}
+.card p,.fun-card>p{color:#765b70!important;font-size:15px;line-height:1.9}
+.highlight{color:#b84e7d!important}
+.actions{margin:25px 0 8px}
+#open-letter-page{border:2px solid #fff!important;border-radius:18px!important;background:linear-gradient(135deg,#ffe5ef,#f4c6dc 55%,#e8d8f7)!important;color:#854969!important;box-shadow:0 6px 0 #dfb0ca,0 12px 23px #a76b8b25!important;font-weight:900!important}
+#open-letter-page:active{transform:translateY(4px)!important;box-shadow:0 2px 0 #dfb0ca!important}
+.music-gate{margin:28px auto 22px;padding:21px 18px 18px;border:1px dashed #e4b5ca;border-radius:26px;background:#fff9}
+.music-gate p{color:#88677e!important;font-weight:700}
+#start-music{border:2px solid white!important;border-radius:20px!important;background:linear-gradient(115deg,#ffe4ef,#f6c2d9 52%,#e2d4f5)!important;color:#854969!important;box-shadow:0 6px 0 #dfb0ca,0 12px 24px #a76b8b25!important}
+.memory{border:1px solid #fff;background:#ffffff9c!important;border-radius:26px!important;box-shadow:0 12px 30px #89627e16;backdrop-filter:blur(12px)}
+.memory h3{color:#a9517b!important}
+.memory p{color:#765b70!important}
+#memory-intro{box-shadow:0 14px 32px #a76b8b20!important}
+#memory-photos{gap:18px!important}
+.memory-frame{border:5px solid white!important;border-radius:24px!important;background:#f8e4ed!important;box-shadow:0 12px 28px #79566d25!important}
+.memory-frame img{border-radius:17px!important}
+.letter-heading{padding-top:28px}
+.letter-heading>span{box-shadow:0 4px 12px #dca7bd30}
+.story-step{border:1px solid white!important;border-radius:26px!important;background:linear-gradient(150deg,#fffefe,#fff4f8 68%,#f7f1ff)!important;box-shadow:0 12px 30px #87647c18!important}
+.story-step h3{color:#a9517b!important}
+.story-step p{color:#765b70!important;line-height:1.95}
+.fun-title h2{color:#a9517b!important;text-shadow:0 2px 0 #fff}
+.fun-title>span{color:#a66e92!important}
+.fun-title p{color:#80677d!important}
+.fun-card{padding:28px 23px!important}
+.signature{color:#a65d82!important}
+#belle-finale{background:radial-gradient(circle at 12% 8%,#fff2f7,#f2e5f3 55%,#e4e9f5)!important}
+@media(max-width:480px){
+ main{width:calc(100% - 22px);padding-top:54px}
+ .top{padding:27px 16px 20px;border-radius:30px}
+ .top:before{inset:8px;border-radius:23px}
+ .santa-wrap{height:195px}
+ .santa{height:195px}
+ .card{padding:25px 20px}
+ .music-gate{padding:18px 13px}
+ .story-step{padding:23px 19px!important}
+}
+@media(prefers-reduced-motion:reduce){.top,.santa,.memory-frame,#open-letter-page,#start-music{animation:none!important;transition:none!important}}
+
 </style></head>
 <body>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas><div class="cute-atmosphere" aria-hidden="true"><span class="float-butterfly butterfly-one">🦋</span><span class="float-butterfly butterfly-two">🦋</span><span class="float-bow bow-one">🎀</span><span class="float-bow bow-two">🎀</span><span class="magic-star star-one">✦</span><span class="magic-star star-two">✧</span><span class="magic-star star-three">✧</span><span class="soft-cloud cloud-one"></span><span class="soft-cloud cloud-two"></span><span class="cute-sticker sticker-bear">🧸</span><span class="cute-sticker sticker-candy">🍬</span><span class="cute-sticker sticker-bell">🔔</span><span class="cute-sticker sticker-gift">🎁</span><span class="cute-sticker sticker-snowman">☃️</span><span class="cute-sticker sticker-cookie">🍪</span><span class="extra-cute" style="left:18%;top:18%;font-size:25px">🌷</span><span class="extra-cute" style="right:17%;top:73%;font-size:27px">🩷</span><span class="extra-cute" style="left:46%;top:9%;font-size:22px">🧁</span><span class="extra-cute" style="right:24%;bottom:8%;font-size:25px">🐰</span><span class="extra-cute" style="left:24%;bottom:10%;font-size:23px">🍓</span></div>
