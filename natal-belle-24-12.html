@@ -687,6 +687,16 @@ main{width:min(720px,calc(100% - 30px));padding:66px 0 58px}
 .poll-choice{min-height:58px;padding:13px 10px;border:2px solid #fff;border-radius:18px;background:linear-gradient(135deg,#ffe3ee,#f3c6dc 60%,#e8dcf7);color:#8b496d;font:900 16px 'Nunito',sans-serif;box-shadow:0 5px 0 #dfb5cc,0 9px 18px #a76b8b20}
 .poll-choice.selected{background:linear-gradient(135deg,#dff3e8,#c5e8d7);color:#47775f;box-shadow:0 4px 0 #acd5bd}
 .poll-result{position:relative;min-height:22px;margin:17px 0 0!important;color:#a9517b!important;font-weight:900}
+
+.poll-reveal{display:none;position:relative;margin:20px auto 4px;width:min(100%,330px);padding:12px;border:2px solid #fff;border-radius:23px;background:linear-gradient(145deg,#fff0f7,#f0e8ff);box-shadow:0 12px 28px #a76b8b25;overflow:hidden}
+.poll-reveal.show{display:block;animation:pollRevealIn .75s cubic-bezier(.2,1.35,.4,1) both}
+.poll-reveal:before{content:'✦  ✧  ♡  ✧  ✦';display:block;margin:0 0 8px;color:#d78caf;letter-spacing:7px;font-size:15px;animation:pollSparkle 1.5s ease-in-out infinite}
+.poll-reveal img{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:15px;background:#fff;box-shadow:0 5px 18px #76556c20}
+.poll-reveal strong{display:block;margin:10px 0 2px;color:#a9517b;font:900 21px 'Baloo 2','Nunito',sans-serif}
+.poll-reveal span{display:block;color:#98758e;font-size:12px;font-weight:800}
+@keyframes pollRevealIn{0%{opacity:0;transform:translateY(32px) scale(.72) rotate(-3deg)}65%{opacity:1;transform:translateY(-5px) scale(1.035) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes pollSparkle{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+
 @media(max-width:380px){.poll-options{grid-template-columns:1fr}.poll-choice{min-height:52px}}
 
 .bate-coxa-launch{position:relative;margin:22px auto 4px;display:block;width:min(100%,330px);min-height:62px;border:2px solid #fff;border-radius:22px;background:linear-gradient(135deg,#ffb9d5,#e6c5fa 55%,#bfead2);color:#874568;font:900 20px 'Nunito',sans-serif;box-shadow:0 6px 0 #d7a6c6,0 12px 25px #a76b8b30;cursor:pointer;animation:coxaPulse 2s ease-in-out infinite}
@@ -774,6 +784,11 @@ body{background:transparent!important}body:before{content:'';position:fixed;inse
   <button class="poll-choice" type="button" data-choice="Toque Dez">🎶 Toque Dez</button>
  </div>
  <p class="poll-result" id="poll-result" aria-live="polite"></p>
+ <div class="poll-reveal" id="poll-reveal" aria-live="polite">
+  <img id="poll-reveal-image" src="" alt="">
+  <strong id="poll-reveal-name"></strong>
+  <span>Essa foi a sua escolha! 💗</span>
+ </div>
 
  <button class="bate-coxa-launch" id="open-coxa" type="button">💃 Bora bater coxa! 🪩</button>
 </section>
@@ -815,7 +830,20 @@ document.getElementById('belle-feedback-form').addEventListener('submit',async e
 document.querySelectorAll('.poll-choice').forEach(choice=>choice.addEventListener('click',()=>{
  document.querySelectorAll('.poll-choice').forEach(item=>{item.classList.remove('selected');item.setAttribute('aria-pressed','false')});
  choice.classList.add('selected');choice.setAttribute('aria-pressed','true');
- document.getElementById('poll-result').textContent='Aí sim! 💗 Você escolheu '+choice.dataset.choice+'! ✨';
+ const selected=choice.dataset.choice;
+ document.getElementById('poll-result').textContent='Aí sim! 💗 Você escolheu '+selected+'! ✨';
+ const reveal=document.getElementById('poll-reveal');
+ const image=document.getElementById('poll-reveal-image');
+ const name=document.getElementById('poll-reveal-name');
+ image.src=selected==='Brocasito'
+  ? 'https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/IMG_1833.jpeg'
+  : 'https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/IMG_1834.jpeg';
+ image.alt='Imagem de '+selected;
+ name.textContent=selected==='Brocasito'?'🎧 BROCASITO':'🎶 TOQUE DEZ';
+ reveal.classList.remove('show');
+ void reveal.offsetWidth;
+ reveal.classList.add('show');
+ reveal.scrollIntoView({behavior:'smooth',block:'nearest'});
 }));
 
 
