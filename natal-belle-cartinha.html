@@ -577,8 +577,15 @@ body:before{opacity:.22!important;background-image:radial-gradient(#fff 1.4px,tr
  .story-step{padding:21px 17px!important;border-radius:19px!important}
  .story-step p{font-size:13.5px!important;line-height:1.85!important}
 }
+
+/* Mesmo fundo em vídeo da página principal */
+#bailao-background{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;opacity:.32;filter:saturate(1.12)}
+#video-soft-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(150deg,rgba(255,239,247,.78),rgba(244,235,250,.82) 54%,rgba(232,245,238,.78))}
+#snow{z-index:5!important}
+.lights{z-index:7!important}
+.letter-page{z-index:2!important}
 </style></head>
-<body><canvas id="snow"></canvas><div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<body><video id="bailao-background" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/PEDRO%20SAMPAIO%2C%20MC%20Marsha%2C%20MC%20Iguinho%20CT%2C%20Gordinho%20Bolado%20-%20BATE%20COXA.mp4" type="video/mp4"></video><div id="video-soft-overlay" aria-hidden="true"></div><canvas id="snow"></canvas><div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main class="letter-page"><div class="eyebrow">UMA CARTINHA FEITA COM CARINHO</div><h1>Para você, Belle. 💗</h1><p class="lead">Tem algumas palavras que eu queria te entregar com calma. Preparei este cantinho só para você. ❤️</p>
 <div class="letter-envelope ready" id="letter-envelope" role="button" tabindex="0" aria-label="Abrir envelope com a cartinha"><div class="envelope-back"></div><div class="envelope-letter">Para Belle, com carinho ♡</div><div class="envelope-flap"></div><div class="envelope-front"></div><span>Toque para abrir</span></div>
 <button id="open-envelope" type="button">💌 Abrir meu envelope</button><p class="letter-instruction" id="instruction">A cartinha está guardadinha aqui dentro…</p>
@@ -598,6 +605,6 @@ function resize(){w=c.width=innerWidth;h=c.height=innerHeight;flakes=Array.from(
 function snow(){ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.8)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.d;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}}requestAnimationFrame(snow)}
 addEventListener('resize',resize);resize();snow();
 const envelope=document.getElementById('letter-envelope'),btn=document.getElementById('open-envelope');
-function openLetter(){if(envelope.classList.contains('opening'))return;envelope.classList.add('opening');setTimeout(()=>{const letter=document.getElementById('letter');letter.classList.add('show');btn.textContent='❤️ Cartinha aberta!';document.getElementById('instruction').textContent='Leia no seu tempinho. Foi escrita com carinho. ♡';letter.scrollIntoView({behavior:'smooth',block:'start'});},650)}
+function openLetter(){const bgVideo=document.getElementById('bailao-background');if(bgVideo){bgVideo.muted=false;bgVideo.volume=1;bgVideo.play().catch(()=>{bgVideo.muted=true;bgVideo.play().catch(()=>{});});}if(envelope.classList.contains('opening'))return;envelope.classList.add('opening');setTimeout(()=>{const letter=document.getElementById('letter');letter.classList.add('show');btn.textContent='❤️ Cartinha aberta!';document.getElementById('instruction').textContent='Leia no seu tempinho. Foi escrita com carinho. ♡';letter.scrollIntoView({behavior:'smooth',block:'start'});},650)}
 envelope.addEventListener('click',openLetter);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});btn.addEventListener('click',openLetter);
 </script></body></html>
