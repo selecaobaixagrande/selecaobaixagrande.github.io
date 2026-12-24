@@ -38,9 +38,12 @@ button.secondary{background:linear-gradient(135deg,#fff,#ffe9ed);color:#98253b}
 button:active{transform:scale(.96)}button:hover{transform:translateY(-3px);filter:brightness(1.06)}
 #letter{display:none;margin-top:16px;animation:arrive .8s both}#letter.show{display:block}
 #memory{scroll-margin-top:25px}
-.memory-frame{margin:14px auto 15px;max-width:460px;border:7px solid #fff8ec;border-radius:18px;padding:7px;background:#f0d8b6;box-shadow:0 8px 25px #0003;transform:rotate(-1deg)}
-.memory-frame img{display:block;width:100%;height:auto;border-radius:10px}
+.memory-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:650px;margin:18px auto}
+.memory-frame{margin:0;border:6px solid #fff8ec;border-radius:17px;padding:6px;background:#f0d8b6;box-shadow:0 8px 25px #0003}
+.memory-frame:nth-child(odd){transform:rotate(-2deg)}.memory-frame:nth-child(even){transform:rotate(2deg)}
+.memory-frame img{display:block;width:100%;height:230px;object-fit:cover;border-radius:10px}
 .memory-frame .photo-note{color:#87503b;font-size:12px;padding:9px 5px 3px;font-weight:700}
+@media(max-width:480px){.memory-photos{grid-template-columns:1fr;max-width:390px}.memory-frame img{height:auto;max-height:420px;object-fit:contain}}
 .pop{position:fixed;z-index:8;pointer-events:none;animation:pop .9s ease-out forwards}
 @keyframes pop{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translateY(-90px) scale(1.4);opacity:0}}
 .memory{margin-top:20px;border:1px solid #ffffff40;background:#ffffff10;border-radius:20px;padding:19px;text-align:center;backdrop-filter:blur(8px)}
@@ -74,7 +77,10 @@ button:active{transform:scale(.96)}button:hover{transform:translateY(-3px);filte
 <section class="memory" id="memory">
 <div class="emoji">📸 💝</div>
 <h3>Uma recordação especial</h3>
-<div class="memory-frame"><img src="recordacao-belle.jpg" alt="Nossa recordação especial" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="photo-note" style="display:none">A foto ainda precisa ser enviada para a pasta do site para aparecer aqui. ❤️</div></div>
+<div class="memory-photos">
+<div class="memory-frame"><img src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/88E368ED-C818-46F4-AFFC-3790E9CD5CE8.png" alt="Recordação especial 1" loading="lazy"></div>
+<div class="memory-frame"><img src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/AB8470AA-269D-4AE1-AC1F-DD052625F530.png" alt="Recordação especial 2" loading="lazy"></div>
+</div>
 <p>Tem momentos simples que merecem ser guardados para sempre. Que essa lembrança traga de volta um sorriso e deixe esta véspera ainda mais especial. ❤️</p>
 </section>
 <div class="signature">Com carinho, <strong>Feito por Vini ❤️</strong></div>
