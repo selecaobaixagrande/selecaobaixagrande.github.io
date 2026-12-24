@@ -106,11 +106,12 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
 const classmates=["Ana Clara","Ana Julia","Andrei","Beatriz","Benjamin","Brayam","Emanoel","Elizabeth","Eloisa Vitória","Gabriela","Gleyce","Isabelle","João Pedro","Júlio","Kaun","Keven","Lara","Marcos","Marta","Nadson (Ratinho)","Pedro","Priscila","Pyetro","Rian","Sophia Leao","Sophia Luz","Thaina","Vinícius","Wania","Yasmin"];
 const names=document.getElementById("names");
 classmates.forEach((name,i)=>{const el=document.createElement("div");el.className="name";el.textContent=name;el.style.animationDelay=(i*.045)+"s";names.appendChild(el)});
-const music=document.getElementById("christmas-music");
+const bgVideo=document.getElementById("bg-video");
 document.getElementById("start").addEventListener("click",async()=>{
- try{await music.play()}catch(e){}
+ bgVideo.muted=false;
+ bgVideo.volume=1;
+ try{await bgVideo.play()}catch(e){bgVideo.muted=true;}
  document.getElementById("intro").classList.add("out");
- document.getElementById("bg-video").play().catch(()=>{});
 });
 const score=document.getElementById("score");
 for(let i=0;i<=10;i++){const b=document.createElement("button");b.type="button";b.textContent=i;b.addEventListener("click",()=>{score.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.getElementById("thanks").textContent="Sua nota foi "+i+"/10! Obrigado por participar. ❤️";});score.appendChild(b)}
