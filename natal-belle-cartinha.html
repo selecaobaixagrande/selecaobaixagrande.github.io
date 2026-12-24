@@ -579,8 +579,13 @@ body:before{opacity:.22!important;background-image:radial-gradient(#fff 1.4px,tr
 }
 
 /* Mesmo fundo em vídeo da página principal */
-#bailao-background{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;opacity:.32;filter:saturate(1.12)}
-#video-soft-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(150deg,rgba(255,239,247,.78),rgba(244,235,250,.82) 54%,rgba(232,245,238,.78))}
+#bailao-background{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;object-fit:cover!important;z-index:0!important;display:block!important;pointer-events:none!important;opacity:.62!important;filter:saturate(1.2)!important}
+#video-soft-overlay{position:fixed!important;inset:0!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(150deg,rgba(255,239,247,.28),rgba(244,235,250,.38) 54%,rgba(232,245,238,.30))!important}
+body{background:transparent!important}
+body:before{z-index:1!important}
+.letter-page{z-index:2!important;position:relative!important}
+.lights{z-index:7!important;position:fixed!important}
+#snow{z-index:5!important;position:fixed!important}
 #snow{z-index:5!important}
 .lights{z-index:7!important}
 .letter-page{z-index:2!important}
@@ -605,6 +610,6 @@ function resize(){w=c.width=innerWidth;h=c.height=innerHeight;flakes=Array.from(
 function snow(){ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.8)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.d;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}}requestAnimationFrame(snow)}
 addEventListener('resize',resize);resize();snow();
 const envelope=document.getElementById('letter-envelope'),btn=document.getElementById('open-envelope');
-function openLetter(){const bgVideo=document.getElementById('bailao-background');if(bgVideo){bgVideo.muted=false;bgVideo.volume=1;bgVideo.play().catch(()=>{bgVideo.muted=true;bgVideo.play().catch(()=>{});});}if(envelope.classList.contains('opening'))return;envelope.classList.add('opening');setTimeout(()=>{const letter=document.getElementById('letter');letter.classList.add('show');btn.textContent='❤️ Cartinha aberta!';document.getElementById('instruction').textContent='Leia no seu tempinho. Foi escrita com carinho. ♡';letter.scrollIntoView({behavior:'smooth',block:'start'});},650)}
+function openLetter(){const bgVideo=document.getElementById('bailao-background');if(bgVideo){bgVideo.play().catch(()=>{});}if(envelope.classList.contains('opening'))return;envelope.classList.add('opening');setTimeout(()=>{const letter=document.getElementById('letter');letter.classList.add('show');btn.textContent='❤️ Cartinha aberta!';document.getElementById('instruction').textContent='Leia no seu tempinho. Foi escrita com carinho. ♡';letter.scrollIntoView({behavior:'smooth',block:'start'});},650)}
 envelope.addEventListener('click',openLetter);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});btn.addEventListener('click',openLetter);
 </script></body></html>
