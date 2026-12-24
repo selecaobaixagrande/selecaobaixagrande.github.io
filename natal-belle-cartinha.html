@@ -527,6 +527,15 @@ body{background:radial-gradient(ellipse at 50% 0%,#246b4e 0,#123d32 42%,#071f1c 
 #open-envelope{border:0;border-radius:18px;padding:15px 25px;background:linear-gradient(135deg,#fff0c4,#f6bd64 55%,#e98a63);color:#682d2c;font:800 16px 'DM Sans',sans-serif;box-shadow:0 8px 22px #0003;cursor:pointer}
 .letter-instruction{color:#f9e7da;font-size:13px;margin:12px 0}
 @media(prefers-reduced-motion:reduce){.letter-envelope,.long-letter.show{animation:none!important}}
+
+/* Correção: os capítulos da cartinha precisam aparecer após abrir o envelope. */
+.letter-page .long-letter .story-step{opacity:1!important;transform:none!important;animation:letterChapterIn .75s ease both!important}
+.letter-page .long-letter .story-step:nth-of-type(2){animation-delay:.12s!important}
+.letter-page .long-letter .story-step:nth-of-type(3){animation-delay:.24s!important}
+.letter-page .long-letter .story-step:nth-of-type(4){animation-delay:.36s!important}
+.letter-page .long-letter .story-step:nth-of-type(5){animation-delay:.48s!important}
+.letter-page .long-letter .story-step:nth-of-type(6){animation-delay:.60s!important}
+@keyframes letterChapterIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
 </style></head>
 <body><canvas id="snow"></canvas><div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main class="letter-page"><div class="eyebrow">UMA CARTINHA FEITA COM CARINHO</div><h1>Para você, Belle. 💗</h1><p class="lead">Tem algumas palavras que eu queria te entregar com calma. Preparei este cantinho só para você. ❤️</p>
