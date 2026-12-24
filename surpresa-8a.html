@@ -55,6 +55,18 @@ textarea{width:100%;min-height:90px;border:1px solid #e4b7bd;border-radius:14px;
 footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
 @media(max-width:520px){.intro-card{padding:30px 20px}.names{grid-template-columns:repeat(2,minmax(0,1fr))}.name{font-size:14px;padding:13px 7px}.section{border-radius:24px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+/* Cantinho interativo: escolha seu nome */
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.who-btn{border:1px solid #e9c3c8;border-radius:16px;padding:14px 9px;background:linear-gradient(145deg,#fff,#fff0f2);color:#843d50;font:800 14px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 5px 14px #6e334010;transition:transform .22s,box-shadow .22s,border-color .22s}
+.who-btn:hover,.who-btn:focus-visible{transform:translateY(-4px);border-color:#c77c8b;box-shadow:0 12px 22px #8f102522;outline:none}
+.who-message{display:none;margin:22px auto 0;max-width:650px;padding:25px 20px;text-align:center;border:1px solid #e8c68e;border-radius:22px;background:linear-gradient(145deg,#fffaf0,#ffedf1);box-shadow:0 12px 30px #8f10251a;animation:rise .45s both}
+.who-message.show{display:block}
+.who-message .sparkle{font-size:27px}
+.who-message h3{font-size:clamp(25px,6vw,34px);color:var(--wine);margin:9px 0}
+.who-message p{font-size:16px;line-height:1.85;margin:8px 0;color:#71414c}
+.who-message .christmas{font-weight:800;color:#a21e37}
+
 </style>
 </head>
 <body>
@@ -82,6 +94,19 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
   <div class="names" id="names"></div>
   <div class="note">E se esquecemos alguém, pedimos desculpas de coração! Esta homenagem é para todos que fizeram parte da nossa caminhada. Cada pessoa tem seu lugar nessa história. ❤️</div>
  </section>
+
+ <section class="section" id="who-section">
+  <h2>Quem é você? 🎀</h2>
+  <p class="lead">Encontre seu nome, toque nele e receba uma mensagem feita especialmente para você, com carinho e votos de Feliz Natal! 🎄</p>
+  <div class="who-grid" id="who-grid"></div>
+  <div class="who-message" id="who-message" role="status" aria-live="polite">
+   <div class="sparkle">✨ 🎄 ✨</div>
+   <h3 id="who-title"></h3>
+   <p id="who-text"></p>
+   <p class="christmas" id="who-xmas"></p>
+   <div class="sparkle">❤️</div>
+  </div>
+ </section>
  <section class="section">
   <h2>Nossas lembranças 📸</h2>
   <p class="lead">Os melhores momentos merecem ser lembrados. Em breve, este cantinho vai ganhar as fotos da nossa turma!</p>
@@ -104,6 +129,53 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
 </main>
 <script>
 const classmates=["Ana Clara","Ana Julia","Andrei","Beatriz","Benjamin","Brayam","Emanoel","Elizabeth","Eloisa Vitória","Gabriela","Gleyce","Isabelle","João Pedro","Júlio","Kaun","Keven","Lara","Marcos","Marta","Nadson (Ratinho)","Pedro","Priscila","Pyetro","Rian","Sophia Leao","Sophia Luz","Thaina","Vinícius","Wania","Yasmin"];
+
+const personalMessages=[
+["Ana Clara","Que sua luz continue iluminando os lugares por onde você passar. Acredite nos seus sonhos e nunca tenha medo de brilhar!"],
+["Ana Julia","Que você nunca perca a coragem de tentar de novo. Cada passo, mesmo pequenininho, pode levar a uma conquista enorme!"],
+["Andrei","Continue sendo determinado e confie no seu potencial. Você ainda tem muitas vitórias bonitas esperando por você!"],
+["Beatriz","Que a alegria que você espalha volte para você em dobro. Nunca deixe de acreditar na pessoa incrível que está se tornando!"],
+["Benjamin","Que sua curiosidade te leve a descobrir coisas incríveis e que nunca faltem motivos para sorrir e aprender!"],
+["Brayam","Não desista quando algo parecer difícil. Você é capaz de superar desafios e construir um futuro cheio de conquistas!"],
+["Emanoel","Que você siga em frente com confiança, coração leve e vontade de realizar tudo aquilo que faz seus olhos brilharem!"],
+["Elizabeth","Nunca diminua seu brilho para caber em lugar nenhum. O mundo precisa da sua autenticidade e dos seus sonhos!"],
+["Eloisa Vitória","Que cada novo dia traga uma oportunidade de florescer. Você merece viver momentos lindos e alcançar coisas maravilhosas!"],
+["Gabriela","Continue espalhando sua energia boa e lembrando que ser você mesma já é algo muito especial!"],
+["Gleyce","Que a sua força seja maior que qualquer dificuldade e que você nunca esqueça o quanto é capaz!"],
+["Isabelle","Que seus sonhos sejam grandes e sua esperança ainda maior. O caminho é seu, e há coisas lindas esperando por você!"],
+["João Pedro","Siga acreditando no seu esforço. Cada aprendizado de hoje pode ser uma grande conquista amanhã!"],
+["Júlio","Que nunca faltem coragem para começar, força para continuar e alegria para comemorar cada vitória!"],
+["Kaun","Você tem muito potencial. Continue aprendendo, evoluindo e mostrando ao mundo tudo de bom que pode fazer!"],
+["Keven","Que os desafios virem aprendizado e que você nunca perca a vontade de crescer e conquistar seus objetivos!"],
+["Lara","Que sua caminhada seja cheia de carinho, descobertas e sonhos realizados. Nunca se esqueça do seu valor!"],
+["Marcos","Continue seguindo em frente, mesmo devagar. O importante é não parar de acreditar no que você pode conquistar!"],
+["Marta","Que a vida te presenteie com motivos sinceros para sorrir e com coragem para realizar cada sonho do seu coração!"],
+["Nadson (Ratinho)","Que seu jeito único continue arrancando sorrisos e que você tenha sempre força para alcançar seus objetivos!"],
+["Pedro","Que você transforme cada dificuldade em experiência e cada oportunidade em um novo motivo para se orgulhar!"],
+["Priscila","Nunca deixe de sonhar alto. Que sua bondade, sua coragem e sua alegria te acompanhem em cada nova etapa!"],
+["Pyetro","Que você tenha confiança para tentar, paciência para aprender e orgulho de cada passo que conseguir dar!"],
+["Rian","O futuro é cheio de possibilidades. Continue acreditando em você e não tenha medo de ir atrás do que deseja!"],
+["Sophia Leao","Que sua determinação te leve longe e que a vida seja generosa em momentos felizes, amizades verdadeiras e realizações!"],
+["Sophia Luz","Continue sendo luz do seu próprio jeito. Que nunca faltem esperança, amor e motivos para acreditar em dias melhores!"],
+["Thaina","Que você descubra cada vez mais a força que existe em você e nunca deixe seus sonhos ficarem pelo caminho!"],
+["Vinícius","Que você tenha coragem para crescer, humildade para aprender e alegria para aproveitar cada conquista dessa caminhada!"],
+["Wania","Que seu coração esteja sempre cheio de esperança e que você encontre beleza até nas pequenas conquistas do dia a dia!"],
+["Yasmin","Que cada sonho encontre seu caminho e que você nunca esqueça que merece coisas lindas e muitas oportunidades!"]
+];
+const whoGrid=document.getElementById("who-grid");
+personalMessages.forEach(([name,message])=>{
+ const button=document.createElement("button");
+ button.type="button";button.className="who-btn";button.textContent=name;
+ button.addEventListener("click",()=>{
+  document.getElementById("who-title").textContent="Essa mensagem é sua, "+name+"! 💗";
+  document.getElementById("who-text").textContent=message;
+  document.getElementById("who-xmas").textContent="Feliz Natal! 🎄 Que seu Natal seja cheio de amor, paz, alegria e momentos especiais ao lado de quem você ama. ✨";
+  const panel=document.getElementById("who-message");panel.classList.remove("show");void panel.offsetWidth;panel.classList.add("show");
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+ });
+ whoGrid.appendChild(button);
+});
+
 const names=document.getElementById("names");
 classmates.forEach((name,i)=>{const el=document.createElement("div");el.className="name";el.textContent=name;el.style.animationDelay=(i*.045)+"s";names.appendChild(el)});
 const bgVideo=document.getElementById("bg-video");
