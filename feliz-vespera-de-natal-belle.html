@@ -32,9 +32,15 @@ h1{font-family:Georgia,serif;font-size:clamp(32px,8vw,49px);line-height:1.05;col
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}@keyframes blink{to{filter:brightness(.65);opacity:.65}}@keyframes arrive{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}@keyframes twinkle{to{transform:scale(1.35) rotate(20deg);opacity:.55}}@keyframes beat{50%{transform:scale(1.35)}}@keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @media(max-width:420px){.card{padding:30px 19px 22px}.santa{width:130px;height:130px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+#bailao-background{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:0;opacity:.62;pointer-events:none}
+#video-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(145deg,rgba(18,47,50,.32),rgba(23,77,67,.28))}
+body{background:transparent!important}
+body>*:not(#bailao-background):not(#video-overlay){position:relative;z-index:2}
 </style>
 </head>
 <body>
+<video id="bailao-background" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/PEDRO%20SAMPAIO%2C%20MC%20Marsha%2C%20MC%20Iguinho%20CT%2C%20Gordinho%20Bolado%20-%20BATE%20COXA.mp4" type="video/mp4"></video><div id="video-overlay" aria-hidden="true"></div>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="snow" aria-hidden="true">❄</div><div class="snow" aria-hidden="true">✦</div><div class="snow" aria-hidden="true">❄</div><div class="snow" aria-hidden="true">✧</div><div class="snow" aria-hidden="true">❄</div><div class="snow" aria-hidden="true">✦</div><div class="snow" aria-hidden="true">❄</div>
 <main class="card">
