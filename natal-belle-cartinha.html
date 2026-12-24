@@ -518,6 +518,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#246b4e 0,#123d32 42%,#071f1c 
 .letter-page{width:min(760px,calc(100% - 28px));margin:0 auto;padding:72px 0 54px;position:relative;z-index:2;text-align:center}
 .letter-page h1{font-family:'Playfair Display',serif;font-size:clamp(35px,8vw,58px);line-height:1.08;color:#fff;margin:12px 0}
 .letter-page .lead{max-width:520px;margin:0 auto 24px;line-height:1.8;color:#f8e9e8}
+#letter{display:none!important;visibility:hidden;opacity:0}
+#letter.show{display:block!important;visibility:visible;opacity:1;animation:mainReveal .9s ease both}
 .letter-envelope{display:block!important;margin:36px auto 22px;width:min(330px,88%);height:190px;animation:envelopeArrive .9s both}
 #letter{display:none}
 #letter.show{display:block;animation:mainReveal .9s ease both}
@@ -546,6 +548,6 @@ function resize(){w=c.width=innerWidth;h=c.height=innerHeight;flakes=Array.from(
 function snow(){ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.8)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.d;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}}requestAnimationFrame(snow)}
 addEventListener('resize',resize);resize();snow();
 const envelope=document.getElementById('letter-envelope'),btn=document.getElementById('open-envelope');
-function openLetter(){if(envelope.classList.contains('opening'))return;envelope.classList.add('opening');setTimeout(()=>{document.getElementById('letter').classList.add('show');btn.textContent='❤️ Cartinha aberta!';document.getElementById('instruction').textContent='Leia no seu tempinho. Foi escrita com carinho. ♡';document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'start'});},650)}
+function openLetter(){if(envelope.classList.contains('opening'))return;envelope.classList.add('opening');setTimeout(()=>{const letter=document.getElementById('letter');letter.classList.add('show');btn.textContent='❤️ Cartinha aberta!';document.getElementById('instruction').textContent='Leia no seu tempinho. Foi escrita com carinho. ♡';letter.scrollIntoView({behavior:'smooth',block:'start'});},650)}
 envelope.addEventListener('click',openLetter);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});btn.addEventListener('click',openLetter);
 </script></body></html>
