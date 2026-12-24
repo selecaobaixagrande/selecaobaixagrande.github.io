@@ -536,6 +536,47 @@ body{background:radial-gradient(ellipse at 50% 0%,#246b4e 0,#123d32 42%,#071f1c 
 .letter-page .long-letter .story-step:nth-of-type(5){animation-delay:.48s!important}
 .letter-page .long-letter .story-step:nth-of-type(6){animation-delay:.60s!important}
 @keyframes letterChapterIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+
+/* Identidade visual refinada da cartinha: delicada, editorial e acolhedora */
+html{background:#f8eaf1}
+body{color:#715b6b!important;background:radial-gradient(ellipse at 12% 8%,#fff8fb 0,transparent 36%),radial-gradient(ellipse at 92% 80%,#eee5f7 0,transparent 34%),linear-gradient(150deg,#f7e8ef 0%,#f5eaf2 54%,#eae5f3 100%)!important;font-family:'Nunito',sans-serif!important}
+body:before{opacity:.22!important;background-image:radial-gradient(#fff 1.4px,transparent 1.8px)!important;background-size:28px 28px!important}
+.letter-page{width:min(680px,calc(100% - 30px))!important;padding:54px 0 46px!important}
+.letter-page>.eyebrow{display:inline-block;padding:9px 16px!important;border:1px solid #efd0df!important;border-radius:999px!important;background:#fff8fb!important;color:#a76b88!important;letter-spacing:.14em!important;font-size:10px!important;box-shadow:0 4px 14px #b9859d16}
+.letter-page>h1{font:800 clamp(39px,9vw,58px)/1.04 'Baloo 2','Nunito',sans-serif!important;color:#b75f85!important;text-shadow:none!important;margin:16px 0 9px!important}
+.letter-page .lead{max-width:470px!important;color:#806e7c!important;font-size:15px!important;line-height:1.8!important;margin:0 auto 26px!important}
+.letter-envelope{margin:28px auto 18px!important;width:min(330px,84%)!important;height:185px!important;filter:drop-shadow(0 14px 19px #a8799826)!important}
+#open-envelope{min-width:min(310px,88%)!important;min-height:58px!important;padding:15px 24px!important;border:1px solid #fff!important;border-radius:18px!important;background:linear-gradient(135deg,#f9dce8,#efbfd3)!important;color:#88516d!important;font:900 16px 'Nunito',sans-serif!important;box-shadow:0 5px 0 #dba9c1,0 12px 24px #bd7c9d25!important;transition:transform .2s,filter .2s!important}
+#open-envelope:active{transform:translateY(2px) scale(.985)!important;box-shadow:0 2px 0 #dba9c1!important}
+.letter-instruction{color:#a57991!important;font-size:12px!important;font-weight:700!important;letter-spacing:.025em!important;margin:15px 0 28px!important}
+.long-letter{margin:30px auto 0!important;padding:clamp(20px,5vw,38px)!important;border:1px solid #efd9e3!important;border-radius:30px!important;background:linear-gradient(160deg,#fffefd 0%,#fffafd 60%,#fff4f8 100%)!important;box-shadow:0 20px 50px #9c72901c,0 4px 0 #ecd9e4!important;position:relative!important;overflow:hidden!important}
+.long-letter:before{content:"";position:absolute;inset:11px;border:1px dashed #e9c8d7;border-radius:22px;pointer-events:none}
+.letter-heading{position:relative!important;padding:10px 4px 26px!important}
+.letter-heading>span{padding:8px 15px!important;background:#fff0f5!important;border:1px solid #f1d4e0!important;color:#a76684!important;font-size:10px!important;letter-spacing:.12em!important}
+.letter-heading h2{font:800 clamp(38px,9vw,52px)/1.05 'Baloo 2','Nunito',sans-serif!important;color:#b75f85!important;margin:19px 0 12px!important}
+.letter-heading p{color:#786b78!important;font-size:15px!important;line-height:1.75!important}
+.story-step{margin:0 0 15px!important;padding:24px 21px 23px!important;border:1px solid #f0dce5!important;border-radius:22px!important;background:linear-gradient(145deg,#fff 0%,#fff8fb 100%)!important;box-shadow:0 8px 22px #98778b12!important;color:#756675!important;text-align:left!important}
+.story-step:after{color:#d99ab5!important;right:17px!important;top:14px!important}
+.story-icon{width:47px;height:47px;display:grid!important;place-items:center!important;margin:0 0 13px!important;border-radius:15px!important;background:#fff0f5!important;font-size:25px!important;box-shadow:inset 0 0 0 1px #f3dce6}
+.story-label{color:#ad7590!important;font-size:9px!important;letter-spacing:.16em!important}
+.story-step h3{font:800 clamp(22px,5.5vw,28px)/1.18 'Baloo 2','Nunito',sans-serif!important;color:#a9577a!important;margin:0 20px 12px 0!important}
+.story-step p{color:#766a76!important;font-size:14px!important;line-height:1.9!important}
+.final-step{background:linear-gradient(145deg,#fff6fa,#f9edf7)!important;border-color:#eacddd!important}
+.final-step .story-icon{background:#fbe5ee}
+.letter-sign{color:#a65d80!important;font-family:'Baloo 2','Nunito',sans-serif!important;font-style:normal!important;font-size:16px!important}
+.letter-sign strong{color:#b65f85!important;font-size:22px!important}
+.letter-foot{position:relative!important;color:#ae8097!important;font-size:10px!important;letter-spacing:.1em!important;padding:22px 8px 5px!important}
+.back-link{margin:25px auto 0!important;padding:13px 22px!important;border:1px solid #fff!important;background:#fff8fb!important;color:#a35e80!important;box-shadow:0 4px 0 #e6cbd9,0 8px 20px #a77c911c!important;font-size:13px!important}
+#letter{scroll-margin-top:18px}
+@media(max-width:480px){
+ .letter-page{padding:38px 0 35px!important}
+ .letter-page .lead{font-size:14px!important;padding:0 8px}
+ .letter-envelope{height:165px!important;margin:23px auto 17px!important}
+ .long-letter{padding:18px 15px!important;border-radius:25px!important}
+ .long-letter:before{inset:8px!important;border-radius:18px!important}
+ .story-step{padding:21px 17px!important;border-radius:19px!important}
+ .story-step p{font-size:13.5px!important;line-height:1.85!important}
+}
 </style></head>
 <body><canvas id="snow"></canvas><div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main class="letter-page"><div class="eyebrow">UMA CARTINHA FEITA COM CARINHO</div><h1>Para você, Belle. 💗</h1><p class="lead">Tem algumas palavras que eu queria te entregar com calma. Preparei este cantinho só para você. ❤️</p>
