@@ -1,0 +1,548 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7dce8"><title>A cartinha • Para Belle</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><style>
+#main-surprise{display:none}#main-surprise.reveal{display:block;animation:mainReveal 1.1s ease both}@keyframes mainReveal{from{opacity:0;transform:translateY(22px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+#music-intro{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 15%,#287454 0,#123d32 58%,#071f1c 100%);text-align:center;transition:opacity .7s ease,visibility .7s ease}#music-intro.leave{opacity:0;visibility:hidden;pointer-events:none}#music-intro .intro-card{width:min(520px,100%);padding:34px 24px;border:1px solid #f4d58a;border-radius:28px;background:linear-gradient(145deg,#fffaf0,#f9e8d1);color:#593323;box-shadow:0 24px 75px #0007}#music-intro h1{font:800 clamp(30px,7vw,46px)/1.08 "Playfair Display",serif;color:#9a2336;margin:10px 0 14px;text-shadow:none}#music-intro p{font-size:16px;line-height:1.7;margin:0 0 22px}#intro-play{width:100%;min-height:68px;border:2px solid #ffe9b5;border-radius:20px;background:linear-gradient(135deg,#fff0c4,#f6bd64 55%,#e98a63);color:#682d2c;font:800 18px "DM Sans",sans-serif;box-shadow:0 10px 30px #9a5b2638;animation:buttonGlow 2s ease-in-out infinite}#dancing-santa{display:none;width:min(230px,65vw);height:230px;object-fit:contain;margin:10px auto 0;filter:drop-shadow(0 12px 15px #0005);transform-origin:50% 85%}#music-intro.dancing #dancing-santa{display:block;animation:santaDance .48s ease-in-out infinite alternate}@keyframes santaDance{0%{transform:rotate(-15deg) translate(-12px,0) scale(.96)}25%{transform:rotate(12deg) translate(10px,-9px) scale(1.02)}50%{transform:rotate(-12deg) translate(-8px,-15px) scale(.98)}75%{transform:rotate(15deg) translate(12px,-7px) scale(1.03)}100%{transform:rotate(-8deg) translate(0,0) scale(1)}}#intro-message{font-weight:700;color:#a12642;min-height:26px}#christmas-audio{display:none}
+:root{--red:#a91f35;--deep:#5d1020;--green:#14533d;--gold:#f4d58a;--cream:#fff8ec}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 50% 0%,#246b4e 0,#123d32 42%,#071f1c 100%);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:31px 31px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.1}to{opacity:.34}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.lights{position:fixed;top:0;left:0;right:0;height:30px;z-index:7;display:flex;justify-content:space-around;pointer-events:none}
+.lights i{width:10px;height:15px;border-radius:50%;background:#ffdf8b;box-shadow:0 0 14px 5px #ffdf8b88;animation:blink 1.4s infinite alternate}
+.lights i:nth-child(3n){background:#ff6472;box-shadow:0 0 14px 5px #ff647288;animation-delay:.4s}.lights i:nth-child(4n){background:#a9f0bd;box-shadow:0 0 14px 5px #a9f0bd88;animation-delay:.8s}
+@keyframes blink{to{opacity:.35;transform:scale(.75)}}
+main{width:min(760px,calc(100% - 28px));margin:0 auto;padding:76px 0 44px;position:relative;z-index:2}
+.top{text-align:center;animation:arrive 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes arrive{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:#f6d99a;font-weight:700}
+h1{font-family:'Playfair Display',serif;font-size:clamp(38px,8vw,68px);line-height:1.02;margin:13px 0 12px;text-shadow:0 5px 24px #0006}
+h1 span{display:block;color:#ffdf9a;font-style:italic}
+.subtitle{font-size:16px;color:#e8f3e9;margin:0 auto;max-width:520px;line-height:1.65}
+.santa-wrap{height:270px;display:flex;align-items:center;justify-content:center;margin:14px auto -2px;position:relative}
+.santa-wrap:before{content:"";position:absolute;width:235px;height:235px;border-radius:50%;background:#f5d58b1c;filter:blur(25px)}
+.santa{position:relative;height:260px;max-width:92%;object-fit:contain;filter:drop-shadow(0 14px 20px #0007);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(1deg)}}
+.card{background:linear-gradient(145deg,#fffaf0,#f9e8d1);color:#593323;border:1px solid #f4d58a;border-radius:25px;padding:27px 24px;box-shadow:0 22px 65px #0005;position:relative;overflow:hidden;margin-top:18px}
+.card:before{content:"✦  ✧  ✦";position:absolute;right:16px;top:12px;color:#c48a43;letter-spacing:8px;opacity:.65}
+.card h2{font-family:'Playfair Display',serif;font-size:27px;color:#9a2336;margin:0 0 12px}
+.card p{font-size:15px;line-height:1.8;margin:0 0 12px}
+.highlight{font-weight:800;color:#a51f36}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px 0 10px}
+.music-gate{margin:26px auto 18px;text-align:center;max-width:560px}
+.music-gate p{color:#fff2d8;font-size:14px;line-height:1.6;margin:0 0 14px}
+#start-music{width:min(100%,520px);min-height:76px;padding:18px 25px;border:2px solid #ffe9b5;border-radius:24px;background:linear-gradient(135deg,#fff0c4 0%,#f6bd64 48%,#e98a63 100%);color:#682d2c;font:800 clamp(17px,4vw,21px) 'DM Sans',sans-serif;letter-spacing:.01em;box-shadow:0 12px 35px #0005,0 0 0 6px #fff2;animation:buttonGlow 2s ease-in-out infinite}
+@keyframes buttonGlow{50%{transform:translateY(-3px) scale(1.015);box-shadow:0 16px 42px #0006,0 0 0 10px #fff1}}
+#start-music.gone{display:none}
+#music-status{display:none}#music-gate.playing p{display:none}#music-gate.playing{margin:0;height:0;overflow:hidden}#music-gate.playing #christmas-audio{display:none}
+button{border:1px solid #fff5;border-radius:999px;padding:14px 21px;background:linear-gradient(135deg,#ffdf9a,#f3b84f);color:#592a18;font:700 14px 'DM Sans',sans-serif;box-shadow:0 9px 24px #0003;cursor:pointer;transition:transform .2s,filter .2s}
+button.secondary{background:linear-gradient(135deg,#fff,#ffe9ed);color:#98253b}
+button:active{transform:scale(.96)}button:hover{transform:translateY(-3px);filter:brightness(1.06)}
+#letter{display:none;margin-top:16px;animation:arrive .8s both}#letter.show{display:block}
+#memory{scroll-margin-top:25px;display:none}
+#memory.show{display:block;animation:memoryIn 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes memoryIn{0%{opacity:0;transform:translateY(35px) scale(.94);filter:blur(7px)}70%{filter:blur(0)}100%{opacity:1;transform:none}}
+#memory-intro{display:none;text-align:center;margin:18px 0 8px;padding:23px 18px;border-radius:22px;background:linear-gradient(145deg,#fff9f0,#ffe5e8);color:#673b35;box-shadow:0 12px 32px #0003;animation:memoryIn .8s both}
+#memory-intro.show{display:block}
+#memory-intro .bow{font-size:35px;animation:float 2.5s ease-in-out infinite}
+#memory-intro h3{font-family:'Playfair Display',serif;color:#a12642;font-size:25px;margin:8px 0}
+#memory-intro p{font-size:15px;line-height:1.8;margin:0 auto 17px;max-width:500px}
+#memory-photos{display:none}
+#memory-photos.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:650px;margin:18px auto;animation:memoryIn 1.1s both}
+.memory-frame{margin:0;border:6px solid #fff8ec;border-radius:17px;padding:6px;background:#f0d8b6;box-shadow:0 8px 25px #0003}
+.memory-frame:nth-child(odd){transform:rotate(-2deg)}.memory-frame:nth-child(even){transform:rotate(2deg)}
+.memory-frame img{display:block;width:100%;height:230px;object-fit:cover;border-radius:10px}
+@media(max-width:480px){#memory-photos.show{grid-template-columns:1fr;max-width:390px}.memory-frame img{height:auto;max-height:420px;object-fit:contain}}
+.pop{position:fixed;z-index:8;pointer-events:none;animation:pop .9s ease-out forwards}
+@keyframes pop{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translateY(-90px) scale(1.4);opacity:0}}
+.memory{margin-top:20px;border:1px solid #ffffff40;background:#ffffff10;border-radius:20px;padding:19px;text-align:center;backdrop-filter:blur(8px)}
+.memory .emoji{font-size:30px}.memory h3{font-family:'Playfair Display',serif;font-size:23px;margin:8px 0;color:#ffe1a2}
+.memory p{margin:0;color:#e6f0e6;line-height:1.7;font-size:14px}
+.signature{text-align:center;color:#f4d58a;margin-top:25px;font-size:13px;letter-spacing:.04em}
+.heart{position:fixed;bottom:-30px;z-index:1;pointer-events:none;animation:rise 8s linear forwards;opacity:.75}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.long-letter{margin-top:24px}.letter-heading{text-align:center;padding:22px 10px 30px;color:#683a32}.letter-heading>span{display:inline-block;padding:8px 14px;border-radius:99px;background:#f8e2c5;color:#9a2336;font-size:12px;font-weight:800;letter-spacing:.06em}.letter-heading h2{font:800 clamp(27px,6vw,38px)/1.12 'Playfair Display',serif;color:#9a2336;margin:16px 0 9px}.letter-heading p{font-size:14px;color:#815b4c}.story-step{position:relative;margin:0 0 18px;padding:25px 22px 27px;border-radius:22px;background:linear-gradient(145deg,#fffdf7,#f9e8d8);border:1px solid #f0d5b4;box-shadow:0 10px 28px #6b35201a;color:#593323;opacity:0;transform:translateY(38px) scale(.985);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.story-step.visible{opacity:1;transform:none}.story-step:after{content:'✦';position:absolute;right:18px;top:14px;color:#d6a35f;font-size:19px;animation:twinkle 2s infinite alternate}.story-icon{font-size:31px;margin-bottom:8px;display:inline-block;animation:float 3s ease-in-out infinite}.story-label{display:block;color:#a34b53;text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:800;margin-bottom:9px}.story-step h3{font:700 clamp(21px,5vw,27px)/1.2 'Playfair Display',serif;color:#98253b;margin:0 24px 13px 0}.story-step p{font-size:15px;line-height:1.9;margin:0 0 12px}.final-step{background:linear-gradient(145deg,#fff5e8,#ffe2e8);border-color:#efc5c8}.letter-sign{text-align:center;font:italic 17px/1.8 'Playfair Display',serif;color:#963047;margin-top:23px}.letter-sign strong{font-size:22px;font-style:normal}.letter-foot{text-align:center;padding:18px 8px;color:#9a5a4b;font-size:12px;font-weight:700;letter-spacing:.04em}
+.fun-zone{margin:42px 0 24px}.fun-title{text-align:center;margin:0 auto 20px}.fun-title>span{font-size:10px;font-weight:800;letter-spacing:.2em;color:#f6d99a}.fun-title h2{font:800 clamp(29px,7vw,40px)/1.1 'Playfair Display',serif;color:#ffe2a5;margin:10px 0}.fun-title p{font-size:14px;color:#e7f0e7;line-height:1.6}.fun-card{position:relative;margin:16px 0;padding:24px 20px 25px;text-align:center;border-radius:24px;background:linear-gradient(145deg,#fffaf0,#f8e6d7);color:#593323;border:1px solid #f4d58a;box-shadow:0 14px 34px #0003;overflow:hidden}.fun-card h3{font:700 24px/1.2 'Playfair Display',serif;color:#9a2336;margin:8px 0}.fun-card>p{font-size:14px;line-height:1.65;margin:0 auto 16px;max-width:440px}.fun-icon{font-size:35px;animation:float 3s ease-in-out infinite}@media(max-width:480px){.fun-card{padding:22px 16px}.heart-hunt{height:170px}.globe-dome{width:145px;height:145px}}
+@media(max-width:480px){main{padding-top:66px}.santa-wrap{height:220px}.santa{height:220px}.card{padding:24px 19px}.card h2{font-size:24px}}
+
+/* Toque mais delicado, doce e acolhedor */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+:root{--red:#d85d7c;--deep:#8d3d61;--green:#276b58;--gold:#f6cf83;--cream:#fff8f5}
+body{font-family:'Nunito',sans-serif;background:radial-gradient(ellipse at 12% 8%,#8e647f 0,#573d60 34%,#283f46 100%)}
+body:after{content:"♡   ✧   ♡   ✧   ♡";position:fixed;inset:auto 0 10px;text-align:center;color:#ffe3ef;opacity:.22;font-size:22px;letter-spacing:18px;pointer-events:none;z-index:0}
+#music-intro{background:radial-gradient(ellipse at 50% 12%,#f3b8cb 0,#b56b8b 43%,#533b61 100%)}
+#music-intro .intro-card{border:2px solid #fff;background:linear-gradient(145deg,#fffdfc,#fff0f5 75%,#fce3e9);border-radius:34px;box-shadow:0 22px 65px #38203955,0 0 0 8px #ffffff22}
+#music-intro h1,h1,.card h2,.letter-heading h2,.story-step h3,.fun-title h2,.fun-card h3,#memory-intro h3,.memory h3{font-family:'Baloo 2','Nunito',sans-serif}
+#music-intro h1{color:#c34d76;font-size:clamp(34px,8vw,49px);line-height:1.02}
+#music-intro p{color:#765064}
+#intro-play,#start-music{border:2px solid #fff;background:linear-gradient(135deg,#ffe5ee,#ffc4d8 50%,#f7c7a7);color:#873d60;box-shadow:0 10px 28px #b45e8050,0 0 0 5px #fff8}
+h1{font-size:clamp(42px,9vw,73px);color:#fff7fb;text-shadow:0 5px 22px #261a3b55}
+h1 span{color:#ffd6e5}
+.eyebrow{display:inline-block;padding:8px 15px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff18;color:#ffe0eb;letter-spacing:.1em}
+.subtitle{color:#fff1f6}
+.santa-wrap:before{background:#ffd6e555;filter:blur(34px)}
+.card,.fun-card{border:2px solid #fff;background:linear-gradient(145deg,#fffdfb,#fff0f4);border-radius:30px;box-shadow:0 18px 45px #251a3445,0 0 0 5px #ffffff12}
+.card:before{content:"🎀  ✧  ♡";color:#dc7795;letter-spacing:5px}
+.card h2,.fun-card h3{color:#c34d76}
+.card p,.fun-card>p{color:#684957}
+.highlight{color:#c43f6d}
+button{border:2px solid #fff;background:linear-gradient(135deg,#ffe1eb,#ffc4d8);color:#873d60;box-shadow:0 8px 20px #a34d6d30;font-weight:900}
+button.secondary{background:linear-gradient(135deg,#fff,#fce8f0);color:#a34368}
+.story-step{border:2px solid #fff;background:linear-gradient(145deg,#fffefd,#fff0f4);border-radius:27px;box-shadow:0 12px 28px #281a301c}
+.story-step:after{content:"♡";color:#e58ba8}
+.story-label{color:#c25c7c}
+.story-step h3,.letter-heading h2{color:#bd4e75}
+.letter-heading>span{background:#ffe5ed;color:#b54c70;border:1px solid #f8c9d8}
+.letter-heading p{color:#ffe5ef}
+.final-step{background:linear-gradient(145deg,#fff8f0,#ffe4ec);border-color:#f5c4d4}
+.letter-sign{color:#b34b70}
+#memory-intro{border:2px solid #fff;background:linear-gradient(145deg,#fffdfb,#ffe8ef);border-radius:28px}
+#memory-intro h3{color:#c34d76}
+.memory{border:1px solid #ffffff70;background:#ffffff20;border-radius:26px}
+.memory h3{color:#ffe1ec}
+.memory p{color:#fff4f7}
+.memory-frame{border:5px solid #fff;border-radius:22px;background:#ffe2eb;box-shadow:0 10px 28px #26182e40}
+.fun-title h2{color:#ffe1ec}
+.fun-title p{color:#fff0f5}
+.fun-card{padding:28px 22px}
+.globe-button{background:transparent;border:0;box-shadow:none;padding:8px}
+.globe-button:hover{filter:none;transform:translateY(-3px) scale(1.02)}
+.globe-base{background:linear-gradient(90deg,#f5c1d1,#fff0f5,#e9a9bf);color:#8e3e60;border-radius:10px 10px 18px 18px;padding:10px 24px;font-weight:900;box-shadow:0 7px 14px #7b3a5830}
+.fun-result{color:#a44669}
+.signature{color:#ffe0eb;font-weight:800;letter-spacing:.06em}
+#love{background:linear-gradient(135deg,#ffe5ee,#ffc5d8);color:#913d62}
+@media(max-width:480px){.card{border-radius:25px}.story-step{padding:23px 19px}.fun-title h2{font-size:34px}}
+
+/* Abertura mais fofinha */
+#music-intro{background:radial-gradient(circle at 50% 18%,#ffdce8 0,#e9a9c2 34%,#aa6f91 68%,#5c456d 100%)}
+#music-intro:before,#music-intro:after{content:"♡";position:absolute;color:#fff8;pointer-events:none;font-size:clamp(70px,15vw,150px);animation:introFloat 5s ease-in-out infinite}
+#music-intro:before{left:7%;top:10%}#music-intro:after{right:8%;bottom:8%;animation-delay:1.5s}
+@keyframes introFloat{50%{translate:0 -18px;rotate:12deg;opacity:.55}}
+#music-intro .intro-card{position:relative;width:min(540px,100%);padding:34px 25px 25px;border:3px solid #fff;border-radius:38px;background:linear-gradient(155deg,#fffefd,#fff3f7 58%,#ffe5ed);box-shadow:0 25px 75px #57314f66,0 0 0 9px #ffffff24;overflow:hidden}
+#music-intro .intro-card:before{content:"";position:absolute;inset:9px;border:1px dashed #efb4c7;border-radius:29px;pointer-events:none}
+.intro-ribbon{position:relative;z-index:1;display:inline-block;padding:7px 17px;border-radius:99px;background:#ffe4ed;color:#b44e76;font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.intro-icons{position:relative;z-index:1;display:flex;justify-content:center;gap:15px;margin:16px 0 3px;font-size:35px}
+.intro-icons span{display:inline-block;filter:drop-shadow(0 4px 5px #c77c9a40);animation:introIcon 2.4s ease-in-out infinite}
+.intro-icons span:nth-child(2){animation-delay:.3s}.intro-icons span:nth-child(3){animation-delay:.6s}
+@keyframes introIcon{50%{transform:translateY(-7px) rotate(5deg)}}
+.intro-kicker{position:relative;z-index:1;color:#bd7790;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-top:9px}
+#music-intro h1{position:relative;z-index:1;margin:12px 0;color:#bd5278;font:800 clamp(35px,8vw,49px)/.98 'Baloo 2','Nunito',sans-serif}
+#music-intro h1 em{display:inline-block;margin-top:8px;color:#8f668b;font-size:.72em;font-style:normal;line-height:1.12}
+.intro-divider{position:relative;z-index:1;color:#dc8da9;font-size:15px;letter-spacing:.1em;margin:15px 0}
+#music-intro .intro-card>p:not(#intro-message){position:relative;z-index:1;max-width:410px;margin:0 auto 20px;color:#76546a;font-size:15px;line-height:1.85}
+#intro-play{position:relative;z-index:1;min-height:66px;border:2px solid white;border-radius:22px;background:linear-gradient(135deg,#ffe5ef,#ffc4d9 55%,#f6c6b2);color:#914363;font:900 17px 'Nunito',sans-serif;box-shadow:0 10px 24px #bc668850,0 0 0 5px #f9dce755;animation:introPulse 2.2s ease-in-out infinite}
+@keyframes introPulse{50%{transform:translateY(-3px) scale(1.025);box-shadow:0 15px 30px #bc668866,0 0 0 9px #f9dce733}}
+#dancing-santa{position:relative;z-index:1;width:min(205px,58vw);height:185px;margin:9px auto -3px;filter:drop-shadow(0 9px 12px #8c547044)}
+#music-intro.dancing #dancing-santa{animation:santaDance .48s ease-in-out infinite alternate,introPop .55s ease-out}
+@keyframes introPop{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+#intro-message{position:relative;z-index:1;min-height:0;margin:8px 0 0!important;color:#bd5b7d!important;font-size:13px!important;font-weight:800}
+.intro-foot{position:relative;z-index:1;margin-top:17px;color:#b97890;font:italic 14px 'Baloo 2','Nunito',sans-serif}
+@media(max-width:420px){#music-intro{padding:15px}#music-intro .intro-card{padding:27px 19px 22px;border-radius:31px}.intro-icons{font-size:30px}#music-intro h1{font-size:37px}}
+#belle-finale{display:none;position:fixed;inset:0;z-index:30;overflow:auto;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 8%,#ffeaf2,#f7c8d9 48%,#c99bbd);color:#75445f;text-align:center}#belle-finale.show{display:flex;animation:finaleFade .9s ease both}@keyframes finaleFade{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}#belle-finale .final-card{width:min(540px,100%);padding:28px 22px;border:3px solid white;border-radius:34px;background:linear-gradient(155deg,#fffefd,#fff3f7 60%,#ffe3ec);box-shadow:0 25px 75px #70476555;position:relative}#belle-finale .final-card:before{content:"";position:absolute;inset:9px;border:1px dashed #e8abc2;border-radius:25px;pointer-events:none}#belle-finale .final-santa{display:block;width:min(190px,55vw);height:165px;object-fit:contain;margin:4px auto 8px;filter:drop-shadow(0 9px 12px #a7658644);animation:finalSanta .8s ease-in-out infinite alternate}@keyframes finalSanta{to{transform:translateY(-9px) rotate(5deg)}}#belle-finale h2{position:relative;margin:7px 0 12px;color:#b64e79;font:800 clamp(29px,7vw,39px)/1.08 'Baloo 2','Nunito',sans-serif}#belle-finale p{position:relative;margin:0 auto 14px;max-width:440px;font-size:15px;line-height:1.85;color:#76546a}#belle-finale .final-note{font-weight:900;color:#b64e79}#belle-finale form{position:relative;margin-top:20px;text-align:left}#belle-finale label{display:block;margin:0 0 8px;color:#98516e;font-size:14px;font-weight:900}#belle-finale input,#belle-finale textarea{display:block;width:100%;border:2px solid #f0c4d3;border-radius:17px;background:#fff;color:#70445b;padding:15px 16px;font:700 16px 'DM Sans',sans-serif;outline:none}#belle-finale input{font-size:22px;text-align:center}#belle-finale textarea{min-height:105px;resize:vertical;margin-top:15px;font-size:14px}#belle-finale .final-send{width:100%;margin-top:16px;min-height:58px;border:2px solid white;border-radius:19px;background:linear-gradient(135deg,#f7c9dc,#e9a6c2);color:#843e61;font:900 17px 'Nunito',sans-serif}#belle-finale .final-status{min-height:22px;margin:12px 0 0;font-size:13px;font-weight:800}#belle-finale .final-foot{position:relative;margin-top:15px;color:#b97890;font:italic 13px 'Baloo 2','Nunito',sans-serif}body.final-active{overflow:hidden}body.final-active #main-surprise>*:not(#belle-finale){display:none!important}
+/* Correção mobile: a tela final precisa rolar desde o topo em celulares */
+#belle-finale{display:none;align-items:stretch;justify-content:flex-start;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom))}
+#belle-finale.show{display:block}
+/* A tela final é movida para o body pelo JavaScript para ocupar a viewport inteira */
+body>#belle-finale{position:fixed!important;inset:0!important;width:100vw;height:100vh;height:100dvh;z-index:9999;box-sizing:border-box}
+body>#belle-finale .final-card{box-sizing:border-box}
+.feedback-success{text-align:center;padding:22px 8px 12px;animation:successAppear .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes successAppear{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.success-santa{font-size:72px;display:inline-block;animation:santaWave 1.5s ease-in-out infinite}
+@keyframes santaWave{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-8px)}}
+.success-hearts{font-size:25px;letter-spacing:8px;margin:15px 0}
+.back-home-btn{display:block;width:100%;max-width:330px;margin:20px auto 10px;padding:16px 20px;border:2px solid #fff;border-radius:24px;background:linear-gradient(135deg,#f8c6dc,#e9a4c3 55%,#f5c9e1);color:#87405f;font:900 17px 'Nunito',sans-serif;box-shadow:0 9px 22px #a94d7830, inset 0 1px 0 #fff;animation:homeButtonPulse 2s ease-in-out infinite;touch-action:manipulation}
+@keyframes homeButtonPulse{0%,100%{transform:scale(1);box-shadow:0 8px 18px #a94d7830}50%{transform:scale(1.035);box-shadow:0 12px 26px #a94d7850}}
+.back-home-hint{font-size:12px!important;color:#b97890}
+.home-transition{position:fixed;inset:0;z-index:10050;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 35%,#fff0f7,#d9bfdc 55%,#51445f);color:#8d496b;font:900 17px 'Nunito',sans-serif;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.home-transition.active{opacity:1}
+.home-transition.leaving{opacity:0}
+.transition-santa{font-size:82px;animation:santaHop .65s ease-in-out infinite alternate}
+@keyframes santaHop{to{transform:translateY(-16px) rotate(8deg)}}
+.transition-sparkles,.transition-hearts{font-size:26px;letter-spacing:10px;animation:twinkle 1s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.success-santa,.back-home-btn,.transition-santa,.transition-sparkles,.transition-hearts{animation:none}}
+
+
+#belle-finale .final-card{width:min(540px,100%);margin:0 auto 18px;flex:none}
+/* Enfeites animados e seletor de nota */
+#belle-finale:before,#belle-finale:after{content:"✦  ♡  ✧  ❄  ♡  ✦";position:fixed;left:0;right:0;pointer-events:none;color:#fff;opacity:.65;letter-spacing:clamp(8px,4vw,25px);font-size:clamp(18px,5vw,30px);animation:finaleSparkle 5s ease-in-out infinite alternate}
+#belle-finale:before{top:12px}#belle-finale:after{bottom:12px;animation-delay:1.7s}
+@keyframes finaleSparkle{from{transform:translateY(0);opacity:.28}to{transform:translateY(-9px);opacity:.85}}
+#belle-finale .final-card{animation:cardFloat 4s ease-in-out infinite}
+@keyframes cardFloat{50%{transform:translateY(-5px)}}
+.rating-picker{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 10px;border:2px dashed #efbfd0;border-radius:23px;background:linear-gradient(135deg,#fff8fb,#ffedf3)}
+#belle-finale .rating-step{width:54px;height:54px;flex:0 0 54px;padding:0;border:2px solid #fff;border-radius:18px;background:linear-gradient(145deg,#ffdce9,#f3abc7);color:#914363;font:900 30px 'Nunito',sans-serif;box-shadow:0 7px 16px #b65f8430;touch-action:manipulation}
+#belle-finale .rating-middle{min-width:0;flex:1;text-align:center}
+#belle-finale .rating-emoji{font-size:42px;line-height:1.2;transform-origin:center;transition:transform .2s}
+#belle-finale .rating-emoji.bump{animation:emojiBounce .38s ease}
+@keyframes emojiBounce{0%{transform:scale(.6) rotate(-12deg)}65%{transform:scale(1.28) rotate(8deg)}100%{transform:scale(1)}}
+#belle-finale input#belle-score{max-width:100%;padding:7px 2px;border:0;background:transparent;color:#b64e79;font:900 clamp(25px,7vw,34px) 'Nunito',sans-serif}
+#belle-finale .rating-caption{font-size:11px;font-weight:900;color:#b97890;min-height:17px}
+#belle-finale .rating-step:active{transform:scale(.9)}
+@media(max-width:380px){#belle-finale .rating-step{width:46px;height:46px;flex-basis:46px}.rating-picker{gap:7px;padding:10px 6px}}
+
+
+/* Atmosfera delicada: borboletas, laços, nuvens e poeira de estrelas */
+.cute-atmosphere{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.float-butterfly,.float-bow,.magic-star{position:absolute;display:block;filter:drop-shadow(0 3px 8px #ffd6ed55);user-select:none}
+.float-butterfly{font-size:clamp(20px,5vw,31px);animation:butterflyDrift 13s ease-in-out infinite}
+.butterfly-one{left:5%;top:27%;animation-delay:-3s}.butterfly-two{right:7%;top:63%;font-size:25px;animation-duration:16s;animation-delay:-8s}
+@keyframes butterflyDrift{0%,100%{transform:translate(0,0) rotate(-12deg)}25%{transform:translate(17px,-22px) rotate(12deg)}50%{transform:translate(4px,-42px) rotate(-5deg)}75%{transform:translate(-14px,-19px) rotate(14deg)}}
+.float-bow{font-size:24px;opacity:.78;animation:bowSway 4s ease-in-out infinite}
+.bow-one{left:4%;top:12%}.bow-two{right:5%;top:43%;animation-delay:-2s}
+@keyframes bowSway{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(13deg) translateY(-8px)}}
+.magic-star{color:#ffe5a5;font-size:24px;text-shadow:0 0 12px #fff1b8;animation:starPulse 2.4s ease-in-out infinite}
+.star-one{left:14%;top:48%}.star-two{right:13%;top:19%;animation-delay:-.8s}.star-three{right:18%;bottom:16%;animation-delay:-1.5s}
+@keyframes starPulse{0%,100%{opacity:.25;transform:scale(.65) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
+.soft-cloud{position:absolute;width:105px;height:35px;border-radius:50px;background:linear-gradient(180deg,#fff8 0%,#f8dff044 100%);filter:blur(1px);opacity:.2;animation:cloudFloat 32s linear infinite}
+.soft-cloud:before,.soft-cloud:after{content:"";position:absolute;bottom:8px;border-radius:50%;background:inherit}
+.soft-cloud:before{width:48px;height:48px;left:17px}.soft-cloud:after{width:37px;height:37px;right:16px}
+.cloud-one{top:36%;left:-130px}.cloud-two{top:76%;left:-160px;transform:scale(.7);animation-duration:42s;animation-delay:-19s}
+@keyframes cloudFloat{to{translate:calc(100vw + 300px) 0}}
+.card,.story-step,.fun-card{transition:box-shadow .35s ease,border-color .35s ease}
+.card:hover,.story-step.visible:hover{box-shadow:0 18px 42px #0003,0 0 0 2px #ffe3ad55}
+.story-step.visible{animation:storySoftPop .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes storySoftPop{from{opacity:.45;transform:translateY(15px) scale(.985)}to{opacity:1;transform:none}}
+.story-step:nth-of-type(odd) .story-icon{animation-duration:3.7s}
+#open{position:relative;isolation:isolate;overflow:hidden}
+#open:after{content:"";position:absolute;inset:-60% auto -60% -35%;width:22%;transform:rotate(25deg);background:#fff9;filter:blur(7px);animation:buttonShimmer 4.5s ease-in-out infinite}
+@keyframes buttonShimmer{0%,55%{left:-40%}100%{left:130%}}
+#music-intro .intro-icons span{display:inline-block;animation:introIconBob 2.8s ease-in-out infinite}
+#music-intro .intro-icons span:nth-child(2){animation-delay:-.9s}#music-intro .intro-icons span:nth-child(3){animation-delay:-1.8s}
+@keyframes introIconBob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-9px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.float-butterfly,.float-bow,.magic-star,.soft-cloud,#music-intro .intro-icons span,#open:after{animation:none!important}html{scroll-behavior:auto}}
+@media(max-width:480px){.float-bow{font-size:19px}.magic-star{font-size:18px}.soft-cloud{opacity:.12}}
+
+/* Abertura infantil, delicada e cheia de pequenos movimentos */
+#music-intro{overflow:hidden;padding:20px 16px;background:radial-gradient(circle at 15% 18%,#ffe4f2 0,transparent 30%),radial-gradient(circle at 88% 82%,#e9dfff 0,transparent 34%),linear-gradient(145deg,#f7cde4 0%,#f8dff0 48%,#dcd0f7 100%);color:#8e456f}
+#music-intro:before,#music-intro:after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px);animation:introGlow 6s ease-in-out infinite alternate}
+#music-intro:before{width:230px;height:230px;left:-85px;top:8%;background:#fff8;box-shadow:0 0 65px 30px #fff6}
+#music-intro:after{width:190px;height:190px;right:-75px;bottom:5%;background:#ffd9ed99;box-shadow:0 0 65px 25px #fff5;animation-delay:-3s}
+@keyframes introGlow{to{transform:translate(22px,-18px) scale(1.16);opacity:.55}}
+#music-intro .intro-card{position:relative;z-index:2;width:min(510px,100%);padding:clamp(24px,6vw,38px) clamp(19px,5vw,30px);border:3px solid #fff;border-radius:34px;background:linear-gradient(160deg,#fffafd 0%,#fff2f8 60%,#f8edff 100%);color:#754d70;box-shadow:0 18px 0 #d99fc455,0 28px 65px #8e5c9b38;outline:1px dashed #e8a9ce;outline-offset:-12px;animation:cardFloat 5s ease-in-out infinite}
+@keyframes cardFloat{50%{transform:translateY(-7px) rotate(.25deg)}}
+#music-intro .intro-ribbon{display:inline-block;padding:10px 22px;border-radius:999px;background:#ffe1ef;color:#b45e88;font-size:12px;font-weight:900;letter-spacing:.14em;box-shadow:0 5px 0 #f5c5dc;animation:ribbonBob 3s ease-in-out infinite}
+@keyframes ribbonBob{50%{transform:translateY(-4px) rotate(-1deg)}}
+#music-intro .intro-icons{display:flex;justify-content:center;gap:25px;margin:24px 0 18px;font-size:34px}
+#music-intro .intro-icons span{display:inline-block;animation:toyBounce 2.6s ease-in-out infinite}
+#music-intro .intro-icons span:nth-child(2){animation-delay:.35s}#music-intro .intro-icons span:nth-child(3){animation-delay:.7s}
+@keyframes toyBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+#music-intro .intro-kicker{color:#c17aa1;font-size:11px;font-weight:900;letter-spacing:.2em}
+#music-intro h1{margin:12px 0 10px;color:#bd5c88;font:900 clamp(34px,8vw,49px)/1.08 "DM Sans",sans-serif;letter-spacing:-.045em}
+#music-intro h1 em{display:inline-block;margin-top:8px;color:#896a9c;font-size:clamp(23px,5.7vw,32px);font-style:normal;line-height:1.2}
+#music-intro .intro-divider{margin:20px 0;color:#d78db3;letter-spacing:.12em;animation:dividerShine 3s ease-in-out infinite}
+@keyframes dividerShine{50%{opacity:.48;letter-spacing:.2em}}
+#music-intro p{margin:0 0 20px;color:#866d88;font-size:16px;font-weight:600;line-height:1.55}
+#intro-play{position:relative;z-index:3;min-height:70px;padding:15px 20px;border:3px solid #fff;border-radius:23px;background:linear-gradient(110deg,#ffb9d7,#f7c4dc 48%,#d9b9f3);color:#854a78;font:900 clamp(17px,4.5vw,21px) "DM Sans",sans-serif;box-shadow:0 8px 0 #d99bc2,0 13px 25px #c17ca944;animation:playWiggle 2.8s ease-in-out infinite}
+#intro-play:active{transform:translateY(5px);box-shadow:0 3px 0 #d99bc2}
+@keyframes playWiggle{0%,88%,100%{transform:translateY(0) rotate(0)}92%{transform:translateY(-3px) rotate(-1deg)}96%{transform:translateY(-3px) rotate(1deg)}}
+#dancing-santa{display:none;width:min(165px,43vw);height:145px;object-fit:contain;margin:8px auto 0;filter:drop-shadow(0 7px 9px #9c6a8b55)}
+#music-intro.dancing #dancing-santa{display:block;animation:santaDance .48s ease-in-out infinite alternate}
+#intro-message{margin:8px 0 0!important;min-height:0!important;color:#b45e88!important;font-size:13px!important;font-weight:800!important}
+#peek-santa{position:absolute;z-index:4;right:max(5px,calc((100vw - 510px)/2 - 24px));bottom:-17px;width:clamp(68px,18vw,112px);height:auto;object-fit:contain;opacity:.86;filter:drop-shadow(0 6px 8px #80577a44);transform:rotate(8deg);animation:santaPeek 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes santaPeek{0%,100%{transform:translateY(8px) rotate(8deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+.intro-sparkles{position:absolute;inset:0;z-index:1;pointer-events:none}
+.intro-sparkles i{position:absolute;color:#fff;font-style:normal;text-shadow:0 0 12px #fff,0 0 22px #eaa6d0;animation:sparkleFloat 3.8s ease-in-out infinite}
+.intro-sparkles i:nth-child(1){left:8%;top:16%;font-size:25px}.intro-sparkles i:nth-child(2){left:13%;bottom:18%;font-size:29px;animation-delay:-1s}.intro-sparkles i:nth-child(3){right:10%;top:13%;font-size:32px;animation-delay:-2s}.intro-sparkles i:nth-child(4){right:15%;bottom:24%;font-size:22px;animation-delay:-.6s}.intro-sparkles i:nth-child(5){left:48%;top:7%;font-size:18px;animation-delay:-1.7s}.intro-sparkles i:nth-child(6){right:7%;top:48%;font-size:24px;animation-delay:-2.5s}
+@keyframes sparkleFloat{0%,100%{opacity:.35;transform:translateY(0) scale(.8) rotate(0)}50%{opacity:1;transform:translateY(-13px) scale(1.25) rotate(18deg)}}
+@media(max-height:720px){#music-intro .intro-card{padding-top:18px;padding-bottom:20px}#music-intro .intro-icons{margin:14px 0 10px}#music-intro .intro-divider{margin:12px 0}#music-intro p{margin-bottom:14px}#peek-santa{width:70px}}
+@media(prefers-reduced-motion:reduce){#music-intro *,#music-intro:before,#music-intro:after{animation:none!important;transition:none!important}}
+
+/* REDESIGN COMPLETO — cantinho doce de Natal */
+:root{--pink:#ef9fbd;--rose:#bd638d;--plum:#775b83;--cream:#fff9f7;--ink:#755267;--mint:#cde9dc}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif!important;background:linear-gradient(160deg,#f9dce8 0%,#e8dff4 42%,#d9eee8 100%)!important;color:#76536c;min-height:100vh}
+body:before{opacity:.32;background-image:radial-gradient(#fff 1.4px,transparent 1.8px);background-size:27px 27px}
+body:after{content:"♡　✧　🎀　✧　♡";position:fixed;bottom:10px;left:0;right:0;text-align:center;color:#fff;font-size:18px;letter-spacing:8px;opacity:.55;pointer-events:none;z-index:1}
+#snow{opacity:.55;z-index:1}
+.lights{height:23px;filter:drop-shadow(0 2px 5px #bd638d55)}
+.lights i{width:9px;height:12px;box-shadow:0 0 12px 4px #fff8}
+main{width:min(680px,calc(100% - 26px));padding:62px 0 40px;z-index:2}
+.top{padding:24px 16px 8px}
+.eyebrow{background:#fff9;border:1px solid #fff;padding:9px 16px;border-radius:99px;color:#a85d82;letter-spacing:.08em;box-shadow:0 5px 15px #a76b8a18}
+h1{font:900 clamp(39px,9vw,66px)/1.02 'Baloo 2','Nunito',sans-serif!important;color:#986487;text-shadow:0 3px 0 #fff,0 8px 18px #9e6b9130;margin:18px 0 10px}
+h1 span{color:#d66f99;text-shadow:0 3px 0 #fff}
+.subtitle{max-width:440px;color:#795d79;font-size:16px;line-height:1.7}
+.santa-wrap{height:175px;margin:7px auto 0}
+.santa-wrap:before{width:165px;height:165px;background:#fff9}
+.santa{height:170px;filter:drop-shadow(0 9px 12px #9c6b8c30);animation:float 3.5s ease-in-out infinite}
+.card,.fun-card{background:linear-gradient(145deg,#fffefd,#fff1f5)!important;border:2px solid #fff!important;border-radius:30px!important;color:#765267!important;box-shadow:0 15px 35px #9d6e8b28,0 0 0 5px #fff5!important;padding:26px 22px!important}
+.card:before{content:"🎀　♡　✧";color:#d981a3;letter-spacing:3px}
+.card h2{font:900 27px/1.15 'Baloo 2','Nunito',sans-serif!important;color:#bd638d!important;margin:0 0 13px}
+.card p{font-size:15px;line-height:1.75;color:#76576e;margin-bottom:10px}
+.highlight{color:#c04f80}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 4px}
+button{font:900 15px 'Nunito',sans-serif!important;border:2px solid #fff!important;border-radius:18px!important;background:linear-gradient(135deg,#ffe5ef,#f7c3d8)!important;color:#985475!important;box-shadow:0 7px 17px #b66d8e26!important;padding:14px 15px!important;min-height:52px;transition:transform .2s,box-shadow .2s!important}
+button:hover{transform:translateY(-3px) rotate(-.5deg)!important;box-shadow:0 11px 22px #b66d8e38!important}
+button.secondary{background:linear-gradient(135deg,#f1e9ff,#e8ddf8)!important;color:#79608e!important}
+#letter{margin-top:18px}
+.letter-heading{padding:18px 8px 22px}
+.letter-heading>span{background:#ffe8f0!important;color:#b95d85!important;border:1px solid #f7ccdc}
+.letter-heading h2{font:900 34px 'Baloo 2','Nunito',sans-serif!important;color:#bd638d!important}
+.letter-heading p{color:#98758d!important}
+.story-step{background:linear-gradient(145deg,#fffefd,#fff1f5)!important;border:2px solid #fff!important;border-radius:25px!important;padding:22px 19px!important;box-shadow:0 9px 23px #956b8c18!important;color:#765267!important}
+.story-step:after{color:#e28bab!important}
+.story-icon{font-size:29px}
+.story-label{color:#bd6d91!important;letter-spacing:.1em}
+.story-step h3{font:900 23px/1.2 'Baloo 2','Nunito',sans-serif!important;color:#a85d82!important}
+.story-step p{font-size:15px!important;line-height:1.72!important;color:#765b70!important}
+.final-step{background:linear-gradient(145deg,#fff8ed,#ffe7ef)!important}
+.letter-sign{font:700 17px/1.7 'Baloo 2','Nunito',sans-serif!important;color:#ad5e83!important}
+.letter-foot{color:#a66d8d!important}
+#memory-intro{margin:20px 0 12px!important;padding:24px 18px!important;border:2px solid #fff!important;border-radius:27px!important;background:linear-gradient(145deg,#fffefd,#fff0f5)!important;color:#765267!important;box-shadow:0 12px 28px #956b8c20!important}
+#memory-intro h3{font:900 25px 'Baloo 2','Nunito',sans-serif!important;color:#bd638d!important}
+#memory-intro p{font-size:14px!important;line-height:1.7!important;color:#795d73!important}
+.memory{margin-top:14px!important;background:#ffffff65!important;border:1px solid #fff!important;border-radius:26px!important;padding:20px!important}
+.memory h3{font:900 24px 'Baloo 2','Nunito',sans-serif!important;color:#fff!important}
+.memory p{color:#fff!important;line-height:1.7}
+.memory-frame{border:5px solid white!important;border-radius:20px!important;background:#ffe7ef!important;box-shadow:0 9px 22px #76526728!important}
+.memory-frame:nth-child(odd),.memory-frame:nth-child(even){transform:rotate(0)!important}
+.signature{color:#fff!important;font:800 14px 'Nunito',sans-serif!important;margin:28px 0 8px}
+#belle-finale{background:radial-gradient(circle at 50% 10%,#fff4f8,#f7d6e5 52%,#e3d9f0)!important;color:#765267!important}
+#belle-finale .final-card{border:3px solid white!important;border-radius:32px!important;background:linear-gradient(145deg,#fffefd,#fff0f5)!important;box-shadow:0 22px 60px #91648438!important;color:#765267!important}
+#belle-finale h2{font:900 30px 'Baloo 2','Nunito',sans-serif!important;color:#bd638d!important}
+#belle-finale p{font-size:14px;line-height:1.7}
+#belle-finale label{color:#a45b7e!important;font-weight:900}
+#belle-finale input,#belle-finale textarea{border:2px solid #f5c9da!important;border-radius:15px!important;background:#fffafd!important;color:#765267!important;padding:12px!important}
+#belle-finale .final-send{width:100%;margin-top:14px}
+#peek-santa{filter:drop-shadow(0 5px 8px #76526730)}
+.cute-atmosphere{opacity:.85}
+@media(max-width:480px){main{padding-top:52px}.top{padding:20px 8px 6px}.santa-wrap{height:145px}.santa{height:145px}.card{padding:24px 18px!important}.actions{grid-template-columns:1fr}.story-step{padding:21px 17px!important}.story-step h3{font-size:21px!important}#belle-finale .final-card{padding:24px 17px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Mais magia, adesivos e movimento por toda a página */
+.cute-atmosphere{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.cute-sticker{position:fixed;display:block;filter:drop-shadow(0 5px 7px #986b8b30);animation:stickerFloat 5s ease-in-out infinite;opacity:.82;user-select:none}
+.sticker-bear{left:3%;top:25%;font-size:clamp(24px,5vw,42px);animation-delay:-1.2s}
+.sticker-candy{right:4%;top:37%;font-size:clamp(23px,4.5vw,38px);animation-delay:-2.5s}
+.sticker-bell{left:5%;bottom:20%;font-size:clamp(22px,4vw,34px);animation-delay:-3.4s}
+.sticker-gift{right:5%;bottom:24%;font-size:clamp(25px,4.5vw,39px);animation-delay:-.6s}
+.sticker-snowman{right:7%;top:13%;font-size:clamp(22px,4vw,34px);animation-delay:-1.8s}
+.sticker-cookie{left:8%;top:58%;font-size:clamp(21px,4vw,32px);animation-delay:-2.9s}
+@keyframes stickerFloat{0%,100%{transform:translateY(0) rotate(-9deg) scale(.96)}50%{transform:translateY(-19px) rotate(9deg) scale(1.08)}}
+@keyframes softWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.3deg)}75%{transform:rotate(1.3deg)}}
+@keyframes twinklePop{0%,100%{opacity:.35;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.22) rotate(18deg)}}
+@keyframes ribbonWave{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(6deg) translateY(-5px)}}
+@keyframes cardFloatIn{from{opacity:0;transform:translateY(24px) scale(.975)}to{opacity:1;transform:none}}
+.top .eyebrow{animation:cardFloatIn .8s both}
+.top h1{animation:cardFloatIn .9s .12s both}
+.top .subtitle{animation:cardFloatIn .9s .24s both}
+.santa-wrap{animation:cardFloatIn 1s .3s both}
+.card{animation:cardFloatIn .95s .18s both}
+.card:after{content:"✧";position:absolute;right:18px;bottom:12px;color:#e9a3bd;font-size:24px;animation:twinklePop 2.4s ease-in-out infinite;pointer-events:none}
+.card h2:before{content:"♡ ";color:#e58cab;font-size:.8em}
+.story-step{will-change:transform,opacity}
+.story-step.visible{animation:softWiggle 7s ease-in-out infinite}
+.story-step:nth-of-type(even).visible{animation-delay:-2s}
+.story-icon{filter:drop-shadow(0 4px 5px #d88baa35);animation:ribbonWave 3s ease-in-out infinite!important}
+.letter-heading>span{display:inline-block;animation:ribbonWave 3.2s ease-in-out infinite}
+#memory-intro.show{animation:cardFloatIn .9s both,softWiggle 8s 1s ease-in-out infinite}
+.memory-frame{transition:transform .35s ease,box-shadow .35s ease}
+.memory-frame:hover{transform:translateY(-7px) rotate(-2deg) scale(1.025)!important;box-shadow:0 16px 30px #76526735!important}
+#reveal-photos{animation:buttonGlow 2.7s ease-in-out infinite}
+.actions button:first-child{animation:buttonGlow 3s ease-in-out infinite}
+#peek-santa{animation:peekBounce 4.5s ease-in-out infinite}
+@keyframes peekBounce{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-9px) rotate(-3deg)}}
+.intro-icons span{filter:drop-shadow(0 4px 7px #d78aa650)}
+.intro-ribbon{animation:ribbonWave 3.5s ease-in-out infinite}
+#belle-finale .final-santa{animation:stickerFloat 3.2s ease-in-out infinite}
+#belle-finale .final-card{animation:cardFloatIn .8s both}
+#belle-finale .rating-emoji{filter:drop-shadow(0 5px 6px #d78aa650)}
+@media(max-width:520px){.sticker-bear{left:1%;top:22%}.sticker-candy{right:1%;top:42%}.sticker-bell{left:1%;bottom:16%}.sticker-gift{right:1%;bottom:18%}.sticker-snowman{right:2%;top:11%}.sticker-cookie{left:2%;top:65%}}
+@media(prefers-reduced-motion:reduce){.cute-sticker,.story-step.visible,.story-icon,.letter-heading>span,#peek-santa,#reveal-photos,.actions button:first-child{animation:none!important}}
+
+/* MAGIA EM CADA CANTINHO — movimento suave, adesivos e detalhes vivos */
+.cute-atmosphere .extra-cute{position:fixed;display:block;pointer-events:none;filter:drop-shadow(0 4px 8px #ad729a35);animation:extraCuteDrift 6s ease-in-out infinite}
+.extra-cute:nth-child(odd){animation-delay:-2s}
+@keyframes extraCuteDrift{0%,100%{translate:0 0;rotate:-10deg;scale:.94}50%{translate:0 -17px;rotate:10deg;scale:1.12}}
+.top,.card,.story-step,#memory-intro,.memory,.signature,#belle-finale .final-card{position:relative}
+.top:after{content:"🌸　✧　🎀";display:block;margin:12px auto 0;color:#fff;font-size:19px;letter-spacing:5px;animation:twinklePop 3s ease-in-out infinite}
+.card,.story-step,.memory,.fun-card{isolation:isolate}
+.card:before,.story-step:before,.memory:before,.fun-card:before{pointer-events:none}
+.story-step:before{content:"♡";position:absolute;left:13px;bottom:7px;color:#edb4c9;font-size:19px;opacity:.7;animation:twinklePop 3s ease-in-out infinite}
+.story-step:nth-child(2):before{content:"✿"}.story-step:nth-child(3):before{content:"✧"}.story-step:nth-child(4):before{content:"🎀"}
+.memory:after{content:"✨　♡　✨";display:block;margin-top:10px;color:#fff;font-size:17px;letter-spacing:7px;animation:twinklePop 2.8s ease-in-out infinite}
+.signature:before,.signature:after{content:"✧";display:inline-block;margin:0 12px;color:#ffe5ef;animation:twinklePop 2s ease-in-out infinite}
+button{position:relative;overflow:hidden;isolation:isolate}
+button:after{content:"";position:absolute;inset:-80% auto -80% -45%;width:28%;background:#fff9;filter:blur(8px);transform:rotate(25deg);animation:buttonShimmer 5s ease-in-out infinite;pointer-events:none}
+button:active{filter:saturate(1.2);transform:scale(.96)!important}
+#belle-finale .final-card:before{content:"🎀　✧　♡　✧　🎀";display:block;text-align:center;color:#d987aa;font-size:18px;letter-spacing:5px;margin:0 0 12px;animation:ribbonWave 3s ease-in-out infinite}
+#belle-finale .final-card>img{filter:drop-shadow(0 8px 10px #d38bab55)}
+#belle-finale .final-foot:after{content:"💗　🎄　💗";display:block;margin-top:12px;font-size:22px;animation:toyBounce 2.4s ease-in-out infinite}
+#belle-finale .feedback-success{animation:cardFloatIn .8s both}
+#belle-finale .success-hearts{animation:toyBounce 2s ease-in-out infinite}
+#belle-finale .final-send{animation:buttonGlow 2.8s ease-in-out infinite}
+#music-intro .intro-card:after{content:"♡　✧　♡";position:absolute;bottom:8px;left:0;right:0;color:#e8a4c2;font-size:16px;letter-spacing:9px;opacity:.75;animation:twinklePop 2.8s infinite}
+#music-intro .intro-card{will-change:transform}
+#main-surprise.reveal .top,#main-surprise.reveal>.card,#main-surprise.reveal>#memory-intro,#main-surprise.reveal>#memory,#main-surprise.reveal>.signature{animation:cardFloatIn .9s both}
+#main-surprise.reveal>.card{animation-delay:.12s}
+#main-surprise.reveal>#memory-intro{animation-delay:.2s}
+#main-surprise.reveal>#memory{animation-delay:.28s}
+#main-surprise.reveal>.signature{animation-delay:.35s}
+@media(max-width:520px){.cute-atmosphere .extra-cute{opacity:.58}.top:after{font-size:16px}.story-step:before{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.extra-cute,.top:after,.story-step:before,.memory:after,.signature:before,.signature:after,button:after,#belle-finale .final-card:before,#belle-finale .final-foot:after,#belle-finale .success-hearts,#belle-finale .final-send,#music-intro .intro-card:after{animation:none!important}}
+
+
+/* UM MUNDINHO DE NATAL FEITO À MÃO */
+#music-intro{background:radial-gradient(ellipse at 10% 15%,#fff8 0 7%,transparent 28%),radial-gradient(ellipse at 90% 82%,#fff7 0 8%,transparent 30%),linear-gradient(180deg,#f8dce9 0%,#f9e8ee 52%,#e9ddf5 100%)!important}
+#music-intro:before,#music-intro:after{display:none!important}
+#music-intro .intro-card{width:min(520px,100%);padding:clamp(26px,6vw,38px) clamp(20px,5vw,32px) 34px;border:3px solid #fff;border-radius:38px 34px 40px 32px;background:#fffafc!important;color:#76546c;box-shadow:0 9px 0 #dca9c455,0 17px 34px #a8799630!important;outline:2px dashed #e8b4ca;outline-offset:-12px;animation:storybookCard 6s ease-in-out infinite}
+@keyframes storybookCard{0%,100%{transform:translateY(0) rotate(-.25deg)}50%{transform:translateY(-6px) rotate(.25deg)}}
+#music-intro .intro-card:before{content:"";position:absolute;top:-17px;left:50%;width:76px;height:28px;transform:translateX(-50%) rotate(-3deg);border-radius:5px;background:#f6c5d8cc;box-shadow:0 2px 5px #b77b9630}
+#music-intro .intro-ribbon{background:#fce2ec;color:#a85d80;border:1px solid #f4ccdc;border-radius:18px 18px 18px 5px;padding:10px 18px;letter-spacing:.08em;box-shadow:0 4px 0 #f1c5d8;animation:littleWiggle 4s ease-in-out infinite}
+@keyframes littleWiggle{0%,90%,100%{rotate:0deg}94%{rotate:-2deg}98%{rotate:2deg}}
+#music-intro .intro-icons{gap:24px;margin:24px 0 17px;font-size:clamp(31px,8vw,40px)}
+#music-intro .intro-icons span{filter:none;animation:toyHop 3s ease-in-out infinite}
+#music-intro .intro-icons span:nth-child(2){animation-delay:.35s}#music-intro .intro-icons span:nth-child(3){animation-delay:.7s}
+@keyframes toyHop{0%,75%,100%{transform:translateY(0) rotate(0)}82%{transform:translateY(-10px) rotate(-7deg)}90%{transform:translateY(0) rotate(5deg)}}
+#music-intro .intro-kicker{color:#bd7a9a;letter-spacing:.13em;font-size:10px}
+#music-intro h1{font-family:'Baloo 2','Nunito',sans-serif!important;font-size:clamp(39px,9vw,53px);line-height:1.03;color:#c0648d!important;text-shadow:0 2px 0 #fff!important;letter-spacing:-.035em}
+#music-intro h1 em{font-size:clamp(24px,6vw,33px);color:#886b9b!important;line-height:1.18}
+#music-intro .intro-divider{color:#d99bb8;letter-spacing:.1em;margin:18px 0;animation:none}
+#music-intro .intro-card>p:not(#intro-message){max-width:390px;margin:0 auto 22px;color:#806b7c;font-size:15px;line-height:1.8;font-weight:700}
+#intro-play{min-height:68px;border:3px solid #fff!important;border-radius:20px 20px 20px 7px!important;background:#f7c9dc!important;color:#925271!important;box-shadow:0 6px 0 #dfa5bf,0 10px 18px #c78aa633!important;font:900 17px 'Nunito',sans-serif!important;animation:buttonBreath 3s ease-in-out infinite}
+@keyframes buttonBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#intro-play:after{display:none}
+#dancing-santa{width:min(150px,40vw);height:125px;margin:8px auto -3px}
+#peek-santa{width:clamp(72px,19vw,112px);opacity:.95;filter:drop-shadow(0 4px 4px #76526720)}
+.intro-sparkles i{color:#fff;text-shadow:0 1px 4px #d99bb8;animation:sparkleFloat 4.8s ease-in-out infinite}
+body{background:linear-gradient(180deg,#f7dce8 0%,#e9dff2 45%,#dcefe7 100%)!important}
+body:before{background-image:radial-gradient(#fff 1px,transparent 1.5px)!important;background-size:34px 34px!important;opacity:.28!important}
+.card,.story-step,.fun-card,#memory-intro,.memory-frame,#belle-finale .final-card{box-shadow:0 7px 0 #d9b3c355,0 13px 28px #98758c20!important}
+.card,.story-step,.fun-card,#memory-intro{border-radius:25px 29px 24px 30px!important}
+.story-step{transform:translateY(22px) rotate(-.3deg)!important}
+.story-step:nth-child(even){transform:translateY(22px) rotate(.3deg)!important}
+.story-step.visible{transform:rotate(-.3deg)!important}
+.story-step:nth-child(even).visible{transform:rotate(.3deg)!important}
+.memory-frame:nth-child(odd){transform:rotate(-1.5deg)!important}.memory-frame:nth-child(even){transform:rotate(1.5deg)!important}
+.cute-sticker,.extra-cute{filter:none!important;opacity:.72}
+@media(max-width:480px){#music-intro{padding:16px!important}#music-intro .intro-card{padding:27px 19px 34px;border-radius:30px 28px 32px 26px}#music-intro .intro-icons{margin:20px 0 14px}#music-intro .intro-card>p:not(#intro-message){font-size:14px;line-height:1.7}#intro-play{font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){#music-intro .intro-card,#music-intro .intro-ribbon,#music-intro .intro-icons span,#intro-play{animation:none!important}}
+
+
+/* Direção de arte: álbum de recordações artesanal, com animação discreta */
+:root{--paper:#fffaf6;--ink:#715668;--rose:#c87998;--rose-soft:#f5dce7;--sage:#dcebe1}
+body{background:linear-gradient(180deg,#f8e8ee 0%,#f2e8f2 48%,#e9f0e8 100%)!important;color:#6f5968!important}
+body:before{opacity:.12!important;background-size:46px 46px!important}
+.cute-atmosphere .magic-star,.cute-atmosphere .soft-cloud{opacity:.12!important}
+.cute-atmosphere .float-butterfly,.cute-atmosphere .float-bow{opacity:.42!important}
+.top{max-width:620px;margin:0 auto 22px}
+.eyebrow{color:#a87591!important;letter-spacing:.14em!important}
+.top h1{color:#94627f!important;text-shadow:none!important}
+.top h1 span{color:#c47798!important}
+.subtitle{color:#806e7b!important}
+.santa-wrap{height:170px!important;margin:4px auto 0!important}
+.santa{height:165px!important;filter:drop-shadow(0 7px 9px #9e789333)!important}
+.card,.story-step,.fun-card,#memory-intro,.memory-frame,#belle-finale .final-card{background:var(--paper)!important;color:var(--ink)!important;border:1px solid #f0d8e2!important;box-shadow:0 3px 0 #e7cbd8,0 10px 24px #9c82901a!important}
+.card h2,.story-step h3,.letter-heading h2,.fun-card h3{color:#a85f82!important}
+.card p,.story-step p,.letter-heading p,.fun-card p{color:#715f6c!important}
+.story-label{color:#ad7891!important}
+.story-step:after{color:#d9a6bd!important}
+.letter-heading>span{background:#f9e8ef!important;color:#a45e80!important}
+.memory{background:#fffaf6!important;color:#765d6e!important;border:1px solid #f0d8e2!important}
+.memory h3{color:#a85f82!important}.memory p{color:#806e7b!important}
+.memory-frame{padding:7px!important;background:#fff!important;border:1px solid #ead5df!important}
+button{background:#f2cbdc!important;color:#81536c!important;border:1px solid #fff!important;box-shadow:0 3px 0 #dfb5c9,0 7px 15px #98758c18!important}
+button.secondary{background:#f1e8f5!important;color:#80688f!important}
+button:hover{filter:brightness(1.025)!important}
+.signature{color:#9d7189!important}
+.keepsake-note{position:relative;max-width:640px;margin:30px auto 24px;padding:34px 27px 29px;background:#fffaf2;border:1px solid #eadcc8;border-radius:5px 5px 7px 7px;color:#766455;box-shadow:0 5px 0 #e6d8c8,0 14px 28px #8c79651c;transform:rotate(-.35deg);animation:noteArrive .9s both}
+@keyframes noteArrive{from{opacity:0;transform:translateY(22px) rotate(-1deg)}to{opacity:1;transform:rotate(-.35deg)}}
+.note-tape{position:absolute;top:-10px;left:calc(50% - 38px);width:76px;height:23px;background:#edc7d3b8;transform:rotate(-3deg);box-shadow:0 1px 3px #99768b20}
+.note-flower{position:absolute;right:20px;top:17px;color:#d39bb0;font-size:25px;animation:littleWiggle 5s infinite}
+.note-label{font-size:10px!important;letter-spacing:.18em;color:#b17a8e!important;font-weight:800}
+.keepsake-note h2{font:700 clamp(23px,5vw,31px)/1.2 'Playfair Display',serif;color:#a86b82;margin:12px 0 17px}
+.keepsake-note p{font-size:15px;line-height:1.85;margin:10px 0;color:#766575}
+.note-sign{text-align:right;margin-top:24px;font:italic 17px 'Playfair Display',serif;color:#a66d87}
+.note-sign strong{font-size:24px}
+#belle-finale .final-card{color:#715668!important}
+#belle-finale .final-card h2{color:#a85f82!important}
+#belle-finale .final-card p{color:#756472!important}
+#belle-finale .final-card label{color:#8b667b!important}
+#belle-finale .final-send{background:#edc5d7!important;color:#80536b!important}
+#belle-finale .final-foot{color:#9a7188!important}
+#belle-finale .rating-caption{color:#8d7180!important}
+@media(max-width:520px){.santa-wrap{height:135px!important}.santa{height:132px!important}.keepsake-note{margin:26px 3px;padding:30px 22px 25px}.card{padding:24px 19px!important}}
+@media(prefers-reduced-motion:reduce){.keepsake-note{animation:none!important}}
+
+
+/* Novos capítulos: papelaria, pequenos gestos e final de conto */
+.letter-envelope{display:none;position:relative;width:min(330px,88%);height:190px;margin:26px auto 20px;cursor:pointer;perspective:900px;outline:none}
+.letter-envelope.ready{display:block;animation:envelopeArrive .8s both}
+@keyframes envelopeArrive{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.envelope-back,.envelope-front,.envelope-flap{position:absolute;inset:18px 0 32px;border-radius:8px;background:#eebfd0;box-shadow:0 8px 18px #9b71801c}
+.envelope-letter{position:absolute;z-index:1;left:9%;right:9%;top:26px;height:120px;padding:18px 8px;background:#fffaf4;border:1px solid #f0dfd5;color:#a56d84;text-align:center;font:italic 20px 'Playfair Display',serif;transition:transform .8s ease;box-shadow:0 2px 8px #9b718022}
+.envelope-front{z-index:3;inset:auto 0 32px;height:112px;background:linear-gradient(145deg,#f5d4df 49.5%,#edbfd0 50%);clip-path:polygon(0 0,50% 63%,100% 0,100% 100%,0 100%)}
+.envelope-flap{z-index:4;inset:18px 0 auto;height:105px;background:#e8b3c7;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;backface-visibility:hidden}
+.letter-envelope>span{position:absolute;z-index:5;bottom:0;left:0;right:0;text-align:center;color:#a46b83;font-size:12px;letter-spacing:.08em;font-weight:800}
+.letter-envelope.opening .envelope-flap{transform:rotateX(180deg);z-index:0}
+.letter-envelope.opening .envelope-letter{transform:translateY(-80px);z-index:5}
+.reasons-section{max-width:700px;margin:34px auto;padding:30px 20px;background:#fffaf6;border:1px solid #efdce3;border-radius:28px;box-shadow:0 4px 0 #e8d0dc,0 14px 30px #9c82901a;text-align:center}
+.section-kicker,.winter-kicker{font-size:10px;letter-spacing:.17em;color:#b17a91;font-weight:900}
+.reasons-section h2,.winter-wish h2{font:700 clamp(25px,6vw,34px)/1.2 'Playfair Display',serif;color:#a76582;margin:12px auto}
+.reasons-intro{max-width:480px;margin:0 auto 22px;color:#806e7b;line-height:1.75;font-size:14px}
+.reasons-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.reason-card{min-height:125px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 10px!important;border-radius:17px!important;background:#fff!important;border:1px solid #f0dce5!important;box-shadow:0 3px 0 #ead4de!important;color:#805f70!important;white-space:normal;transition:transform .25s,background .25s}
+.reason-card:nth-child(3n){background:#f7f3fa!important}.reason-card:nth-child(3n+2){background:#fff5f5!important}
+.reason-number{font-size:10px;letter-spacing:.15em;color:#c18ca4}.reason-icon{font-size:25px}.reason-text{font-size:13px;line-height:1.4;font-weight:800}.reason-hint{font-size:10px;color:#b28b9d}
+.reason-card.opened{background:#f8e6ed!important;transform:translateY(-3px) rotate(-1deg);border-color:#e6bdce!important}
+.reason-card.opened .reason-hint{font-size:0}.reason-card.opened .reason-hint:after{content:"♡ com carinho";font-size:10px}
+.winter-wish{position:relative;overflow:hidden;max-width:700px;min-height:340px;margin:34px auto;padding:55px 28px 36px;border-radius:30px;text-align:center;color:#fff8f6;background:linear-gradient(180deg,#5f567b 0%,#8c7599 56%,#c99aac 100%);box-shadow:0 8px 0 #b28aa0,0 15px 30px #81647c25}
+.winter-wish:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 20%,#fff 0 1px,transparent 2px),radial-gradient(circle at 76% 15%,#fff 0 1px,transparent 2px),radial-gradient(circle at 48% 35%,#fff 0 1px,transparent 2px),radial-gradient(circle at 90% 60%,#fff 0 1px,transparent 2px);background-size:83px 75px;opacity:.8;animation:starDrift 12s linear infinite}
+@keyframes starDrift{to{background-position:83px 75px}}
+.winter-stars{position:absolute;top:24px;left:0;right:0;color:#fff2c8;letter-spacing:4px;animation:starPulse 3s infinite}
+.winter-moon{position:relative;font-size:48px;color:#fff0c7;text-shadow:0 0 25px #fff4cf;margin:2px auto 14px;animation:moonGlow 4s ease-in-out infinite}
+@keyframes moonGlow{50%{text-shadow:0 0 36px #fff4cf;transform:translateY(-4px)}}
+.winter-house{position:absolute;bottom:-32px;left:8%;font-size:130px;color:#f5dce6;opacity:.22}
+.winter-wish .winter-kicker,.winter-wish h2,.winter-wish p,.winter-sign,.winter-moon{z-index:1;position:relative}
+.winter-wish .winter-kicker{color:#f8e8f0}.winter-wish h2{color:#fff8f4;max-width:480px}.winter-wish p{max-width:475px;margin:16px auto;color:#fff4f5;line-height:1.85;font-size:15px}
+.winter-sign{margin-top:24px;color:#ffe5ed;font:italic 17px 'Playfair Display',serif}
+.teddy-message{max-width:650px;margin:34px auto;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px}
+.teddy-bear{font-size:clamp(75px,20vw,120px);filter:drop-shadow(0 7px 7px #9b718022);animation:teddyRock 4s ease-in-out infinite;transform-origin:bottom center}
+@keyframes teddyRock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-6px)}}
+.teddy-paper{position:relative;flex:1;max-width:440px;padding:24px 22px;background:#fff9f1;border:1px solid #eadccf;border-radius:5px;box-shadow:0 4px 0 #e5d5c8,0 12px 25px #8c79651a;transform:rotate(.6deg)}
+.teddy-paper:before{content:"";position:absolute;top:-8px;left:calc(50% - 30px);width:60px;height:18px;background:#edc5d4b8;transform:rotate(-3deg)}
+.teddy-paper>span{font-size:9px;letter-spacing:.16em;color:#b17a91;font-weight:900}
+.teddy-paper h2{font:700 26px 'Playfair Display',serif;color:#a76582;margin:10px 0}
+.teddy-paper p{font-size:14px;line-height:1.8;color:#786878;margin:0}
+.teddy-sign{margin-top:14px;text-align:right;color:#a76c88;font:italic 15px 'Playfair Display',serif}
+#belle-finale.show .final-card{animation:finaleReveal 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes finaleReveal{0%{opacity:0;transform:translateY(40px) scale(.94);filter:blur(8px)}65%{opacity:1;transform:translateY(-5px) scale(1.01);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+#belle-finale.show .final-santa{animation:santaFinale 1.5s .3s both}
+@keyframes santaFinale{0%{opacity:0;transform:translateY(45px) scale(.7) rotate(-8deg)}65%{opacity:1;transform:translateY(-8px) scale(1.06) rotate(4deg)}100%{opacity:1;transform:none}}
+#belle-finale.show .final-card:after{content:"✦　♡　✧　♡　✦";display:block;margin:16px auto;color:#d89bb5;letter-spacing:8px;animation:starPulse 2.5s infinite}
+@media(max-width:520px){.reasons-section{padding:25px 14px}.reasons-grid{gap:8px}.reason-card{min-height:118px!important;padding:11px 7px!important}.teddy-message{align-items:flex-end;gap:4px}.teddy-paper{padding:20px 16px}.teddy-bear{font-size:76px}.winter-wish{padding:48px 20px 30px;min-height:330px}}
+@media(prefers-reduced-motion:reduce){.letter-envelope,.envelope-flap,.envelope-letter,.reason-card,.winter-wish:before,.winter-moon,.teddy-bear,#belle-finale.show .final-card,#belle-finale.show .final-santa{animation:none!important;transition:none!important}}
+
+
+/* Navegação em capítulos: cada etapa é uma página independente */
+body{min-height:100vh;padding:22px 15px 38px!important}
+.chapter-shell{position:relative;z-index:2;width:min(760px,100%);margin:0 auto;animation:pageIn .75s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(20px) scale(.99);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.chapter-top{text-align:center;margin:10px auto 22px}
+.chapter-brand{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border:1px solid #f0d5e1;border-radius:999px;background:#fffaf6d9;color:#a66c88;font-size:11px;letter-spacing:.09em;font-weight:900}
+.chapter-top h1{font:700 clamp(30px,7vw,43px)/1.12 'Playfair Display',serif;color:#a76582;margin:15px 0 8px}
+.chapter-top p{max-width:490px;margin:0 auto;color:#806e7b;font-size:14px;line-height:1.7}
+.chapter-progress{display:flex;justify-content:center;gap:7px;margin:18px auto 0}
+.chapter-progress i{width:7px;height:7px;border-radius:50%;background:#e5c8d5;transition:all .3s}
+.chapter-progress i.active{width:23px;border-radius:8px;background:#c87998}
+.chapter-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px auto 5px}
+.chapter-nav a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:45px;padding:10px 16px;border-radius:16px;background:#fffaf7;border:1px solid #efd9e2;color:#93627c;text-decoration:none;font-size:13px;font-weight:900;box-shadow:0 3px 0 #ead2dd;transition:transform .2s,box-shadow .2s}
+.chapter-nav a:hover{transform:translateY(-3px);box-shadow:0 6px 0 #ead2dd}
+.chapter-nav a.next{background:#f2cbdc;color:#80536c}
+.chapter-foot{text-align:center;color:#a9879a;font-size:11px;margin-top:18px}
+.chapter-panel{background:#fffaf6;border:1px solid #efdce3;border-radius:28px;padding:clamp(20px,5vw,34px);box-shadow:0 4px 0 #e8d0dc,0 14px 30px #9c82901a}
+.chapter-panel .card{margin:0}
+#music-intro{position:relative!important;min-height:calc(100vh - 70px);display:flex!important;align-items:center;justify-content:center;padding:18px!important}
+#music-intro .intro-card{max-width:520px}
+#peek-santa{position:absolute;bottom:4%;right:2%;width:clamp(75px,17vw,115px)}
+#dancing-santa{display:block}
+.story-step{margin:17px 0}
+.memory-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.memory-frame img{width:100%;height:auto;display:block;border-radius:12px}
+#memory-intro,#memory{display:block!important;opacity:1!important;transform:none!important;visibility:visible!important;margin:16px auto}
+#memory-photos{display:grid!important;opacity:1!important;visibility:visible!important}
+.reasons-section,.winter-wish,.teddy-message,.keepsake-note{margin:18px auto!important}
+#belle-finale{position:relative!important;display:block!important;opacity:1!important;visibility:visible!important;min-height:auto!important;background:transparent!important;padding:0!important}
+#belle-finale .final-card{margin:0 auto!important;max-width:640px}
+#belle-finale .final-santa{max-width:140px}
+@media(max-width:520px){body{padding:14px 12px 28px!important}.chapter-nav a{padding:10px 12px;font-size:12px}.memory-photos{gap:9px}.chapter-panel{border-radius:23px;padding:18px 14px}}
+</style></head><body><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas><div class="cute-atmosphere" aria-hidden="true"><span class="float-butterfly butterfly-one">🦋</span><span class="float-butterfly butterfly-two">🦋</span><span class="float-bow bow-one">🎀</span><span class="float-bow bow-two">🎀</span><span class="magic-star star-one">✦</span><span class="magic-star star-two">✧</span><span class="magic-star star-three">✧</span><span class="soft-cloud cloud-one"></span><span class="soft-cloud cloud-two"></span><span class="cute-sticker sticker-bear">🧸</span><span class="cute-sticker sticker-candy">🍬</span><span class="cute-sticker sticker-bell">🔔</span><span class="cute-sticker sticker-gift">🎁</span><span class="cute-sticker sticker-snowman">☃️</span><span class="cute-sticker sticker-cookie">🍪</span><span class="extra-cute" style="left:18%;top:18%;font-size:25px">🌷</span><span class="extra-cute" style="right:17%;top:73%;font-size:27px">🩷</span><span class="extra-cute" style="left:46%;top:9%;font-size:22px">🧁</span><span class="extra-cute" style="right:24%;bottom:8%;font-size:25px">🐰</span><span class="extra-cute" style="left:24%;bottom:10%;font-size:23px">🍓</span></div>
+<main class="chapter-shell"><header class="chapter-top"><div class="chapter-brand">🎀 UM PRESENTE PARA BELLE</div><h1>A cartinha</h1><p>Abra o envelope e leia com calma.</p><div class="chapter-progress" aria-label="Etapa 2 de 6"><i class=""></i><i class="active"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></header><div class="chapter-panel"></section></div><nav class="chapter-nav"><a href="natal-belle-24-12.html">← Início</a><a class="next" href="natal-belle-lembrancas.html">Nossas lembranças →</a></nav><footer class="chapter-foot">Feito com carinho, por Vini ♡</footer></main><script>const c=document.getElementById('snow'),ctx=c.getContext('2d');let w,h,flakes=[];function resize(){w=c.width=innerWidth;h=c.height=innerHeight;flakes=Array.from({length:Math.min(70,Math.floor(w/7))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.5,s:Math.random()*.8+.3,d:Math.random()*.8-.4}));}function snow(){ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.8)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.d;if(f.y>h+4){f.y=-4;f.x=Math.random()*w;}}requestAnimationFrame(snow)}addEventListener('resize',resize);resize();snow();setInterval(()=>{const e=document.createElement('span');e.className='heart';e.textContent=['♡','✦','❄','💗'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(12+Math.random()*12)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),9500)},1450);const env=document.getElementById('letter-envelope');env.classList.add('ready');function openLetter(){if(env.classList.contains('opening'))return;env.classList.add('opening');document.getElementById('letter').classList.add('show');document.getElementById('open').textContent='Cartinha aberta ♡';setTimeout(()=>document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'start'}),550);}env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});document.getElementById('open').addEventListener('click',openLetter);</script></body></html>
