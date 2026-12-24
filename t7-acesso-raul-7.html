@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Terminal 07 | Acesso</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:#050807;color:#b9ffd2;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;display:grid;place-items:center;padding:22px;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(transparent 95%,#16ff6a0b 96%),linear-gradient(90deg,transparent 95%,#16ff6a0b 96%);background-size:26px 26px;pointer-events:none}
+.panel{width:min(720px,100%);border:1px solid #1b9d53;border-radius:15px;background:#07110deF;box-shadow:0 0 50px #00ff6630;padding:clamp(20px,5vw,38px);position:relative}
+.top{display:flex;justify-content:space-between;gap:12px;color:#48ff8b;font-size:12px;letter-spacing:2px;border-bottom:1px solid #1b7040;padding-bottom:15px}
+h1{font-size:clamp(25px,6vw,42px);margin:27px 0 8px;color:#e6fff0;letter-spacing:2px}
+.sub{color:#68b989;font-size:13px}.terminal{background:#020604;border:1px solid #17472c;border-radius:9px;padding:18px;margin:25px 0;min-height:190px;color:#67ff9a;font-size:13px;line-height:1.8;overflow:hidden}
+.line{opacity:0;animation:appear .3s forwards}.line:nth-child(1){animation-delay:.3s}.line:nth-child(2){animation-delay:1s}.line:nth-child(3){animation-delay:1.7s}.line:nth-child(4){animation-delay:2.4s}.line:nth-child(5){animation-delay:3.1s}
+@keyframes appear{to{opacity:1}}.cursor{display:inline-block;width:8px;height:15px;background:#67ff9a;vertical-align:middle;animation:blink .7s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+button{width:100%;border:1px solid #4cff8b;background:#0b2b19;color:#caffdc;border-radius:8px;padding:15px;font:700 14px inherit;letter-spacing:1px;cursor:pointer}button:active{transform:scale(.99)}
+#reveal{display:none;text-align:center;padding:22px 8px 8px;animation:appear .7s}#reveal h2{font-size:clamp(25px,6vw,39px);color:#fff;margin:8px 0}#reveal p{color:#8cffb1;font-size:16px}.tiny{font-size:10px;color:#47745a;text-align:center;margin-top:22px;letter-spacing:2px}
+</style></head>
+<body><main class="panel"><div class="top"><span>TROPA DO 7 // NÚCLEO</span><span>● ONLINE</span></div>
+<h1>RAUL DO NEGÓCIO DO 7</h1><div class="sub">PROTOCOLO DE VERIFICAÇÃO • TERMINAL 07</div>
+<div class="terminal" id="terminal"><div class="line">[07] Inicializando conexão segura...</div><div class="line">[07] Verificando sessão recebida...</div><div class="line">[07] Consultando nome de quem caiu...</div><div class="line">[07] Cruzando dados do desafio...</div><div class="line">[07] Resultado preparado. Aguardando confirmação.</div><br><span class="cursor"></span></div>
+<button id="go">CONTINUAR VERIFICAÇÃO</button>
+<section id="reveal"><div style="font-size:42px">😂</div><h2>ERA PEGADINHA!</h2><p>Até você caiu, Isabelle? Na próxima era tchau.</p></section>
+<div class="tiny">T7 // BY VINI</div></main>
+<script>
+const go=document.getElementById('go'),reveal=document.getElementById('reveal'),terminal=document.getElementById('terminal');
+go.addEventListener('click',()=>{go.disabled=true;go.textContent='PROCESSANDO...';terminal.innerHTML+='<div class="line" style="opacity:1">[07] Identidade confirmada: ISABELLE</div><div class="line" style="opacity:1">[07] Acesso liberado.</div>';setTimeout(()=>{go.style.display='none';terminal.style.display='none';reveal.style.display='block'},1200)});
+</script></body></html>
