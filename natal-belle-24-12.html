@@ -252,6 +252,68 @@ body>#belle-finale .final-card{box-sizing:border-box}
 @keyframes sparkleFloat{0%,100%{opacity:.35;transform:translateY(0) scale(.8) rotate(0)}50%{opacity:1;transform:translateY(-13px) scale(1.25) rotate(18deg)}}
 @media(max-height:720px){#music-intro .intro-card{padding-top:18px;padding-bottom:20px}#music-intro .intro-icons{margin:14px 0 10px}#music-intro .intro-divider{margin:12px 0}#music-intro p{margin-bottom:14px}#peek-santa{width:70px}}
 @media(prefers-reduced-motion:reduce){#music-intro *,#music-intro:before,#music-intro:after{animation:none!important;transition:none!important}}
+
+/* REDESIGN COMPLETO — cantinho doce de Natal */
+:root{--pink:#ef9fbd;--rose:#bd638d;--plum:#775b83;--cream:#fff9f7;--ink:#755267;--mint:#cde9dc}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif!important;background:linear-gradient(160deg,#f9dce8 0%,#e8dff4 42%,#d9eee8 100%)!important;color:#76536c;min-height:100vh}
+body:before{opacity:.32;background-image:radial-gradient(#fff 1.4px,transparent 1.8px);background-size:27px 27px}
+body:after{content:"♡　✧　🎀　✧　♡";position:fixed;bottom:10px;left:0;right:0;text-align:center;color:#fff;font-size:18px;letter-spacing:8px;opacity:.55;pointer-events:none;z-index:1}
+#snow{opacity:.55;z-index:1}
+.lights{height:23px;filter:drop-shadow(0 2px 5px #bd638d55)}
+.lights i{width:9px;height:12px;box-shadow:0 0 12px 4px #fff8}
+main{width:min(680px,calc(100% - 26px));padding:62px 0 40px;z-index:2}
+.top{padding:24px 16px 8px}
+.eyebrow{background:#fff9;border:1px solid #fff;padding:9px 16px;border-radius:99px;color:#a85d82;letter-spacing:.08em;box-shadow:0 5px 15px #a76b8a18}
+h1{font:900 clamp(39px,9vw,66px)/1.02 'Baloo 2','Nunito',sans-serif!important;color:#986487;text-shadow:0 3px 0 #fff,0 8px 18px #9e6b9130;margin:18px 0 10px}
+h1 span{color:#d66f99;text-shadow:0 3px 0 #fff}
+.subtitle{max-width:440px;color:#795d79;font-size:16px;line-height:1.7}
+.santa-wrap{height:175px;margin:7px auto 0}
+.santa-wrap:before{width:165px;height:165px;background:#fff9}
+.santa{height:170px;filter:drop-shadow(0 9px 12px #9c6b8c30);animation:float 3.5s ease-in-out infinite}
+.card,.fun-card{background:linear-gradient(145deg,#fffefd,#fff1f5)!important;border:2px solid #fff!important;border-radius:30px!important;color:#765267!important;box-shadow:0 15px 35px #9d6e8b28,0 0 0 5px #fff5!important;padding:26px 22px!important}
+.card:before{content:"🎀　♡　✧";color:#d981a3;letter-spacing:3px}
+.card h2{font:900 27px/1.15 'Baloo 2','Nunito',sans-serif!important;color:#bd638d!important;margin:0 0 13px}
+.card p{font-size:15px;line-height:1.75;color:#76576e;margin-bottom:10px}
+.highlight{color:#c04f80}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 4px}
+button{font:900 15px 'Nunito',sans-serif!important;border:2px solid #fff!important;border-radius:18px!important;background:linear-gradient(135deg,#ffe5ef,#f7c3d8)!important;color:#985475!important;box-shadow:0 7px 17px #b66d8e26!important;padding:14px 15px!important;min-height:52px;transition:transform .2s,box-shadow .2s!important}
+button:hover{transform:translateY(-3px) rotate(-.5deg)!important;box-shadow:0 11px 22px #b66d8e38!important}
+button.secondary{background:linear-gradient(135deg,#f1e9ff,#e8ddf8)!important;color:#79608e!important}
+#letter{margin-top:18px}
+.letter-heading{padding:18px 8px 22px}
+.letter-heading>span{background:#ffe8f0!important;color:#b95d85!important;border:1px solid #f7ccdc}
+.letter-heading h2{font:900 34px 'Baloo 2','Nunito',sans-serif!important;color:#bd638d!important}
+.letter-heading p{color:#98758d!important}
+.story-step{background:linear-gradient(145deg,#fffefd,#fff1f5)!important;border:2px solid #fff!important;border-radius:25px!important;padding:22px 19px!important;box-shadow:0 9px 23px #956b8c18!important;color:#765267!important}
+.story-step:after{color:#e28bab!important}
+.story-icon{font-size:29px}
+.story-label{color:#bd6d91!important;letter-spacing:.1em}
+.story-step h3{font:900 23px/1.2 'Baloo 2','Nunito',sans-serif!important;color:#a85d82!important}
+.story-step p{font-size:15px!important;line-height:1.72!important;color:#765b70!important}
+.final-step{background:linear-gradient(145deg,#fff8ed,#ffe7ef)!important}
+.letter-sign{font:700 17px/1.7 'Baloo 2','Nunito',sans-serif!important;color:#ad5e83!important}
+.letter-foot{color:#a66d8d!important}
+#memory-intro{margin:20px 0 12px!important;padding:24px 18px!important;border:2px solid #fff!important;border-radius:27px!important;background:linear-gradient(145deg,#fffefd,#fff0f5)!important;color:#765267!important;box-shadow:0 12px 28px #956b8c20!important}
+#memory-intro h3{font:900 25px 'Baloo 2','Nunito',sans-serif!important;color:#bd638d!important}
+#memory-intro p{font-size:14px!important;line-height:1.7!important;color:#795d73!important}
+.memory{margin-top:14px!important;background:#ffffff65!important;border:1px solid #fff!important;border-radius:26px!important;padding:20px!important}
+.memory h3{font:900 24px 'Baloo 2','Nunito',sans-serif!important;color:#fff!important}
+.memory p{color:#fff!important;line-height:1.7}
+.memory-frame{border:5px solid white!important;border-radius:20px!important;background:#ffe7ef!important;box-shadow:0 9px 22px #76526728!important}
+.memory-frame:nth-child(odd),.memory-frame:nth-child(even){transform:rotate(0)!important}
+.signature{color:#fff!important;font:800 14px 'Nunito',sans-serif!important;margin:28px 0 8px}
+#belle-finale{background:radial-gradient(circle at 50% 10%,#fff4f8,#f7d6e5 52%,#e3d9f0)!important;color:#765267!important}
+#belle-finale .final-card{border:3px solid white!important;border-radius:32px!important;background:linear-gradient(145deg,#fffefd,#fff0f5)!important;box-shadow:0 22px 60px #91648438!important;color:#765267!important}
+#belle-finale h2{font:900 30px 'Baloo 2','Nunito',sans-serif!important;color:#bd638d!important}
+#belle-finale p{font-size:14px;line-height:1.7}
+#belle-finale label{color:#a45b7e!important;font-weight:900}
+#belle-finale input,#belle-finale textarea{border:2px solid #f5c9da!important;border-radius:15px!important;background:#fffafd!important;color:#765267!important;padding:12px!important}
+#belle-finale .final-send{width:100%;margin-top:14px}
+#peek-santa{filter:drop-shadow(0 5px 8px #76526730)}
+.cute-atmosphere{opacity:.85}
+@media(max-width:480px){main{padding-top:52px}.top{padding:20px 8px 6px}.santa-wrap{height:145px}.santa{height:145px}.card{padding:24px 18px!important}.actions{grid-template-columns:1fr}.story-step{padding:21px 17px!important}.story-step h3{font-size:21px!important}#belle-finale .final-card{padding:24px 17px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style></head>
 <body>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas><div class="cute-atmosphere" aria-hidden="true"><span class="float-butterfly butterfly-one">🦋</span><span class="float-butterfly butterfly-two">🦋</span><span class="float-bow bow-one">🎀</span><span class="float-bow bow-two">🎀</span><span class="magic-star star-one">✦</span><span class="magic-star star-two">✧</span><span class="magic-star star-three">✧</span><span class="soft-cloud cloud-one"></span><span class="soft-cloud cloud-two"></span></div>
@@ -266,11 +328,10 @@ body>#belle-finale .final-card{box-sizing:border-box}
 </header>
 
 <section class="card">
-<h2>Ho, ho, ho! Uma mensagem para você…</h2>
-<p>🎁 <span class="highlight">Você foi a segunda a receber esse link!</span> Meus parabéns, Belle!!</p>
-<p>Isso significa que você ganhou um cantinho especial na internet, feito todinho com carinho, só para você. 🥹 Que seu Natal seja cheio de sorrisos sinceros, abraços apertados, paz, amor e momentos que virem recordações lindas.</p>
-<p>Que nunca faltem motivos para sorrir, sonhos para realizar e pessoas especiais para deixar seus dias mais felizes. Você merece um Natal mágico! ✨</p>
-<div class="actions"><button id="open" type="button">💌 Abrir cartinha da Belle</button><button class="secondary" id="show-memory" type="button">🎀 Uma recordação nossa</button><button class="secondary" id="love" type="button">💖 Chuva de carinho</button></div>
+<h2>Oii, Belle! 🎀</h2>
+<p>🎁 <span class="highlight">Você foi a segunda a receber essa surpresa!</span> Parabéns!! 💗</p>
+<p>Fiz esse cantinho especialmente pra você. Que seu Natal seja cheio de alegria, abraços gostosos e muitos sorrisos! 🥹</p>
+<div class="actions"><button id="open" type="button">💌 Ler minha cartinha</button><button class="secondary" id="show-memory" type="button">📸 Ver nossa lembrança</button></div>
 <div id="letter" class="long-letter">
 <div class="letter-heading"><span>♡ UMA CARTINHA FEITA COM CARINHO ♡</span><h2>Oi, Belle! ❤️</h2><p>Uma mensagem curtinha, mas de coração. 🥹</p></div>
 <div class="story-step"><div class="story-icon">🎄</div><span class="story-label">Um carinho pra você</span><h3>Preparei essa surpresa pensando em você!</h3><p>Não queria deixar o Natal passar com apenas um “feliz Natal”. Quis fazer algo especial para arrancar um sorriso seu e mostrar o quanto sua amizade é importante pra mim. 💗</p></div>
@@ -284,7 +345,7 @@ body>#belle-finale .final-card{box-sizing:border-box}
 <section id="memory-intro">
 <div class="bow">🎀</div>
 <h3>Antes de abrir essa lembrança…</h3>
-<p>Belle, primeiro: desculpa pelo jeito que eu tô na foto KKKKK 😭😂❤️ Eu só tinha achado essas, mas queria colocar uma recordação nossa aqui porque até os momentos mais simples ficam especiais quando a gente guarda com carinho. Espero que você goste! 🥹💗</p>
+<p>Uma lembrancinha simples, mas escolhida com carinho. Espero que ela faça você sorrir! 🥹💗</p>
 <button id="reveal-photos" type="button">💗 Agora pode ver a recordação</button>
 </section>
 <section class="memory" id="memory">
@@ -294,16 +355,9 @@ body>#belle-finale .final-card{box-sizing:border-box}
 <div class="memory-frame"><img src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/88E368ED-C818-46F4-AFFC-3790E9CD5CE8.png" alt="Recordação especial 1" loading="lazy"></div>
 <div class="memory-frame"><img src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/AB8470AA-269D-4AE1-AC1F-DD052625F530.png" alt="Recordação especial 2" loading="lazy"></div>
 </div>
-<p>Tem momentos simples que merecem ser guardados para sempre. Que essa lembrança traga de volta um sorriso e deixe esta véspera ainda mais especial. ❤️</p>
+<p>Uma lembrança nossa pra guardar com carinho. 💗</p>
 </section>
-<section class="fun-zone" id="fun-zone">
-<div class="fun-title"><span>🎀 MAIS SURPRESINHAS 🎀</span><h2>Seu cantinho de magia</h2><p>Escolha uma brincadeira… ainda tem carinho escondido por aqui! 💗</p></div>
-<div class="fun-card globe-card">
-<div class="fun-icon">❄️</div><h3>Um Natal dentro de um globo</h3><p>Toque no globo e faça a neve cair nesse pequeno mundo mágico.</p>
-<button type="button" class="globe-button" id="snow-globe" aria-label="Agitar globo de neve"><span class="globe-dome"><span class="globe-scene">🎄<br>✨</span><span class="globe-snow" id="globe-snow">❄️　·　❄️<br>·　❄️　·</span></span><span class="globe-base">Isa's Christmas ✨</span></button>
-<div class="fun-result visible-result" id="globe-result" aria-live="polite">Que a magia do Natal acompanhe você! 🤍</div>
-</div>
-</section>
+
 <div class="signature">Com carinho, <strong>Feito por Vini ❤️</strong></div>
 <section id="belle-finale"><div class="final-card"><div style="font-size:25px;letter-spacing:10px">✧ ♡ ✧</div><img class="final-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel acenando para Belle"><h2>Ho, ho, ho, Belle! 🎅💗</h2><p>Você chegou até o final! Muito obrigado por dedicar um tempinho a essa surpresa. Se leu tudo, espero que tenha sentido o carinho que coloquei em cada pedacinho. 🥹</p><p>E se não leu tudo, tá tudo bem também, viu? KKKKK 😂 O importante é que você passou por aqui e recebeu um pouquinho de carinho neste Natal. Espero que tenha gostado! 🎄✨</p><p class="final-note">Agora quero saber: que nota você dá para essa surpresa? 💌</p><form id="belle-feedback-form"><label for="belle-score">Sua nota (de 0/10 até 10.000.000/10) 😂</label><div class="rating-picker"><button class="rating-step" id="score-minus" type="button" aria-label="Diminuir nota">−</button><div class="rating-middle"><div class="rating-emoji" id="rating-emoji" aria-live="polite">🥺</div><input id="belle-score" name="nota" type="number" min="0" max="10000000" step="1" inputmode="numeric" value="0" required><div class="rating-caption" id="rating-caption">Pode ser sincera! 💗</div></div><button class="rating-step" id="score-plus" type="button" aria-label="Aumentar nota">＋</button></div><label for="belle-comment" style="margin-top:16px">Quer deixar mais alguma coisinha? (opcional) 💗</label><textarea id="belle-comment" name="comentario" maxlength="2000" placeholder="Escreva aqui o que achou, uma mensagem, uma crítica… o que quiser!"></textarea><button class="final-send" id="belle-send" type="submit">Enviar minha notinha 💌</button><p class="final-status" id="belle-feedback-status" role="status"></p></form><div class="final-foot">Obrigada por chegar até aqui. Um abraço do Vini! ❤️</div></div></section>
 </main>
@@ -318,9 +372,6 @@ document.querySelectorAll('.story-step').forEach(step=>letterObserver.observe(st
 document.getElementById('open').addEventListener('click',()=>{document.getElementById('letter').classList.add('show');document.getElementById('open').textContent='❤️ Cartinha aberta!';document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'start'});const letterEnd=document.querySelector('#letter .letter-foot');if(letterEnd&&!letterEnd.dataset.finalWatcher){letterEnd.dataset.finalWatcher='1';const endObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){endObserver.disconnect();showBelleFinale();}},{threshold:0.15});endObserver.observe(letterEnd);}});
 document.getElementById('show-memory').addEventListener('click',()=>{const intro=document.getElementById('memory-intro');intro.classList.add('show');document.getElementById('show-memory').textContent='🎀 Surpresa aberta!';intro.scrollIntoView({behavior:'smooth',block:'center'});for(let i=0;i<18;i++){setTimeout(()=>{const e=document.createElement('span');e.className='pop';e.textContent=['💗','🎀','✨','❄️'][Math.floor(Math.random()*4)];e.style.left=(5+Math.random()*90)+'vw';e.style.top=(35+Math.random()*45)+'vh';e.style.fontSize=(20+Math.random()*22)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)},i*65)}});
 document.getElementById('reveal-photos').addEventListener('click',()=>{const mem=document.getElementById('memory');mem.classList.add('show');document.getElementById('memory-photos').classList.add('show');document.getElementById('reveal-photos').textContent='🥹❤️ Recordação revelada!';mem.scrollIntoView({behavior:'smooth',block:'center'});for(let i=0;i<26;i++){setTimeout(()=>{const e=document.createElement('span');e.className='pop';e.textContent=['❤️','💖','✨','🎄'][Math.floor(Math.random()*4)];e.style.left=(5+Math.random()*90)+'vw';e.style.top=(35+Math.random()*45)+'vh';e.style.fontSize=(22+Math.random()*24)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)},i*55)}});
-document.getElementById('love').addEventListener('click',()=>{for(let i=0;i<24;i++){setTimeout(()=>{const e=document.createElement('span');e.className='pop';e.textContent=['❤️','💖','✨','🎄'][Math.floor(Math.random()*4)];e.style.left=(5+Math.random()*90)+'vw';e.style.top=(35+Math.random()*45)+'vh';e.style.fontSize=(22+Math.random()*22)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)},i*45)}document.getElementById('love').textContent='🥰 Um abraço virtual!';});
-
-document.getElementById('snow-globe').addEventListener('click',()=>{const globe=document.getElementById('snow-globe'),result=document.getElementById('globe-result');globe.classList.remove('shake');void globe.offsetWidth;globe.classList.add('shake');result.textContent=['Que a esperança brilhe em todos os seus dias! ✨','Que seu coração esteja sempre cercado de carinho! 🤍','Que a magia do Natal acompanhe seus sonhos! 🎄','Um desejo: muitos motivos para sorrir no novo ano! 🥹'][Math.floor(Math.random()*4)];setTimeout(()=>globe.classList.remove('shake'),1800);});
 function heart(){const e=document.createElement('span');e.className='heart';e.textContent=['❤️','❄️','✨','💚'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*18)+'px';e.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),11000)}
 setInterval(heart,850);
 let belleFinalShown=false;function showBelleFinale(){if(belleFinalShown)return;belleFinalShown=true;const finale=document.getElementById('belle-finale');/* Retira o painel de dentro do <main> para evitar que transformações/overflow do conteúdo prendam o position:fixed no Safari do iPhone. */document.body.appendChild(finale);document.body.classList.add('final-active');finale.scrollTop=0;finale.classList.add('show');requestAnimationFrame(()=>{finale.scrollTop=0;window.scrollTo(0,0);});}const scoreField=document.getElementById('belle-score'),scoreEmoji=document.getElementById('rating-emoji'),scoreCaption=document.getElementById('rating-caption');
