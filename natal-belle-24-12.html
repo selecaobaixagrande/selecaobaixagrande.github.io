@@ -32,10 +32,17 @@ h1 span{display:block;color:#ffdf9a;font-style:italic}
 .card h2{font-family:'Playfair Display',serif;font-size:27px;color:#9a2336;margin:0 0 12px}
 .card p{font-size:15px;line-height:1.8;margin:0 0 12px}
 .highlight{font-weight:800;color:#a51f36}
-.actions{display:flex;justify-content:center;margin:24px 0 10px}
-button{border:0;border-radius:999px;padding:16px 25px;background:linear-gradient(135deg,#ffdf9a,#f3b84f);color:#592a18;font:700 15px 'DM Sans',sans-serif;box-shadow:0 9px 24px #0004;cursor:pointer;transition:transform .2s,filter .2s}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px 0 10px}
+button{border:1px solid #fff5;border-radius:999px;padding:14px 21px;background:linear-gradient(135deg,#ffdf9a,#f3b84f);color:#592a18;font:700 14px 'DM Sans',sans-serif;box-shadow:0 9px 24px #0003;cursor:pointer;transition:transform .2s,filter .2s}
+button.secondary{background:linear-gradient(135deg,#fff,#ffe9ed);color:#98253b}
 button:active{transform:scale(.96)}button:hover{transform:translateY(-3px);filter:brightness(1.06)}
 #letter{display:none;margin-top:16px;animation:arrive .8s both}#letter.show{display:block}
+#memory{scroll-margin-top:25px}
+.memory-frame{margin:14px auto 15px;max-width:460px;border:7px solid #fff8ec;border-radius:18px;padding:7px;background:#f0d8b6;box-shadow:0 8px 25px #0003;transform:rotate(-1deg)}
+.memory-frame img{display:block;width:100%;height:auto;border-radius:10px}
+.memory-frame .photo-note{color:#87503b;font-size:12px;padding:9px 5px 3px;font-weight:700}
+.pop{position:fixed;z-index:8;pointer-events:none;animation:pop .9s ease-out forwards}
+@keyframes pop{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translateY(-90px) scale(1.4);opacity:0}}
 .memory{margin-top:20px;border:1px solid #ffffff40;background:#ffffff10;border-radius:20px;padding:19px;text-align:center;backdrop-filter:blur(8px)}
 .memory .emoji{font-size:30px}.memory h3{font-family:'Playfair Display',serif;font-size:23px;margin:8px 0;color:#ffe1a2}
 .memory p{margin:0;color:#e6f0e6;line-height:1.7;font-size:14px}
@@ -58,15 +65,16 @@ button:active{transform:scale(.96)}button:hover{transform:translateY(-3px);filte
 <p>🎁 <span class="highlight">Você foi a segunda a receber esse link!</span> Meus parabéns, Belle!!</p>
 <p>Isso significa que você recebeu uma lembrancinha digital feita com muito carinho. Que seu Natal seja cheio de sorrisos sinceros, abraços apertados, paz, amor e momentos que virem recordações lindas.</p>
 <p>Que nunca faltem motivos para sorrir, sonhos para realizar e pessoas especiais para deixar seus dias mais felizes. Você merece um Natal mágico! ✨</p>
-<div class="actions"><button id="open" type="button">🎄 Abrir sua mensagem especial 🎁</button></div>
+<div class="actions"><button id="open" type="button">💌 Abrir cartinha da Belle</button><button class="secondary" id="go-memory" type="button">📸 Ver recordação</button><button class="secondary" id="love" type="button">💖 Chuva de carinho</button></div>
 <div id="letter">
 <p><strong>Belle,</strong> que essa pequena surpresa consiga arrancar um sorriso seu. Às vezes, os gestos mais simples guardam um carinho enorme. Espero que você guarde essa recordação com o mesmo carinho com que ela foi preparada. ❤️</p>
 <p style="text-align:center;font-family:'Playfair Display',serif;font-size:22px;color:#9a2336;margin-top:16px">Um Natal lindo para você! ✨</p>
 </div>
 </section>
-<section class="memory">
+<section class="memory" id="memory">
 <div class="emoji">📸 💝</div>
 <h3>Uma recordação especial</h3>
+<div class="memory-frame"><img src="recordacao-belle.jpg" alt="Nossa recordação especial" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="photo-note" style="display:none">A foto ainda precisa ser enviada para a pasta do site para aparecer aqui. ❤️</div></div>
 <p>Tem momentos simples que merecem ser guardados para sempre. Que essa lembrança traga de volta um sorriso e deixe esta véspera ainda mais especial. ❤️</p>
 </section>
 <div class="signature">Com carinho, <strong>Feito por Vini ❤️</strong></div>
@@ -76,7 +84,9 @@ const c=document.getElementById('snow'),ctx=c.getContext('2d');let w,h,flakes=[]
 function resize(){w=c.width=innerWidth;h=c.height=innerHeight;flakes=Array.from({length:Math.min(110,Math.floor(w/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.7+.7,s:Math.random()*1.2+.45,d:Math.random()*1.2-.6}))}
 function snow(){ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.86)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.d;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x<-5)f.x=w+5}requestAnimationFrame(snow)}
 addEventListener('resize',resize);resize();snow();
-document.getElementById('open').addEventListener('click',()=>{document.getElementById('letter').classList.add('show');document.getElementById('open').textContent='❤️ Mensagem aberta!';document.getElementById('open').disabled=true;});
+document.getElementById('open').addEventListener('click',()=>{document.getElementById('letter').classList.add('show');document.getElementById('open').textContent='❤️ Cartinha aberta!';document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'});});
+document.getElementById('go-memory').addEventListener('click',()=>document.getElementById('memory').scrollIntoView({behavior:'smooth',block:'center'}));
+document.getElementById('love').addEventListener('click',()=>{for(let i=0;i<24;i++){setTimeout(()=>{const e=document.createElement('span');e.className='pop';e.textContent=['❤️','💖','✨','🎄'][Math.floor(Math.random()*4)];e.style.left=(5+Math.random()*90)+'vw';e.style.top=(35+Math.random()*45)+'vh';e.style.fontSize=(22+Math.random()*22)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)},i*45)}document.getElementById('love').textContent='🥰 Um abraço virtual!';});
 function heart(){const e=document.createElement('span');e.className='heart';e.textContent=['❤️','❄️','✨','💚'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*18)+'px';e.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),11000)}
 setInterval(heart,850);
 </script></body></html>
