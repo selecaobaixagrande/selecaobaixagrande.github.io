@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
+#main-surprise{display:none}#main-surprise.reveal{display:block;animation:mainReveal 1.1s ease both}@keyframes mainReveal{from{opacity:0;transform:translateY(22px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}\n#music-intro{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 15%,#287454 0,#123d32 58%,#071f1c 100%);text-align:center;transition:opacity .7s ease,visibility .7s ease}#music-intro.leave{opacity:0;visibility:hidden;pointer-events:none}#music-intro .intro-card{width:min(520px,100%);padding:34px 24px;border:1px solid #f4d58a;border-radius:28px;background:linear-gradient(145deg,#fffaf0,#f9e8d1);color:#593323;box-shadow:0 24px 75px #0007}#music-intro h1{font:800 clamp(30px,7vw,46px)/1.08 "Playfair Display",serif;color:#9a2336;margin:10px 0 14px;text-shadow:none}#music-intro p{font-size:16px;line-height:1.7;margin:0 0 22px}#intro-play{width:100%;min-height:68px;border:2px solid #ffe9b5;border-radius:20px;background:linear-gradient(135deg,#fff0c4,#f6bd64 55%,#e98a63);color:#682d2c;font:800 18px "DM Sans",sans-serif;box-shadow:0 10px 30px #9a5b2638;animation:buttonGlow 2s ease-in-out infinite}#dancing-santa{display:none;font-size:104px;line-height:1;margin:18px auto 8px;transform-origin:50% 80%}#music-intro.dancing #dancing-santa{display:block;animation:santaDance .42s ease-in-out infinite alternate}@keyframes santaDance{from{transform:rotate(-17deg) translateY(0) scaleX(.94)}to{transform:rotate(17deg) translateY(-13px) scaleX(1.05)}}#intro-message{font-weight:700;color:#a12642;min-height:26px}#christmas-audio{display:none}
 :root{--red:#a91f35;--deep:#5d1020;--green:#14533d;--gold:#f4d58a;--cream:#fff8ec}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 50% 0%,#246b4e 0,#123d32 42%,#071f1c 100%);font-family:'DM Sans',sans-serif;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:31px 31px;animation:twinkle 5s ease-in-out infinite alternate}
@@ -69,19 +70,16 @@ button:active{transform:scale(.96)}button:hover{transform:translateY(-3px);filte
 </style></head>
 <body>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas>
-<main>
+<section id="music-intro"><div class="intro-card"><div style="font-size:34px">🎄✨🎁</div><h1>Uma surpresa de Natal espera por você, Belle!</h1><p>Antes de abrir sua surpresa, aperte no botão e deixe uma musiquinha natalina tocar. ❤️</p><button id="intro-play" type="button">🎶 Ouvir música e continuar 🎶</button><div id="dancing-santa" aria-label="Papai Noel dançando">🎅</div><p id="intro-message">Prometo que o Papai Noel vai fazer uma dancinha KKKKK 😂</p></div></section>
+<audio id="christmas-audio" preload="auto" loop src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/the_mountain-christmas-background-649200.mp3"></audio>
+<main id="main-surprise">
 <header class="top">
 <div class="eyebrow">Uma surpresa especial de Natal ✨</div>
 <h1>Feliz Véspera<br><span>de Natal, Belle!</span></h1>
 <p class="subtitle">Hoje tem uma surpresa preparada com carinho, especialmente para você. 🎄❤️</p>
 <div class="santa-wrap"><img class="santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel sorridente de roupa vermelha"></div>
 </header>
-<section class="music-gate" id="music-gate">
-<p>🎶 Antes de continuar, coloque uma musiquinha natalina e aproveite essa surpresa com carinho…</p>
-<button id="start-music" type="button">🎄❤️ APERTE AQUI E ESCUTE ESSA MÚSICA ❤️🎄</button>
-<div id="music-status">Uma melodia suave de Natal espera por você. ✨</div>
-<audio id="christmas-audio" preload="none" loop></audio>
-</section>
+
 <section class="card">
 <h2>Ho, ho, ho! Uma mensagem para você…</h2>
 <p>🎁 <span class="highlight">Você foi a segunda a receber esse link!</span> Meus parabéns, Belle!!</p>
@@ -115,7 +113,7 @@ const c=document.getElementById('snow'),ctx=c.getContext('2d');let w,h,flakes=[]
 function resize(){w=c.width=innerWidth;h=c.height=innerHeight;flakes=Array.from({length:Math.min(110,Math.floor(w/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.7+.7,s:Math.random()*1.2+.45,d:Math.random()*1.2-.6}))}
 function snow(){ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.86)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.d;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x<-5)f.x=w+5}requestAnimationFrame(snow)}
 addEventListener('resize',resize);resize();snow();
-document.getElementById('start-music').addEventListener('click',async()=>{const b=document.getElementById('start-music'),a=document.getElementById('christmas-audio');b.disabled=true;a.src='https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/the_mountain-christmas-background-649200.mp3';a.load();try{await a.play();b.classList.add('gone');document.getElementById('music-gate').classList.add('playing');}catch(e){b.disabled=false;}});
+document.getElementById('intro-play').addEventListener('click',async()=>{const intro=document.getElementById('music-intro'),btn=document.getElementById('intro-play'),audio=document.getElementById('christmas-audio'),msg=document.getElementById('intro-message');btn.disabled=true;btn.textContent='🎅 Preparando a surpresa...';try{await audio.play();intro.classList.add('dancing');msg.textContent='OLHA O PAPAI NOEL DANÇANDO KKKKK 🎅💃';setTimeout(()=>{intro.classList.add('leave');document.getElementById('main-surprise').classList.add('reveal');setTimeout(()=>intro.remove(),800);},4200);}catch(err){btn.disabled=false;btn.textContent='🎶 Tentar ouvir a música novamente 🎶';msg.textContent='Não consegui tocar o áudio. Confira se o arquivo MP3 está disponível.';}});
 document.getElementById('open').addEventListener('click',()=>{document.getElementById('letter').classList.add('show');document.getElementById('open').textContent='❤️ Cartinha aberta!';document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'});});
 document.getElementById('show-memory').addEventListener('click',()=>{const intro=document.getElementById('memory-intro');intro.classList.add('show');document.getElementById('show-memory').textContent='🎀 Surpresa aberta!';intro.scrollIntoView({behavior:'smooth',block:'center'});for(let i=0;i<18;i++){setTimeout(()=>{const e=document.createElement('span');e.className='pop';e.textContent=['💗','🎀','✨','❄️'][Math.floor(Math.random()*4)];e.style.left=(5+Math.random()*90)+'vw';e.style.top=(35+Math.random()*45)+'vh';e.style.fontSize=(20+Math.random()*22)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)},i*65)}});
 document.getElementById('reveal-photos').addEventListener('click',()=>{const mem=document.getElementById('memory');mem.classList.add('show');document.getElementById('memory-photos').classList.add('show');document.getElementById('reveal-photos').textContent='🥹❤️ Recordação revelada!';mem.scrollIntoView({behavior:'smooth',block:'center'});for(let i=0;i<26;i++){setTimeout(()=>{const e=document.createElement('span');e.className='pop';e.textContent=['❤️','💖','✨','🎄'][Math.floor(Math.random()*4)];e.style.left=(5+Math.random()*90)+'vw';e.style.top=(35+Math.random()*45)+'vh';e.style.fontSize=(22+Math.random()*24)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)},i*55)}});
