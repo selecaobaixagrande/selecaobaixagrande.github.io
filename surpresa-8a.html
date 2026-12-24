@@ -121,8 +121,14 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
 @media(prefers-reduced-motion:reduce){.interclasse:before,.interclasse:after,.interclasse .field-icon,.interclasse .stars{animation:none}}
 
 
-/* Mural das histórias e confusões da turma */
-.memories{position:relative;overflow:hidden;margin:28px auto;padding:clamp(23px,5vw,38px) clamp(16px,4vw,30px);border-radius:27px;background:linear-gradient(145deg,#fffaf2,#fcebf0);border:1px solid #e7c994;box-shadow:0 14px 35px #6e334018;text-align:center}
+/* Botão para abrir as lembranças da turma */
+.memories{position:relative;overflow:hidden;margin:28px auto;padding:clamp(20px,4vw,30px);border-radius:27px;background:linear-gradient(145deg,#fffaf2,#fcebf0);border:1px solid #e7c994;box-shadow:0 14px 35px #6e334018;text-align:center}
+.memory-toggle{display:block;width:min(100%,420px);margin:0 auto;border:1px solid #e5c58d;border-radius:19px;padding:17px 22px;background:linear-gradient(135deg,#9b1d34,#c94b61);color:#fff8ed;font:800 19px "DM Sans",sans-serif;box-shadow:0 7px 0 #681326,0 14px 25px #8f102533;cursor:pointer;transition:transform .25s,filter .25s;animation:memoryButtonPulse 2.8s ease-in-out infinite}
+.memory-toggle:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.memory-toggle:active{transform:translateY(4px);box-shadow:0 3px 0 #681326}
+#memory-content{margin-top:24px;animation:memoryAppear .6s both}
+#memory-content[hidden]{display:none}
+@keyframes memoryButtonPulse{0%,100%{box-shadow:0 7px 0 #681326,0 14px 25px #8f102533}50%{box-shadow:0 7px 0 #681326,0 14px 32px #e6a7b788}}
 .memories h2{color:#8f1025;font-family:"Playfair Display",serif;font-size:clamp(26px,6vw,36px);margin:8px 0 10px}
 .memories .memory-intro{max-width:650px;margin:0 auto 22px;color:#79515a;line-height:1.8;font-size:14px}
 .memory-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;text-align:left}
@@ -134,7 +140,8 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
 @keyframes memoryAppear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
 @keyframes memoryTwinkle{0%,100%{opacity:.6}50%{opacity:1;text-shadow:0 0 14px #d9ad5e}}
-@media(prefers-reduced-motion:reduce){.memory-card,.memory-card:before,.memories .memory-stars{animation:none}}
+@media(prefers-reduced-motion:reduce){.memory-card,.memory-card:before,.memories .memory-stars,.memory-toggle{animation:none}}
+
 
 </style>
 </head>
@@ -181,7 +188,9 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
   <p class="lead">Os melhores momentos merecem ser lembrados. Em breve, este cantinho vai ganhar as fotos da nossa turma!</p>
   <div class="class-photo"><img src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/IMG_1844.jpeg" alt="Foto da turma do 7º A"><p>Uma lembrança da nossa turma. ❤️</p></div>
  </section>
- <section class="memories" aria-labelledby="memories-title">
+ <section class="memories" aria-label="Lembranças da turma">
+  <button class="memory-toggle" id="memory-toggle" type="button" aria-expanded="false" aria-controls="memory-content">Você lembra? 🥺</button>
+  <div id="memory-content" hidden>
   <div class="memory-stars">✦ ♡ ✦</div>
   <p class="eyebrow" style="color:#a47739;font-weight:900;letter-spacing:2px;font-size:11px">CADA MOMENTO FAZ PARTE DA NOSSA HISTÓRIA</p>
   <h2 id="memories-title">“Se a gente pudesse voltar por um instante…” 🥹</h2>
@@ -197,6 +206,7 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
   <p class="memory-note">E existem tantas outras histórias que nem caberiam nesta página. Talvez a gente não tenha percebido, mas cada aula, cada brincadeira, cada discussão, cada pedido de desculpas e cada reconciliação estava construindo uma lembrança. Nem tudo foi bonito, nem tudo foi fácil — mas tudo isso fez parte de quem fomos nessa turma.</p>
   <p class="memory-note" style="background:#fff;border:1px solid #efd9dc;font-family:'Playfair Display',serif;font-size:clamp(17px,4vw,21px);color:#8f1025">Um dia, a sala vai estar diferente. Talvez a gente não se encontre todos os dias, não sente nos mesmos lugares e não dê as mesmas risadas. Mas espero que, quando alguém perguntar como foi o nosso 7º A, a gente sorria com os olhos cheios de lágrimas e diga: “Foi uma bagunça… mas foi a nossa bagunça. E eu nunca vou esquecer.” 🥹❤️</p>
   <div class="memory-stars" style="margin-top:17px">✦ ♡ ✦</div>
+  </div>
  </section>
  <section class="interclasse" aria-labelledby="interclasse-title">
   <div class="stars">✦ ✧ ✦</div>
@@ -310,6 +320,15 @@ window.unlockSurprise=function unlockSurprise(){
 }
 document.getElementById("start").addEventListener("click",window.unlockSurprise);
 dayCode.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();unlockSurprise();}});
+const memoryToggle=document.getElementById("memory-toggle");
+const memoryContent=document.getElementById("memory-content");
+memoryToggle.addEventListener("click",()=>{
+ const opening=memoryContent.hidden;
+ memoryContent.hidden=!opening;
+ memoryToggle.setAttribute("aria-expanded",String(opening));
+ memoryToggle.textContent=opening?"Fechar lembranças ♡":"Você lembra? 🥺";
+ if(opening) setTimeout(()=>memoryContent.scrollIntoView({behavior:"smooth",block:"start"}),80);
+});
 const score=document.getElementById("score");
 for(let i=0;i<=10;i++){const b=document.createElement("button");b.type="button";b.textContent=i;b.addEventListener("click",()=>{score.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.getElementById("thanks").textContent="Sua nota foi "+i+"/10! Obrigado por participar. ❤️";});score.appendChild(b)}
 const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");let flakes=[];
