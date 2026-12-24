@@ -74,19 +74,52 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
 .class-photo p{margin:0;padding:13px 12px;background:#fff8f1;color:#86515a;font-size:14px;line-height:1.5}
 @media(max-width:520px){.class-photo{width:100%;border-radius:17px}.class-photo img{height:clamp(210px,68vw,330px)}}
 
+
+/* Entrada natalina com senha de dois dígitos */
+#intro{overflow-y:auto;background:radial-gradient(ellipse at 50% 0%,#8f2638 0%,#451622 48%,#102d27 100%);padding:20px 14px}
+.gate-card{width:min(620px,100%);padding:27px clamp(17px,4vw,34px) 22px;border-radius:30px;background:linear-gradient(155deg,#fffaf0 0%,#f8e6d9 55%,#fff6e9 100%);border:2px solid #e7c17c;box-shadow:0 28px 90px #0009,0 0 0 7px #f5d58b18;overflow:visible}
+.gate-lights{color:#c18a36;letter-spacing:13px;font-size:18px;margin-bottom:7px;text-shadow:0 0 12px #e6b95a}
+.gate-card .ornaments{font-size:32px;letter-spacing:12px}
+.gate-card .kicker{color:#94613c}
+.gate-card h1{font-size:clamp(42px,9vw,64px);letter-spacing:1px;margin:7px 0;color:#8f1025;text-shadow:0 2px #f5d58b}
+.gate-arrow{color:#bd8b39}
+.gate-subtitle{font-family:"Playfair Display",serif;font-size:18px!important;color:#87505a;line-height:1.55!important;margin:0 auto 15px!important}
+.gate-photo{width:100%;max-width:470px;margin:0 auto 17px;padding:6px;border:2px solid #d8b16b;border-radius:19px;background:#fff;box-shadow:0 8px 22px #6e334022}
+.gate-photo img{display:block;width:100%;height:clamp(150px,35vw,235px);object-fit:cover;object-position:center;border-radius:12px}
+.gate-instruction{font-family:"Playfair Display",serif;font-weight:700;font-size:19px;color:#8f1025;margin:13px 0 5px}
+.gate-label{display:block;font-size:13px;font-weight:800;color:#79515a;margin-bottom:10px}
+.code-row{display:flex;gap:10px;justify-content:center;align-items:stretch;max-width:390px;margin:0 auto}
+#day-code{width:112px;min-width:0;text-align:center;border:2px solid #d5ad6b;border-radius:16px;background:#fff;color:#7c182a;font-size:30px;font-weight:800;letter-spacing:8px;padding:10px 8px;outline:none;box-shadow:inset 0 2px 5px #6e334018}
+#day-code:focus{border-color:#9b1d34;box-shadow:0 0 0 4px #d9a64b33}
+.code-row .gold-btn{min-height:58px;padding:12px 20px;animation:pulse 2s infinite}
+.code-error{min-height:22px;margin:8px 0 0!important;color:#a51d32;font-size:13px!important;font-weight:800}
+.santa-stage{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px auto 8px;color:#8f1025;font-weight:800;font-size:13px}
+.santa-stage img{width:94px;height:94px;object-fit:contain;border-radius:50%;mix-blend-mode:multiply}
+.creator-credit{padding-top:12px;border-top:1px solid #e7d0b2;color:#966d52;font-size:12px;letter-spacing:.5px}
+.creator-credit strong{color:#8f1025;font-size:15px}
+#intro.out{opacity:0;visibility:hidden;pointer-events:none}
+@media(max-width:430px){.gate-card{padding:23px 15px 18px}.gate-card .ornaments{font-size:27px}.gate-photo img{height:165px}.code-row{gap:8px}#day-code{width:94px}.code-row .gold-btn{font-size:14px;padding:11px 14px}.santa-stage img{width:78px;height:78px}}
+
 </style>
 </head>
 <body>
 <video id="bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/PEDRO%20SAMPAIO%2C%20MC%20Marsha%2C%20MC%20Iguinho%20CT%2C%20Gordinho%20Bolado%20-%20BATE%20COXA.mp4" type="video/mp4"></video>
 <canvas id="snow"></canvas>
 
-<section id="intro">
- <div class="intro-card">
-  <div class="ornaments">🎄 ✨ 🎁</div><div class="kicker">UMA SURPRESA PARA NOSSA TURMA</div>
-  <h1>7º A,<br>essa história é nossa!</h1>
-  <p>Uma turma, tantas lembranças e pessoas que fizeram parte de um ano que vai ficar guardado. Agora é hora de abrir essa surpresa e seguir rumo ao 8º ano! ❤️</p>
-  <button class="gold-btn" id="start">Abrir nossa surpresa ♡</button>
-  <div class="kicker" style="margin-top:22px">COM CARINHO, DA NOSSA TURMA</div>
+<section id="intro" aria-label="Entrada da surpresa">
+ <div class="intro-card gate-card">
+  <div class="gate-lights">✦ ✧ ✦ ✧ ✦</div>
+  <div class="ornaments">🎄 ✨ 🎁</div>
+  <div class="kicker">UMA SURPRESA ESPECIAL DE NATAL</div>
+  <h1>7º A <span class="gate-arrow">→</span><br>8º ANO</h1>
+  <p class="gate-subtitle">Uma turma, tantas histórias…<br>e um novo capítulo para viver! ❤️</p>
+  <div class="gate-photo"><img src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/IMG_1844.jpeg" alt="Nossa turma reunida"></div>
+  <div class="gate-instruction">🎅 Para abrir a surpresa, descubra o código:</div>
+  <label class="gate-label" for="day-code">Que dia é hoje? Digite apenas 2 números</label>
+  <div class="code-row"><input id="day-code" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="00" autocomplete="off" aria-label="Código de dois números"><button class="gold-btn" id="start" type="button">Confirmar ✨</button></div>
+  <p id="code-error" class="code-error" aria-live="polite"></p>
+  <div class="santa-stage"><img src="https://media1.tenor.com/m/CJP6wzRHF2kAAAAd/santa-claus-dancing.gif" alt="Papai Noel dançando"><span>Ho ho ho! Feliz Natal! 🎄</span></div>
+  <div class="creator-credit">Feito com carinho por <strong>Vini</strong> ♡</div>
  </div>
 </section>
 <main class="wrap">
@@ -132,7 +165,7 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
   <textarea id="comment" placeholder="Se quiser, deixe uma mensagem para a turma..."></textarea>
   <div id="thanks" aria-live="polite"></div>
  </section>
- <footer>Feito com carinho para cada pessoa que fez parte do nosso 7º A. 🎄</footer>
+ <footer>Uma lembrança feita com carinho para nossa turma. 🎄<br><strong style="display:inline-block;margin-top:8px;color:#ffe3aa;font-size:14px">Feito por Vini ♡</strong></footer>
 </main>
 <script>
 const classmates=["Ana Clara","Ana Julia","Andrei","Beatriz","Benjamin","Brayam","Emanoel","Elizabeth","Eloisa Vitória","Gabriela","Gleyce","Isabelle","João Pedro","Júlio","Kaun","Keven","Lara","Marcos","Marta","Nadson (Ratinho)","Pedro","Priscila","Pyetro","Rian","Sophia Leao","Sophia Luz","Thaina","Vinícius","Wania","Yasmin"];
@@ -186,12 +219,22 @@ personalMessages.forEach(([name,message])=>{
 const names=document.getElementById("names");
 classmates.forEach((name,i)=>{const el=document.createElement("div");el.className="name";el.textContent=name;el.style.animationDelay=(i*.045)+"s";names.appendChild(el)});
 const bgVideo=document.getElementById("bg-video");
-document.getElementById("start").addEventListener("click",async()=>{
- bgVideo.muted=false;
- bgVideo.volume=1;
+const dayCode=document.getElementById("day-code");
+const codeError=document.getElementById("code-error");
+dayCode.addEventListener("input",()=>{dayCode.value=dayCode.value.replace(/\\D/g,"").slice(0,2);codeError.textContent="";});
+async function unlockSurprise(){
+ if(dayCode.value!=="24"){
+  codeError.textContent="Ops! O código está incorreto. Pense: que dia é hoje? ❤️";
+  dayCode.value="";dayCode.focus();return;
+ }
+ codeError.textContent="Código correto! Preparando sua surpresa… 🎄";
+ document.getElementById("start").disabled=true;
+ bgVideo.muted=false;bgVideo.volume=1;
  try{await bgVideo.play()}catch(e){bgVideo.muted=true;}
- document.getElementById("intro").classList.add("out");
-});
+ setTimeout(()=>document.getElementById("intro").classList.add("out"),450);
+}
+document.getElementById("start").addEventListener("click",unlockSurprise);
+dayCode.addEventListener("keydown",e=>{if(e.key==="Enter")unlockSurprise();});
 const score=document.getElementById("score");
 for(let i=0;i<=10;i++){const b=document.createElement("button");b.type="button";b.textContent=i;b.addEventListener("click",()=>{score.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.getElementById("thanks").textContent="Sua nota foi "+i+"/10! Obrigado por participar. ❤️";});score.appendChild(b)}
 const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");let flakes=[];
