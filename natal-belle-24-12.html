@@ -689,6 +689,20 @@ main{width:min(720px,calc(100% - 30px));padding:66px 0 58px}
 .poll-result{position:relative;min-height:22px;margin:17px 0 0!important;color:#a9517b!important;font-weight:900}
 @media(max-width:380px){.poll-options{grid-template-columns:1fr}.poll-choice{min-height:52px}}
 
+.bate-coxa-launch{position:relative;margin:22px auto 4px;display:block;width:min(100%,330px);min-height:62px;border:2px solid #fff;border-radius:22px;background:linear-gradient(135deg,#ffb9d5,#e6c5fa 55%,#bfead2);color:#874568;font:900 20px 'Nunito',sans-serif;box-shadow:0 6px 0 #d7a6c6,0 12px 25px #a76b8b30;cursor:pointer;animation:coxaPulse 2s ease-in-out infinite}
+.bate-coxa-launch:active{transform:translateY(4px);box-shadow:0 2px 0 #d7a6c6}
+@keyframes coxaPulse{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(1.08);transform:scale(1.025)}}
+#coxa-modal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(52,25,47,.78);backdrop-filter:blur(9px)}
+#coxa-modal.show{display:flex;animation:coxaFade .3s ease}
+.coxa-card{position:relative;width:min(100%,430px);padding:18px;border:3px solid #fff;border-radius:26px;background:linear-gradient(145deg,#fff0f7,#f2e8ff);box-shadow:0 20px 70px #160b1b70;text-align:center;animation:coxaPop .55s cubic-bezier(.2,1.4,.4,1)}
+.coxa-card h2{margin:4px 42px 12px;color:#a34d79;font:900 25px 'Baloo 2','Nunito',sans-serif}
+.coxa-card video{display:block;width:100%;max-height:65vh;object-fit:contain;border:3px solid white;border-radius:18px;background:#211721}
+.coxa-close{position:absolute;right:12px;top:10px;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#9c527b;font-size:25px;font-weight:900;box-shadow:0 3px 12px #8e527b30;cursor:pointer}
+.coxa-caption{margin:12px 0 0;color:#946b88;font-weight:800}
+@keyframes coxaFade{from{opacity:0}to{opacity:1}}@keyframes coxaPop{from{opacity:0;transform:translateY(28px) scale(.82)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.bate-coxa-launch{animation:none}}
+
+
 
 /* Fundo em vídeo BATE COXA */
 #bailao-background{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;object-fit:cover!important;z-index:0!important;display:block!important;pointer-events:none!important;opacity:.62!important;filter:saturate(1.2)!important}
@@ -760,7 +774,20 @@ body{background:transparent!important}body:before{content:'';position:fixed;inse
   <button class="poll-choice" type="button" data-choice="Toque Dez">🎶 Toque Dez</button>
  </div>
  <p class="poll-result" id="poll-result" aria-live="polite"></p>
+
+ <button class="bate-coxa-launch" id="open-coxa" type="button">💃 Bora bater coxa! 🪩</button>
 </section>
+<div id="coxa-modal" role="dialog" aria-modal="true" aria-label="Bora bater coxa">
+ <div class="coxa-card">
+  <button class="coxa-close" id="close-coxa" type="button" aria-label="Fechar">×</button>
+  <h2>AGORA É HORA DE BATER COXA! 💃</h2>
+  <video id="coxa-dance-video" controls playsinline preload="metadata">
+   <source src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/ssstik.io_1798127350271.mp4" type="video/mp4">
+   Seu navegador não conseguiu carregar o vídeo.
+  </video>
+  <p class="coxa-caption">Solta o passinho, Belle! 😂💗</p>
+ </div>
+</div>
 
 <section class="keepsake-note" aria-label="Um último recadinho"><div class="note-tape"></div><div class="note-flower">✿</div><p class="note-label">ANTES DE VOCÊ IR…</p><h2>Guarda uma coisinha no coração?</h2><p>Mesmo que esta página um dia saia do ar, o carinho com que foi feita continua sendo verdadeiro.</p><p>Obrigado pelas conversas, pelas risadas e por fazer parte de alguns pedacinhos da minha vida. Não precisa dizer nada em troca. Só queria que você soubesse que desejo o melhor pra você.</p><div class="note-sign">Com carinho,<br><strong>Vini</strong> ♡</div><div id="finale-trigger" aria-hidden="true"></div></section>
 <div class="signature">Com carinho, <strong>Feito por Vini ❤️</strong></div>
@@ -790,5 +817,22 @@ document.querySelectorAll('.poll-choice').forEach(choice=>choice.addEventListene
  choice.classList.add('selected');choice.setAttribute('aria-pressed','true');
  document.getElementById('poll-result').textContent='Aí sim! 💗 Você escolheu '+choice.dataset.choice+'! ✨';
 }));
+
+
+const coxaModal=document.getElementById('coxa-modal');
+const coxaVideo=document.getElementById('coxa-dance-video');
+document.getElementById('open-coxa').addEventListener('click',()=>{
+ coxaModal.classList.add('show');
+ coxaVideo.currentTime=0;
+ coxaVideo.play().catch(()=>{coxaVideo.controls=true;});
+});
+function closeCoxa(){
+ coxaVideo.pause();
+ coxaVideo.currentTime=0;
+ coxaModal.classList.remove('show');
+}
+document.getElementById('close-coxa').addEventListener('click',closeCoxa);
+coxaModal.addEventListener('click',e=>{if(e.target===coxaModal)closeCoxa();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&coxaModal.classList.contains('show'))closeCoxa();});
 
 </script></body></html>
