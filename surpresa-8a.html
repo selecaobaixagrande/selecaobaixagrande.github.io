@@ -52,6 +52,7 @@ main{padding:34px 0 80px}
 .score button.selected{background:#a91f36;color:white;transform:scale(1.1)}
 textarea{width:100%;min-height:90px;border:1px solid #e4b7bd;border-radius:14px;padding:13px;font:inherit;resize:vertical}
 #thanks{min-height:25px;color:#8f1025;font-weight:800;margin-top:10px}
+.rating-submit{display:block;width:min(100%,320px);margin:15px auto 0;border:0;border-radius:16px;padding:15px 20px;background:linear-gradient(135deg,#9b1d34,#cf4b60);color:#fff;font:800 15px "DM Sans",sans-serif;box-shadow:0 6px 0 #681326,0 12px 22px #8f102533;cursor:pointer;transition:transform .2s,filter .2s}.rating-submit:hover{filter:brightness(1.08);transform:translateY(-2px)}.rating-submit:disabled{opacity:.65;cursor:wait;transform:none}
 footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
 @media(max-width:520px){.intro-card{padding:30px 20px}.names{grid-template-columns:repeat(2,minmax(0,1fr))}.name{font-size:14px;padding:13px 7px}.section{border-radius:24px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
@@ -220,7 +221,8 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
   <h3>Que nota você dá para nossa turma? 🥹</h3>
   <p>De 0 a 10, quanto esse ano merece?</p>
   <div class="score" id="score"></div>
-  <textarea id="comment" placeholder="Se quiser, deixe uma mensagem para a turma..."></textarea>
+  <textarea id="comment" maxlength="2000" placeholder="Se quiser, deixe uma mensagem para a turma..."></textarea>
+  <button class="rating-submit" id="send-rating" type="button">Enviar minha nota ❤️</button>
   <div id="thanks" aria-live="polite"></div>
  </section>
  <footer>Uma lembrança feita com carinho para nossa turma. 🎄<br><strong style="display:inline-block;margin-top:8px;color:#ffe3aa;font-size:14px">Feito por Vini ♡</strong></footer>
@@ -319,7 +321,22 @@ memoryToggle.addEventListener("click",()=>{
  if(opening) setTimeout(()=>memoryContent.scrollIntoView({behavior:"smooth",block:"start"}),80);
 });
 const score=document.getElementById("score");
-for(let i=0;i<=10;i++){const b=document.createElement("button");b.type="button";b.textContent=i;b.addEventListener("click",()=>{score.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.getElementById("thanks").textContent="Sua nota foi "+i+"/10! Obrigado por participar. ❤️";});score.appendChild(b)}
+let selectedRating=null;
+for(let i=0;i<=10;i++){const b=document.createElement("button");b.type="button";b.textContent=i;b.setAttribute("aria-label","Dar nota "+i);b.addEventListener("click",()=>{selectedRating=i;score.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.getElementById("thanks").textContent="Sua nota foi "+i+"/10. Agora toque em Enviar minha nota. ❤️";});score.appendChild(b)}
+const ratingButton=document.getElementById("send-rating");
+ratingButton.addEventListener("click",async()=>{
+ const thanks=document.getElementById("thanks");
+ const comment=document.getElementById("comment").value.trim();
+ if(selectedRating===null){thanks.textContent="Escolha uma nota de 0 a 10 primeiro. 🥺";return;}
+ ratingButton.disabled=true;ratingButton.textContent="Enviando sua nota…";thanks.textContent="";
+ try{
+  const response=await fetch("https://lvxwziztdngntoqypzga.supabase.co/rest/v1/surpresa_8a_avaliacoes",{method:"POST",headers:{"apikey":"sb_publishable_iCXNkHI8bgQ4c9BEVE9M3A_wOY1tvzY","Authorization":"Bearer sb_publishable_iCXNkHI8bgQ4c9BEVE9M3A_wOY1tvzY","Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({nota:selectedRating,comentario:comment})});
+  if(!response.ok){const detail=await response.text();throw new Error(detail||"Não foi possível salvar.");}
+  thanks.textContent="Sua nota foi enviada com carinho! Obrigado por avaliar nossa turma. ❤️";
+  document.getElementById("comment").value="";selectedRating=null;score.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));
+  ratingButton.textContent="Nota enviada! ❤️";
+ }catch(error){console.error("Falha ao enviar avaliação:",error);thanks.textContent="Não conseguimos enviar agora. Confira sua internet e tente novamente. ❤️";ratingButton.textContent="Tentar enviar novamente";ratingButton.disabled=false;}
+});
 const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");let flakes=[];
 function resize(){canvas.width=innerWidth;canvas.height=innerHeight;flakes=Array.from({length:65},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:1+Math.random()*2.5,v:.4+Math.random()*1.1}))}
 function snow(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="rgba(255,248,235,.8)";flakes.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=Math.sin(f.y/40)*.25;if(f.y>canvas.height+5){f.y=-5;f.x=Math.random()*canvas.width}});requestAnimationFrame(snow)}
