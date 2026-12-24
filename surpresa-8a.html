@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8f1025"><meta name="robots" content="noindex,nofollow">
+<title>7º A para sempre • Rumo ao 8º ano ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#8f1025;--gold:#f5d58b;--cream:#fff8ed;--ink:#56313a;--pink:#f8dce5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:"DM Sans",sans-serif;color:var(--ink);background:#102d27;overflow-x:hidden}
+#bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.48;pointer-events:none}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(145deg,rgba(15,38,34,.78),rgba(79,21,38,.74)),radial-gradient(circle at 50% 0,#f5d58b22,transparent 55%);pointer-events:none}
+#snow{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6}
+.wrap{width:min(920px,92%);margin:auto}
+#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,rgba(8,39,32,.94),rgba(84,17,36,.94));transition:opacity .9s,visibility .9s}
+#intro.out{opacity:0;visibility:hidden;pointer-events:none}
+.intro-card{width:min(560px,100%);text-align:center;padding:34px 25px 30px;border:1px solid #f5d58b99;border-radius:32px;background:linear-gradient(150deg,#fffaf1,#f8e8df);box-shadow:0 28px 90px #0008;position:relative;overflow:hidden}
+.intro-card:before{content:"";position:absolute;inset:9px;border:1px dashed #d5ad78;border-radius:24px;pointer-events:none}
+.ornaments{font-size:clamp(28px,7vw,42px);letter-spacing:9px;animation:float 3s ease-in-out infinite}
+.kicker{font-size:11px;letter-spacing:3px;font-weight:800;color:#9d6a47;margin:14px 0}
+h1,h2,h3{font-family:"Playfair Display",serif}
+.intro-card h1{font-size:clamp(35px,8vw,56px);line-height:1.04;color:var(--wine);margin:8px 0 14px}
+.intro-card p{font-size:15px;line-height:1.8;margin:0 auto 23px;max-width:430px}
+.gold-btn{border:0;border-radius:18px;padding:17px 27px;min-height:58px;background:linear-gradient(135deg,#a91f36,#d94b52 55%,#a51d32);color:white;font-weight:800;font-size:16px;box-shadow:0 9px 0 #681326,0 16px 30px #8f102555;animation:pulse 2s infinite;cursor:pointer}
+.gold-btn:active{transform:translateY(5px);box-shadow:0 4px 0 #681326}
+@keyframes pulse{50%{filter:brightness(1.17);box-shadow:0 9px 0 #681326,0 0 28px #f6d48c99}}
+@keyframes float{50%{transform:translateY(-8px)}}
+main{padding:34px 0 80px}
+.hero{text-align:center;color:#fff8ed;padding:40px 10px 30px}
+.badge{display:inline-block;border:1px solid #f5d58b88;border-radius:99px;padding:8px 15px;color:#ffe5b1;font-size:11px;letter-spacing:2px;font-weight:800;background:#fff1}
+.hero h1{font-size:clamp(40px,9vw,76px);line-height:1.02;margin:18px 0 12px;text-shadow:0 5px 30px #0008}
+.hero h1 span{display:block;color:#ffe0a0}
+.hero p{max-width:670px;margin:0 auto;color:#fff4e8;line-height:1.85;font-size:16px}
+.section{margin:25px auto 0;padding:clamp(22px,5vw,38px);border:1px solid #fff9;border-radius:30px;background:linear-gradient(145deg,rgba(255,250,243,.96),rgba(255,235,237,.94));box-shadow:0 22px 60px #0004}
+.section h2{text-align:center;color:var(--wine);font-size:clamp(27px,6vw,39px);margin:0 0 12px}
+.lead{text-align:center;max-width:680px;margin:0 auto 24px;line-height:1.85}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
+.name{padding:14px 12px;text-align:center;border:1px solid #edc9cb;border-radius:16px;background:#fffaf7;color:#743b4a;font-weight:800;box-shadow:0 5px 13px #6e33400b;animation:rise .65s both;transition:transform .25s,box-shadow .25s}
+.name:hover{transform:translateY(-5px) scale(1.025);box-shadow:0 12px 22px #8f102522}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.note{margin:22px auto 0;text-align:center;max-width:670px;padding:17px;border-radius:18px;background:#fff2e8;color:#86515a;line-height:1.8;font-size:14px}
+.memory-placeholder{border:2px dashed #d9a8ad;border-radius:22px;padding:28px 18px;text-align:center;color:#98636b;background:#fff9f6}
+.memory-placeholder .big{font-size:42px}
+.end{text-align:center;color:#fff5e8;padding:42px 12px 10px}
+.end h2{font-size:clamp(32px,7vw,48px);margin:8px 0 12px;color:#ffe3aa}
+.end p{line-height:1.85;max-width:680px;margin:0 auto}
+.rating{margin:24px auto 0;max-width:600px;padding:25px;border-radius:25px;background:#fffaf2;color:#643b45;text-align:center}
+.rating h3{font-size:27px;color:var(--wine);margin:0 0 8px}
+.score{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:17px 0}
+.score button{width:40px;height:42px;border:1px solid #e4b7bd;border-radius:12px;background:white;color:#8f1025;font-weight:800;cursor:pointer}
+.score button.selected{background:#a91f36;color:white;transform:scale(1.1)}
+textarea{width:100%;min-height:90px;border:1px solid #e4b7bd;border-radius:14px;padding:13px;font:inherit;resize:vertical}
+#thanks{min-height:25px;color:#8f1025;font-weight:800;margin-top:10px}
+footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
+@media(max-width:520px){.intro-card{padding:30px 20px}.names{grid-template-columns:repeat(2,minmax(0,1fr))}.name{font-size:14px;padding:13px 7px}.section{border-radius:24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<video id="bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/PEDRO%20SAMPAIO%2C%20MC%20Marsha%2C%20MC%20Iguinho%20CT%2C%20Gordinho%20Bolado%20-%20BATE%20COXA.mp4" type="video/mp4"></video>
+<canvas id="snow"></canvas>
+<audio id="christmas-music" loop preload="auto"><source src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/the_mountain-christmas-background-649200.mp3" type="audio/mpeg"></audio>
+<section id="intro">
+ <div class="intro-card">
+  <div class="ornaments">🎄 ✨ 🎁</div><div class="kicker">UMA SURPRESA PARA NOSSA TURMA</div>
+  <h1>7º A,<br>essa história é nossa!</h1>
+  <p>Uma turma, tantas lembranças e pessoas que fizeram parte de um ano que vai ficar guardado. Agora é hora de abrir essa surpresa e seguir rumo ao 8º ano! ❤️</p>
+  <button class="gold-btn" id="start">Abrir nossa surpresa ♡</button>
+  <div class="kicker" style="margin-top:22px">COM CARINHO, DA NOSSA TURMA</div>
+ </div>
+</section>
+<main class="wrap">
+ <header class="hero">
+  <span class="badge">7º A • UMA HISTÓRIA QUE CONTINUA</span>
+  <h1>De 7º A para <span>8º ano!</span></h1>
+  <p>Talvez a sala mude, as matérias fiquem mais difíceis e cada um siga seu caminho… mas as risadas, as brincadeiras, as conversas e os momentos que vivemos continuam fazendo parte da nossa história. 🥹❤️</p>
+ </header>
+ <section class="section">
+  <h2>Quem faz parte dessa história? 💗</h2>
+  <p class="lead">Cada nome aqui representa alguém que ajudou a construir um pedacinho do nosso 7º A. Ninguém é só mais um nome: cada pessoa tem seu lugar nessa lembrança.</p>
+  <div class="names" id="names"></div>
+  <div class="note">E se esquecemos alguém, pedimos desculpas de coração! Esta homenagem é para todos que fizeram parte da nossa caminhada. Cada pessoa tem seu lugar nessa história. ❤️</div>
+ </section>
+ <section class="section">
+  <h2>Nossas lembranças 📸</h2>
+  <p class="lead">Os melhores momentos merecem ser lembrados. Em breve, este cantinho vai ganhar as fotos da nossa turma!</p>
+  <div class="memory-placeholder"><div class="big">📷 💞</div><strong>Espaço reservado para nossas fotos</strong><p>As lembranças do 7º A vão aparecer aqui.</p></div>
+ </section>
+ <section class="end">
+  <div style="font-size:38px">🎓 ✨ ❤️</div>
+  <h2>Isso não é um adeus!</h2>
+  <p>É só o começo de um novo capítulo. Obrigado por cada risada, cada conversa, cada bagunça e cada momento. Que o 8º ano traga novas histórias, novas conquistas e que a gente nunca perca o carinho por tudo que viveu junto.</p>
+  <p style="margin-top:17px;font-weight:800;color:#ffe3aa">7º A para sempre. Rumo ao 8º ano! ♡</p>
+ </section>
+ <section class="rating">
+  <h3>Que nota você dá para nossa turma? 🥹</h3>
+  <p>De 0 a 10, quanto esse ano merece?</p>
+  <div class="score" id="score"></div>
+  <textarea id="comment" placeholder="Se quiser, deixe uma mensagem para a turma..."></textarea>
+  <div id="thanks" aria-live="polite"></div>
+ </section>
+ <footer>Feito com carinho para cada pessoa que fez parte do nosso 7º A. 🎄</footer>
+</main>
+<script>
+const classmates=["Ana Clara","Ana Julia","Andrei","Beatriz","Benjamin","Brayam","Emanoel","Elizabeth","Eloisa Vitória","Gabriela","Gleyce","Isabelle","João Pedro","Júlio","Kaun","Keven","Lara","Marcos","Marta","Nadson (Ratinho)","Pedro","Priscila","Pyetro","Rian","Sophia Leao","Sophia Luz","Thaina","Vinícius","Wania","Yasmin"];
+const names=document.getElementById("names");
+classmates.forEach((name,i)=>{const el=document.createElement("div");el.className="name";el.textContent=name;el.style.animationDelay=(i*.045)+"s";names.appendChild(el)});
+const music=document.getElementById("christmas-music");
+document.getElementById("start").addEventListener("click",async()=>{
+ try{await music.play()}catch(e){}
+ document.getElementById("intro").classList.add("out");
+ document.getElementById("bg-video").play().catch(()=>{});
+});
+const score=document.getElementById("score");
+for(let i=0;i<=10;i++){const b=document.createElement("button");b.type="button";b.textContent=i;b.addEventListener("click",()=>{score.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.getElementById("thanks").textContent="Sua nota foi "+i+"/10! Obrigado por participar. ❤️";});score.appendChild(b)}
+const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");let flakes=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;flakes=Array.from({length:65},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:1+Math.random()*2.5,v:.4+Math.random()*1.1}))}
+function snow(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="rgba(255,248,235,.8)";flakes.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=Math.sin(f.y/40)*.25;if(f.y>canvas.height+5){f.y=-5;f.x=Math.random()*canvas.width}});requestAnimationFrame(snow)}
+addEventListener("resize",resize);resize();snow();
+</script>
+</body></html>
