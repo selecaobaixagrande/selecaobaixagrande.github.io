@@ -116,7 +116,7 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
   <div class="gate-photo"><img src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/IMG_1844.jpeg" alt="Nossa turma reunida"></div>
   <div class="gate-instruction">🎅 Para abrir a surpresa, descubra o código:</div>
   <label class="gate-label" for="day-code">Que dia é hoje? Digite apenas 2 números</label>
-  <div class="code-row"><input id="day-code" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="00" autocomplete="off" aria-label="Código de dois números"><button class="gold-btn" id="start" type="button">Confirmar ✨</button></div>
+  <div class="code-row"><input id="day-code" type="tel" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="00" autocomplete="off" aria-label="Código de dois números"><button class="gold-btn" id="start" type="button">Confirmar ✨</button></div>
   <p id="code-error" class="code-error" aria-live="polite"></p>
   <div class="santa-stage"><img src="https://media1.tenor.com/m/CJP6wzRHF2kAAAAd/santa-claus-dancing.gif" alt="Papai Noel dançando"><span>Ho ho ho! Feliz Natal! 🎄</span></div>
   <div class="creator-credit">Feito com carinho por <strong>Vini</strong> ♡</div>
@@ -214,20 +214,33 @@ classmates.forEach((name,i)=>{const el=document.createElement("div");el.classNam
 const bgVideo=document.getElementById("bg-video");
 const dayCode=document.getElementById("day-code");
 const codeError=document.getElementById("code-error");
-dayCode.addEventListener("input",()=>{dayCode.value=dayCode.value.replace(/\\D/g,"").slice(0,2);codeError.textContent="";});
-async function unlockSurprise(){
- if(dayCode.value!=="24"){
-  codeError.textContent="Ops! O código está incorreto. Pense: que dia é hoje? ❤️";
-  dayCode.value="";dayCode.focus();return;
+dayCode.addEventListener("input",()=>{
+ dayCode.value=dayCode.value.replace(/[^0-9]/g,"").slice(0,2);
+ codeError.textContent="";
+});
+function unlockSurprise(){
+ if(dayCode.value.trim()!=="24"){
+  codeError.textContent="Código incorreto! Que dia é hoje? Digite os dois números. ❤️";
+  dayCode.value="";
+  dayCode.focus();
+  return;
  }
- codeError.textContent="Código correto! Preparando sua surpresa… 🎄";
- document.getElementById("start").disabled=true;
- bgVideo.muted=false;bgVideo.volume=1;
- try{await bgVideo.play()}catch(e){bgVideo.muted=true;}
- setTimeout(()=>document.getElementById("intro").classList.add("out"),450);
+ const intro=document.getElementById("intro");
+ const start=document.getElementById("start");
+ start.disabled=true;
+ start.textContent="Abrindo… ❤️";
+ codeError.textContent="Código correto! Feliz Natal! 🎄";
+ intro.classList.add("out");
+ // O áudio é iniciado sem bloquear a abertura da página.
+ try{
+  bgVideo.muted=false;
+  bgVideo.volume=1;
+  const playback=bgVideo.play();
+  if(playback && typeof playback.catch==="function") playback.catch(()=>{bgVideo.muted=true;});
+ }catch(e){bgVideo.muted=true;}
 }
 document.getElementById("start").addEventListener("click",unlockSurprise);
-dayCode.addEventListener("keydown",e=>{if(e.key==="Enter")unlockSurprise();});
+dayCode.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();unlockSurprise();}});
 const score=document.getElementById("score");
 for(let i=0;i<=10;i++){const b=document.createElement("button");b.type="button";b.textContent=i;b.addEventListener("click",()=>{score.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.getElementById("thanks").textContent="Sua nota foi "+i+"/10! Obrigado por participar. ❤️";});score.appendChild(b)}
 const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");let flakes=[];
