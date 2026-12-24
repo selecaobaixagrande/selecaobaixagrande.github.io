@@ -387,10 +387,47 @@ button:active{filter:saturate(1.2);transform:scale(.96)!important}
 @media(max-width:520px){.cute-atmosphere .extra-cute{opacity:.58}.top:after{font-size:16px}.story-step:before{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.extra-cute,.top:after,.story-step:before,.memory:after,.signature:before,.signature:after,button:after,#belle-finale .final-card:before,#belle-finale .final-foot:after,#belle-finale .success-hearts,#belle-finale .final-send,#music-intro .intro-card:after{animation:none!important}}
 
+
+/* UM MUNDINHO DE NATAL FEITO À MÃO */
+#music-intro{background:radial-gradient(ellipse at 10% 15%,#fff8 0 7%,transparent 28%),radial-gradient(ellipse at 90% 82%,#fff7 0 8%,transparent 30%),linear-gradient(180deg,#f8dce9 0%,#f9e8ee 52%,#e9ddf5 100%)!important}
+#music-intro:before,#music-intro:after{display:none!important}
+#music-intro .intro-card{width:min(520px,100%);padding:clamp(26px,6vw,38px) clamp(20px,5vw,32px) 34px;border:3px solid #fff;border-radius:38px 34px 40px 32px;background:#fffafc!important;color:#76546c;box-shadow:0 9px 0 #dca9c455,0 17px 34px #a8799630!important;outline:2px dashed #e8b4ca;outline-offset:-12px;animation:storybookCard 6s ease-in-out infinite}
+@keyframes storybookCard{0%,100%{transform:translateY(0) rotate(-.25deg)}50%{transform:translateY(-6px) rotate(.25deg)}}
+#music-intro .intro-card:before{content:"";position:absolute;top:-17px;left:50%;width:76px;height:28px;transform:translateX(-50%) rotate(-3deg);border-radius:5px;background:#f6c5d8cc;box-shadow:0 2px 5px #b77b9630}
+#music-intro .intro-ribbon{background:#fce2ec;color:#a85d80;border:1px solid #f4ccdc;border-radius:18px 18px 18px 5px;padding:10px 18px;letter-spacing:.08em;box-shadow:0 4px 0 #f1c5d8;animation:littleWiggle 4s ease-in-out infinite}
+@keyframes littleWiggle{0%,90%,100%{rotate:0deg}94%{rotate:-2deg}98%{rotate:2deg}}
+#music-intro .intro-icons{gap:24px;margin:24px 0 17px;font-size:clamp(31px,8vw,40px)}
+#music-intro .intro-icons span{filter:none;animation:toyHop 3s ease-in-out infinite}
+#music-intro .intro-icons span:nth-child(2){animation-delay:.35s}#music-intro .intro-icons span:nth-child(3){animation-delay:.7s}
+@keyframes toyHop{0%,75%,100%{transform:translateY(0) rotate(0)}82%{transform:translateY(-10px) rotate(-7deg)}90%{transform:translateY(0) rotate(5deg)}}
+#music-intro .intro-kicker{color:#bd7a9a;letter-spacing:.13em;font-size:10px}
+#music-intro h1{font-family:'Baloo 2','Nunito',sans-serif!important;font-size:clamp(39px,9vw,53px);line-height:1.03;color:#c0648d!important;text-shadow:0 2px 0 #fff!important;letter-spacing:-.035em}
+#music-intro h1 em{font-size:clamp(24px,6vw,33px);color:#886b9b!important;line-height:1.18}
+#music-intro .intro-divider{color:#d99bb8;letter-spacing:.1em;margin:18px 0;animation:none}
+#music-intro .intro-card>p:not(#intro-message){max-width:390px;margin:0 auto 22px;color:#806b7c;font-size:15px;line-height:1.8;font-weight:700}
+#intro-play{min-height:68px;border:3px solid #fff!important;border-radius:20px 20px 20px 7px!important;background:#f7c9dc!important;color:#925271!important;box-shadow:0 6px 0 #dfa5bf,0 10px 18px #c78aa633!important;font:900 17px 'Nunito',sans-serif!important;animation:buttonBreath 3s ease-in-out infinite}
+@keyframes buttonBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#intro-play:after{display:none}
+#dancing-santa{width:min(150px,40vw);height:125px;margin:8px auto -3px}
+#peek-santa{width:clamp(72px,19vw,112px);opacity:.95;filter:drop-shadow(0 4px 4px #76526720)}
+.intro-sparkles i{color:#fff;text-shadow:0 1px 4px #d99bb8;animation:sparkleFloat 4.8s ease-in-out infinite}
+body{background:linear-gradient(180deg,#f7dce8 0%,#e9dff2 45%,#dcefe7 100%)!important}
+body:before{background-image:radial-gradient(#fff 1px,transparent 1.5px)!important;background-size:34px 34px!important;opacity:.28!important}
+.card,.story-step,.fun-card,#memory-intro,.memory-frame,#belle-finale .final-card{box-shadow:0 7px 0 #d9b3c355,0 13px 28px #98758c20!important}
+.card,.story-step,.fun-card,#memory-intro{border-radius:25px 29px 24px 30px!important}
+.story-step{transform:translateY(22px) rotate(-.3deg)!important}
+.story-step:nth-child(even){transform:translateY(22px) rotate(.3deg)!important}
+.story-step.visible{transform:rotate(-.3deg)!important}
+.story-step:nth-child(even).visible{transform:rotate(.3deg)!important}
+.memory-frame:nth-child(odd){transform:rotate(-1.5deg)!important}.memory-frame:nth-child(even){transform:rotate(1.5deg)!important}
+.cute-sticker,.extra-cute{filter:none!important;opacity:.72}
+@media(max-width:480px){#music-intro{padding:16px!important}#music-intro .intro-card{padding:27px 19px 34px;border-radius:30px 28px 32px 26px}#music-intro .intro-icons{margin:20px 0 14px}#music-intro .intro-card>p:not(#intro-message){font-size:14px;line-height:1.7}#intro-play{font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){#music-intro .intro-card,#music-intro .intro-ribbon,#music-intro .intro-icons span,#intro-play{animation:none!important}}
+
 </style></head>
 <body>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas><div class="cute-atmosphere" aria-hidden="true"><span class="float-butterfly butterfly-one">🦋</span><span class="float-butterfly butterfly-two">🦋</span><span class="float-bow bow-one">🎀</span><span class="float-bow bow-two">🎀</span><span class="magic-star star-one">✦</span><span class="magic-star star-two">✧</span><span class="magic-star star-three">✧</span><span class="soft-cloud cloud-one"></span><span class="soft-cloud cloud-two"></span><span class="cute-sticker sticker-bear">🧸</span><span class="cute-sticker sticker-candy">🍬</span><span class="cute-sticker sticker-bell">🔔</span><span class="cute-sticker sticker-gift">🎁</span><span class="cute-sticker sticker-snowman">☃️</span><span class="cute-sticker sticker-cookie">🍪</span><span class="extra-cute" style="left:18%;top:18%;font-size:25px">🌷</span><span class="extra-cute" style="right:17%;top:73%;font-size:27px">🩷</span><span class="extra-cute" style="left:46%;top:9%;font-size:22px">🧁</span><span class="extra-cute" style="right:24%;bottom:8%;font-size:25px">🐰</span><span class="extra-cute" style="left:24%;bottom:10%;font-size:23px">🍓</span></div>
-<section id="music-intro"><div class="intro-sparkles" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>♡</i><i>✦</i><i>❄</i></div><div class="intro-card"><div class="intro-ribbon">♡ FELIZ NATAL, BELLE ♡</div><div class="intro-icons"><span>🎄</span><span>✨</span><span>🎀</span></div><div class="intro-kicker">UMA SURPRESINHA</div><h1>Oii, Belle!<br><em>Tem um mimo pra você! 💗</em></h1><div class="intro-divider">୨୧ ─── ♡ ─── ୨୧</div><p>Toque aqui e venha ver! 🥹</p><button id="intro-play" type="button">🎀 Abrir surpresa 🎶</button><img id="dancing-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel dançando"><div id="intro-message" aria-live="polite"></div></div><img id="peek-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel espiando discretamente"></section>
+<section id="music-intro"><div class="intro-sparkles" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>♡</i><i>✦</i><i>❄</i></div><div class="intro-card"><div class="intro-ribbon">♡ um pedacinho de Natal pra você ♡</div><div class="intro-icons"><span>🎄</span><span>✨</span><span>🎀</span></div><div class="intro-kicker">UM CANTINHO FEITO COM CARINHO</div><h1>Oii, Belle!<br><em>Fiz tudo pensando em você! 💗</em></h1><div class="intro-divider">୨୧ ─── ♡ ─── ୨୧</div><p>Tem lembranças, pequenos detalhes e muito carinho esperando por você. Que esse cantinho consiga deixar seu coração quentinho e arrancar um sorriso bem bonito. 🥹💗</p><button id="intro-play" type="button">🎀 Entrar no nosso mundinho 🎶</button><img id="dancing-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel dançando"><div id="intro-message" aria-live="polite"></div></div><img id="peek-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel espiando discretamente"></section>
 <audio id="christmas-audio" preload="auto" loop src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/the_mountain-christmas-background-649200.mp3"></audio>
 <main id="main-surprise">
 <header class="top">
