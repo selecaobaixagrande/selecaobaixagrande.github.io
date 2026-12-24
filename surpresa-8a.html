@@ -100,6 +100,26 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
 #intro.out{opacity:0;visibility:hidden;pointer-events:none}
 @media(max-width:430px){.gate-card{padding:23px 15px 18px}.gate-card .ornaments{font-size:27px}.gate-photo img{height:165px}.code-row{gap:8px}#day-code{width:94px}.code-row .gold-btn{font-size:14px;padding:11px 14px}.santa-stage img{width:78px;height:78px}}
 
+
+/* Carta sobre a interclasse: queda, aprendizado e promessa para 2027 */
+.interclasse{position:relative;isolation:isolate;overflow:hidden;margin:28px auto;padding:clamp(25px,5vw,42px) clamp(18px,4vw,34px);max-width:850px;border-radius:28px;background:linear-gradient(150deg,#172f38,#244b50 58%,#18323b);color:#fff8ee;text-align:center;box-shadow:0 18px 45px #071c2633;border:1px solid #d8b56d}
+.interclasse:before,.interclasse:after{content:"";position:absolute;z-index:-1;border:1px solid #f2d18b55;border-radius:50%;width:230px;height:230px;animation:orbitGlow 8s ease-in-out infinite alternate}
+.interclasse:before{top:-145px;left:-95px}.interclasse:after{right:-115px;bottom:-160px;animation-delay:1.5s}
+.interclasse .field-icon{font-size:44px;display:inline-block;animation:keeperFloat 3s ease-in-out infinite}
+.interclasse .eyebrow{color:#f2d18b;font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase;margin:10px 0}
+.interclasse h2{color:#fff4d8;font-family:"Playfair Display",serif;font-size:clamp(27px,6vw,39px);line-height:1.2;margin:9px auto 17px}
+.interclasse p{max-width:690px;margin:13px auto;color:#f7eee2;font-size:15px;line-height:1.9}
+.interclasse .scoreline{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto;padding:14px 12px;max-width:340px;border-top:1px solid #f2d18b66;border-bottom:1px solid #f2d18b66}
+.interclasse .scoreline strong{font-size:clamp(36px,9vw,52px);color:#f5d58e;line-height:1}
+.interclasse .scoreline span{font-size:12px;letter-spacing:2px;color:#f8e9ce;font-weight:800}
+.interclasse .promise{margin-top:22px;padding:18px 14px;border-radius:19px;background:#ffffff12;border:1px solid #f2d18b66;color:#ffe6a9;font-family:"Playfair Display",serif;font-size:clamp(19px,4.5vw,25px);line-height:1.55}
+.interclasse .signature{font-size:13px;color:#e8d7c2;margin-top:19px;font-weight:700}
+.interclasse .stars{letter-spacing:10px;color:#f6d58e;font-size:18px;animation:starPulse 2.8s ease-in-out infinite}
+@keyframes keeperFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes orbitGlow{from{transform:scale(.86);opacity:.35}to{transform:scale(1.12);opacity:.8}}
+@keyframes starPulse{0%,100%{opacity:.55;text-shadow:0 0 0 #f6d58e}50%{opacity:1;text-shadow:0 0 18px #f6d58e}}
+@media(prefers-reduced-motion:reduce){.interclasse:before,.interclasse:after,.interclasse .field-icon,.interclasse .stars{animation:none}}
+
 </style>
 </head>
 <body>
@@ -144,6 +164,20 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
   <h2>Nossas lembranças 📸</h2>
   <p class="lead">Os melhores momentos merecem ser lembrados. Em breve, este cantinho vai ganhar as fotos da nossa turma!</p>
   <div class="class-photo"><img src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/IMG_1844.jpeg" alt="Foto da turma do 7º A"><p>Uma lembrança da nossa turma. ❤️</p></div>
+ </section>
+ <section class="interclasse" aria-labelledby="interclasse-title">
+  <div class="stars">✦ ✧ ✦</div>
+  <div class="field-icon" aria-hidden="true">🧤 ⚽</div>
+  <p class="eyebrow">Uma lembrança que também virou aprendizado</p>
+  <h2 id="interclasse-title">Sobre a nossa interclasse…</h2>
+  <p>Eu queria falar de coração aberto sobre a nossa interclasse. A derrota por <strong>8 a 1</strong> ainda pesa, porque eu sei que errei muito e que poderia ter feito melhor por nossa sala. Era minha primeira interclasse no gol, e a verdade é que eu não estava preparado para aquele momento. Entrei em campo com vontade de ajudar, mas a experiência e a preparação ainda não estavam do meu lado.</p>
+  <div class="scoreline"><strong>8 × 1</strong><span>UMA DERROTA<br>QUE VAI VIRAR APRENDIZADO</span></div>
+  <p>Peço desculpas por não ter conseguido entregar o que eu queria naquele dia. Sei que talvez eu pudesse ter evitado alguns erros, e isso ficou guardado em mim. Mas, mesmo triste, eu não quero que essa partida seja lembrada como o fim da nossa história. Não quero fugir dos meus erros: quero aprender com cada um deles, treinar mais, ganhar confiança e voltar mais forte.</p>
+  <p>Talvez naquele dia eu tenha saído do gol sentindo que decepcionei a nossa sala. Mas levo comigo cada torcida, cada palavra de incentivo e a vontade enorme de fazer diferente. Uma derrota não apaga a nossa união, nem o orgulho de representar nossa turma.</p>
+  <div class="promise">Em 2027, eu vou estar muito melhor. Vou me preparar, me dedicar e dar o meu máximo — porque quero ver a nossa sala chegar à final. E, dessa vez, quero olhar para trás e saber que fiz tudo o que estava ao meu alcance. ❤️</div>
+  <div class="field-icon" aria-hidden="true" style="margin-top:20px">🥅 ✨</div>
+  <p class="signature">Aos meus colegas: obrigado por não desistirem de acreditar. Nossa história ainda não acabou. — Vini</p>
+  <div class="stars">✦ ✧ ✦</div>
  </section>
  <section class="end">
   <div style="font-size:38px">🎓 ✨ ❤️</div>
