@@ -120,6 +120,22 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
 @keyframes starPulse{0%,100%{opacity:.55;text-shadow:0 0 0 #f6d58e}50%{opacity:1;text-shadow:0 0 18px #f6d58e}}
 @media(prefers-reduced-motion:reduce){.interclasse:before,.interclasse:after,.interclasse .field-icon,.interclasse .stars{animation:none}}
 
+
+/* Mural das histórias e confusões da turma */
+.memories{position:relative;overflow:hidden;margin:28px auto;padding:clamp(23px,5vw,38px) clamp(16px,4vw,30px);border-radius:27px;background:linear-gradient(145deg,#fffaf2,#fcebf0);border:1px solid #e7c994;box-shadow:0 14px 35px #6e334018;text-align:center}
+.memories h2{color:#8f1025;font-family:"Playfair Display",serif;font-size:clamp(26px,6vw,36px);margin:8px 0 10px}
+.memories .memory-intro{max-width:650px;margin:0 auto 22px;color:#79515a;line-height:1.8;font-size:14px}
+.memory-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;text-align:left}
+.memory-card{position:relative;padding:17px 16px 17px 44px;border:1px solid #efd9dc;border-radius:17px;background:#fffdfb;color:#704652;line-height:1.65;font-size:14px;box-shadow:0 5px 15px #6e33400b;animation:memoryAppear .65s both}
+.memory-card:before{content:"♡";position:absolute;left:15px;top:14px;color:#bd7b8a;font-size:19px;animation:heartBeat 2.3s ease-in-out infinite}
+.memory-card:nth-child(2){animation-delay:.12s}.memory-card:nth-child(3){animation-delay:.24s}.memory-card:nth-child(4){animation-delay:.36s}.memory-card:nth-child(5){animation-delay:.48s}
+.memories .memory-note{margin:21px auto 0;padding:15px 13px;border-radius:16px;background:#8f102510;color:#87505a;font-size:13px;line-height:1.8}
+.memories .memory-stars{color:#bd8b39;font-size:19px;letter-spacing:9px;margin-bottom:8px;animation:memoryTwinkle 3s ease-in-out infinite}
+@keyframes memoryAppear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes memoryTwinkle{0%,100%{opacity:.6}50%{opacity:1;text-shadow:0 0 14px #d9ad5e}}
+@media(prefers-reduced-motion:reduce){.memory-card,.memory-card:before,.memories .memory-stars{animation:none}}
+
 </style>
 </head>
 <body>
@@ -164,6 +180,21 @@ footer{text-align:center;color:#ffebd2;font-size:12px;padding:25px 12px 0}
   <h2>Nossas lembranças 📸</h2>
   <p class="lead">Os melhores momentos merecem ser lembrados. Em breve, este cantinho vai ganhar as fotos da nossa turma!</p>
   <div class="class-photo"><img src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/IMG_1844.jpeg" alt="Foto da turma do 7º A"><p>Uma lembrança da nossa turma. ❤️</p></div>
+ </section>
+ <section class="memories" aria-labelledby="memories-title">
+  <div class="memory-stars">✦ ♡ ✦</div>
+  <p class="eyebrow" style="color:#a47739;font-weight:900;letter-spacing:2px;font-size:11px">AS HISTÓRIAS QUE A GENTE NÃO ESQUECE</p>
+  <h2 id="memories-title">“Lembra daquele dia…?” 😂❤️</h2>
+  <p class="memory-intro">Se tem uma coisa que o nosso 7º A teve, foi história! Entre risadas, confusões, broncas e momentos inesperados, vivemos coisas que provavelmente ainda vamos comentar por muito tempo…</p>
+  <div class="memory-list">
+   <article class="memory-card">Lembra do dia em que Rian enforcou Pedro? Foi uma situação séria e daquelas que ninguém esquece — e que também fica como lembrança de que precisamos cuidar uns dos outros.</article>
+   <article class="memory-card">Lembra do dia em que Pyetro e Benjamin brigaram por gostarem da mesma menina? Naquele dia, a sala teve mais um capítulo de novela! 😅</article>
+   <article class="memory-card">Lembra do dia em que Luis respondeu ao professor Leandro? A reação e a conversa que vieram depois ficaram na memória!</article>
+   <article class="memory-card">Lembra quando Elizabeth e a cuidadora da sala se desentenderam? Foi mais um daqueles momentos que marcaram nossa rotina.</article>
+   <article class="memory-card">E quando os meninos iam parar na diretoria porque estavam jogando bola dentro da sala? A bola parecia não querer ficar quieta nem durante a aula! ⚽😂</article>
+  </div>
+  <p class="memory-note">E esses são só alguns episódios… Teve muito mais! Nem tudo foi perfeito, e algumas situações foram difíceis, mas cada dia fez parte da nossa caminhada. Que a gente consiga lembrar de tudo com carinho, aprender com o que não foi legal e levar as boas histórias para o 8º ano. 🥹💗</p>
+  <div class="memory-stars" style="margin-top:17px">✦ ♡ ✦</div>
  </section>
  <section class="interclasse" aria-labelledby="interclasse-title">
   <div class="stars">✦ ✧ ✦</div>
