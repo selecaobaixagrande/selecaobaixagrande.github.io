@@ -784,7 +784,70 @@ body{background:transparent!important}body:before{content:'';position:fixed;inse
 @keyframes presentOpen{0%{transform:scale(1)}35%{transform:scale(1.09);filter:brightness(1.2)}70%{transform:scale(1.16);filter:brightness(1.38)}100%{transform:scale(1.23);filter:brightness(1.55)}}
 #christmas-opening.leaving{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#christmas-opening,#christmas-opening .opening-photo-frame{animation:none!important;transition:none!important;opacity:1;transform:none}#christmas-opening .opening-photo-gift{animation:none!important;opacity:1;pointer-events:auto}}
-</style></head>
+</style><style>
+/* Redesign exclusivo da primeira tela — sem zoom */
+#christmas-opening{display:none!important}
+#music-intro{
+  position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  padding:22px;overflow:auto;text-align:center;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(255,255,255,.72),transparent 34%),
+    radial-gradient(ellipse at 88% 84%,rgba(255,222,234,.78),transparent 38%),
+    linear-gradient(145deg,#f8dce7 0%,#f5e8f0 46%,#e5eee8 100%)!important;
+  backdrop-filter:none!important;transition:opacity .65s ease,visibility .65s ease
+}
+#music-intro:before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.78);border-radius:30px;pointer-events:none}
+#music-intro:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;
+  background-image:radial-gradient(#fff 1.4px,transparent 1.8px);background-size:36px 36px}
+#music-intro .intro-sparkles{opacity:.5}
+#music-intro .intro-card{
+  isolation:isolate;position:relative;width:min(470px,100%);padding:clamp(27px,6vw,42px) clamp(21px,6vw,38px) 30px;
+  border:1px solid #fff;border-radius:30px;
+  background:linear-gradient(155deg,rgba(255,255,255,.97),rgba(255,247,250,.96) 58%,rgba(255,239,244,.97));
+  box-shadow:0 22px 65px rgba(111,66,91,.16),0 4px 14px rgba(111,66,91,.08);
+  color:#68465a;animation:introCardEnter .85s ease both
+}
+@keyframes introCardEnter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+#music-intro .intro-card:before{content:"";position:absolute;inset:9px;border:1px dashed #edc2d1;border-radius:23px;pointer-events:none}
+#music-intro .intro-ribbon{padding:8px 16px;border:1px solid #f5d5df;background:#fff0f5;color:#ad5575;font-size:10px;letter-spacing:.14em}
+#music-intro .intro-icons{gap:19px;margin:19px 0 8px;font-size:31px}
+#music-intro .intro-icons span{animation:introIcon 3s ease-in-out infinite}
+#music-intro .intro-kicker{margin-top:10px;color:#b47b91;font-size:10px;letter-spacing:.2em}
+#music-intro h1{margin:13px 0 8px;color:#b94f76;font:800 clamp(37px,8vw,48px)/1.04 'Baloo 2','Nunito',sans-serif;text-shadow:none}
+#music-intro h1 em{color:#8c668b;font-size:.68em;line-height:1.2}
+#music-intro .intro-divider{margin:15px 0;color:#d88ca8;letter-spacing:.12em}
+#music-intro .intro-card>p:not(#intro-message){max-width:365px;margin:0 auto 23px;color:#76586a;font-size:15px;line-height:1.85}
+#intro-play{
+  display:block;width:100%;min-height:62px;padding:15px 22px;position:relative;overflow:hidden;
+  border:1px solid #fff;border-radius:18px;
+  background:linear-gradient(110deg,#d9688b,#c6537b 55%,#b64d73);
+  color:#fff;font:900 17px 'Nunito',sans-serif;letter-spacing:.02em;
+  box-shadow:0 10px 24px rgba(183,76,116,.27),inset 0 1px 0 #ffffff88;
+  animation:introButtonPulse 2.8s ease-in-out infinite
+}
+#intro-play:before{content:"";position:absolute;top:-60%;left:-35%;width:25%;height:220%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);animation:introShine 4s ease-in-out infinite}
+@keyframes introButtonPulse{0%,100%{box-shadow:0 10px 24px rgba(183,76,116,.24),inset 0 1px 0 #ffffff88}50%{box-shadow:0 13px 29px rgba(183,76,116,.34),inset 0 1px 0 #ffffffaa}}
+@keyframes introShine{0%,55%{left:-35%}85%,100%{left:125%}}
+#intro-play:hover{filter:brightness(1.06);transform:translateY(-2px)}
+#intro-play:active{transform:scale(.985)}
+#intro-message{margin-top:12px!important;color:#b65c7b!important;font-size:12px!important}
+#music-intro .intro-foot{margin-top:17px;color:#b17d92;font-size:13px}
+#dancing-santa,#peek-santa{display:none!important}
+@media(max-width:480px){
+ #music-intro{padding:18px}
+ #music-intro:before{inset:8px;border-radius:24px}
+ #music-intro .intro-card{padding:27px 20px 24px;border-radius:25px}
+ #music-intro .intro-card:before{inset:7px;border-radius:19px}
+ #music-intro .intro-icons{font-size:29px}
+ #music-intro h1{font-size:39px}
+ #music-intro .intro-card>p:not(#intro-message){font-size:14px;line-height:1.8}
+ #intro-play{min-height:60px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ #music-intro .intro-card,#intro-play,#intro-play:before,#music-intro .intro-icons span{animation:none!important}
+}
+</style>
+</head>
 <body>
 <div id="christmas-opening" aria-label="Abertura de Natal para Belle">
  <div class="opening-photo-backdrop" aria-hidden="true"></div>
@@ -797,7 +860,7 @@ body{background:transparent!important}body:before{content:'';position:fixed;inse
 
 <video id="bailao-background" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/PEDRO%20SAMPAIO%2C%20MC%20Marsha%2C%20MC%20Iguinho%20CT%2C%20Gordinho%20Bolado%20-%20BATE%20COXA.mp4" type="video/mp4"></video>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow"></canvas><div class="cute-atmosphere" aria-hidden="true"><span class="float-butterfly butterfly-one">🦋</span><span class="float-butterfly butterfly-two">🦋</span><span class="float-bow bow-one">🎀</span><span class="float-bow bow-two">🎀</span><span class="magic-star star-one">✦</span><span class="magic-star star-two">✧</span><span class="magic-star star-three">✧</span><span class="soft-cloud cloud-one"></span><span class="soft-cloud cloud-two"></span><span class="cute-sticker sticker-bear">🧸</span><span class="cute-sticker sticker-candy">🍬</span><span class="cute-sticker sticker-bell">🔔</span><span class="cute-sticker sticker-gift">🎁</span><span class="cute-sticker sticker-snowman">☃️</span><span class="cute-sticker sticker-cookie">🍪</span><span class="extra-cute" style="left:18%;top:18%;font-size:25px">🌷</span><span class="extra-cute" style="right:17%;top:73%;font-size:27px">🩷</span><span class="extra-cute" style="left:46%;top:9%;font-size:22px">🧁</span><span class="extra-cute" style="right:24%;bottom:8%;font-size:25px">🐰</span><span class="extra-cute" style="left:24%;bottom:10%;font-size:23px">🍓</span></div>
-<section id="music-intro"><div class="intro-sparkles" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>♡</i><i>✦</i><i>❄</i></div><div class="intro-card"><div class="intro-ribbon">uma cartinha de Natal, feita por mim</div><div class="intro-icons"><span>🎄</span><span>✨</span><span>🎀</span></div><div class="intro-kicker">ABRA QUANDO QUISER SORRIR</div><h1>Oii, Belle!<br><em>Tem carinho seu aqui. ♡</em></h1><div class="intro-divider">୨୧ ─── ♡ ─── ୨୧</div><p>Eu queria te entregar algo diferente neste Natal. Então preparei esta pequena surpresa, com calma e carinho. Espero que, ao abrir cada pedacinho, você consiga sentir isso. ❤️</p><button id="intro-play" type="button">Abrir minha surpresa ♡</button><img id="dancing-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel dançando"><div id="intro-message" aria-live="polite"></div></div><img id="peek-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel espiando discretamente"></section>
+<section id="music-intro"><div class="intro-sparkles" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>♡</i><i>✦</i><i>❄</i></div><div class="intro-card"><div class="intro-ribbon">uma cartinha de Natal, feita por mim</div><div class="intro-icons"><span>🎄</span><span>✨</span><span>🎀</span></div><div class="intro-kicker">ABRA QUANDO QUISER SORRIR</div><h1>Oii, Belle!<br><em>Tem carinho seu aqui. ♡</em></h1><div class="intro-divider">୨୧ ─── ♡ ─── ୨୧</div><p>Eu queria te entregar algo diferente neste Natal. Então preparei esta pequena surpresa, com calma e carinho. Espero que, ao abrir cada pedacinho, você consiga sentir isso. ❤️</p><button id="intro-play" type="button">Ver minha surpresa ♡</button><img id="dancing-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel dançando"><div id="intro-message" aria-live="polite"></div></div><img id="peek-santa" src="https://www.freeiconspng.com/uploads/santa-claus-png-14.png" alt="Papai Noel espiando discretamente"></section>
 
 <main id="main-surprise">
 <header class="top">
