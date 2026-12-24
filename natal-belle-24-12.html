@@ -954,6 +954,18 @@ document.getElementById('show-memory').addEventListener('click',()=>{const intro
 document.getElementById('reveal-photos').addEventListener('click',()=>{const mem=document.getElementById('memory');mem.classList.add('show');document.getElementById('memory-photos').classList.add('show');document.getElementById('reveal-photos').textContent='🥹❤️ Recordação revelada!';mem.scrollIntoView({behavior:'smooth',block:'center'});for(let i=0;i<26;i++){setTimeout(()=>{const e=document.createElement('span');e.className='pop';e.textContent=['❤️','💖','✨','🎄'][Math.floor(Math.random()*4)];e.style.left=(5+Math.random()*90)+'vw';e.style.top=(35+Math.random()*45)+'vh';e.style.fontSize=(22+Math.random()*24)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)},i*55)}});
 document.querySelectorAll('.reason-card').forEach(card=>card.addEventListener('click',()=>{const opened=card.classList.toggle('opened');card.setAttribute('aria-expanded',String(opened));card.querySelector('.reason-hint').textContent=opened?'♡ guarde esse lembrete':'toque para abrir ♡';}));
 const finaleTrigger=document.getElementById('finale-trigger');if(finaleTrigger){const finaleObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){finaleObserver.disconnect();showBelleFinale();}},{root:null,rootMargin:'0px 0px -12% 0px',threshold:0});finaleObserver.observe(finaleTrigger);}
+/* Reforço para Safari/iPhone: revela a avaliação ao chegar ao fim do recado, mesmo se o observador foi criado enquanto a página estava oculta. */
+let finaleScrollFallbackDone=false;
+function checkFinaleAtEnd(){
+ if(finaleScrollFallbackDone||!finaleTrigger)return;
+ const main=document.getElementById('main-surprise');
+ if(!main||!main.classList.contains('reveal'))return;
+ const rect=finaleTrigger.getBoundingClientRect();
+ if(rect.top<=window.innerHeight*.9){finaleScrollFallbackDone=true;showBelleFinale();}
+}
+window.addEventListener('scroll',checkFinaleAtEnd,{passive:true});
+window.addEventListener('resize',checkFinaleAtEnd);
+
 function heart(){const e=document.createElement('span');e.className='heart';e.textContent=['❤️','❄️','✨','💚'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*18)+'px';e.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),11000)}
 setInterval(heart,850);
 let belleFinalShown=false;function showBelleFinale(){if(belleFinalShown)return;belleFinalShown=true;const finale=document.getElementById('belle-finale');/* Retira o painel de dentro do <main> para evitar que transformações/overflow do conteúdo prendam o position:fixed no Safari do iPhone. */document.body.appendChild(finale);document.body.classList.add('final-active');finale.scrollTop=0;finale.classList.add('show');requestAnimationFrame(()=>{finale.scrollTop=0;window.scrollTo(0,0);});}const scoreField=document.getElementById('belle-score'),scoreEmoji=document.getElementById('rating-emoji'),scoreCaption=document.getElementById('rating-caption');
