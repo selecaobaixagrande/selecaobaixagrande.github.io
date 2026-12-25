@@ -9,6 +9,7 @@
       document.body.insertBefore(header,main||document.body.firstChild);
     }
     header.classList.add('site-menu-host');
+    if((location.pathname.split('/').pop()||'index.html').toLowerCase()==='index.html')header.classList.add('site-index-menu');
     let brand=header.querySelector('.brand,.marca');
     if(!brand){
       brand=document.createElement('a');
