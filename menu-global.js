@@ -56,12 +56,7 @@
       '<a href="conquistas.html">Conquistas</a>'+
       '<a href="historia.html">Nossa história</a>'+
       '<a href="videos.html">Vídeos</a>'+
-      '<a href="parceiros.html">Parceiros</a>'+
-      '<a href="quiz-selecao.html">Quiz</a>'+
-      '<a href="museu-futebol.html">Museu Digital</a>'+
-      '<a href="mural-torcida.html">Mural da Torcida</a>'+
-      '<a href="atleta.html">Área do Atleta</a>'+
-      '<a href="comissao-tecnica.html">Comissão Técnica</a>';
+      '<a href="parceiros.html">Parceiros</a>';
 
     const activePage=page==='index.html'?'home.html':page;
     nav.querySelectorAll('a').forEach(link=>{
