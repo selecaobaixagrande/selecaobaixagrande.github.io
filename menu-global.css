@@ -9,3 +9,10 @@
 #siteMenu .menu-caption{padding:7px 12px 5px;color:#9299a6;font:800 9px/1.2 Inter,Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase}
 @media(max-width:760px){#siteMenuToggle{right:12px!important;width:42px!important;height:42px!important}#siteMenu{right:12px!important;width:min(290px,calc(100vw - 24px))!important}}
 @media(prefers-reduced-motion:reduce){#siteMenu,#siteMenu a,#siteMenuToggle{transition:none!important}}
+
+.site-menu-host{position:relative!important;z-index:100000!important;padding-right:68px!important}
+.site-global-header{display:flex!important;align-items:center!important;min-height:68px!important;padding:10px 68px 10px 18px!important;background:linear-gradient(110deg,rgba(20,22,28,.98),rgba(5,6,10,.98))!important;border-bottom:1px solid rgba(255,255,255,.1)!important;box-shadow:0 12px 34px rgba(0,0,0,.35)!important}
+.site-global-header .marca{display:flex!important;align-items:center!important;gap:10px!important;color:#fff!important;text-decoration:none!important;font:800 12px/1.2 Inter,Arial,sans-serif!important}
+.site-global-header .marca img{width:44px!important;height:44px!important;object-fit:contain!important}
+.site-global-header .marca span{color:#ff4658!important}
+@media(max-width:760px){.site-menu-host{padding-right:62px!important}.site-global-header{min-height:64px!important;padding:9px 62px 9px 12px!important}}
