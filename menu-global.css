@@ -16,3 +16,42 @@
 .site-index-menu{position:absolute!important;top:0!important;left:0!important;right:0!important;z-index:100000!important;background:linear-gradient(180deg,rgba(5,6,10,.88),rgba(5,6,10,.2))!important;border:0!important;box-shadow:none!important}
 @media(max-width:760px){.site-menu-host{padding-right:62px!important}#siteMenuToggle{right:12px!important;width:42px!important;height:42px!important}#siteMenu{right:12px!important;top:calc(env(safe-area-inset-top, 0px) + 68px)!important;width:min(290px,calc(100vw - 24px))!important}.site-global-header{min-height:64px!important;padding:9px 62px 9px 12px!important}}
 @media(prefers-reduced-motion:reduce){#siteMenu,#siteMenu a,#siteMenuToggle{transition:none!important}}
+
+/* Isolamento do painel global: neutraliza estilos antigos de nav das páginas */
+html body nav#siteMenu{
+  position:fixed!important;inset:auto 12px auto auto!important;
+  top:calc(env(safe-area-inset-top, 0px) + 68px)!important;
+  width:min(320px,calc(100vw - 24px))!important;
+  max-width:calc(100vw - 24px)!important;height:auto!important;
+  max-height:min(72vh,560px)!important;min-height:0!important;
+  box-sizing:border-box!important;margin:0!important;
+  padding:10px!important;display:none!important;
+  flex-direction:column!important;flex-wrap:nowrap!important;
+  align-items:stretch!important;justify-content:flex-start!important;
+  gap:5px!important;overflow-x:hidden!important;overflow-y:auto!important;
+  transform:none!important;visibility:hidden!important;opacity:0!important;
+  pointer-events:none!important;
+  background:radial-gradient(ellipse at 10% 0,rgba(212,17,46,.17),transparent 55%),linear-gradient(145deg,rgba(24,26,32,.99),rgba(7,8,12,.99))!important;
+  z-index:2147483000!important;
+}
+html body nav#siteMenu.is-open{
+  display:flex!important;inset:auto 12px auto auto!important;
+  transform:none!important;visibility:visible!important;opacity:1!important;
+  pointer-events:auto!important;
+}
+html body nav#siteMenu .menu-caption{display:block!important;position:static!important;margin:0!important;text-align:left!important}
+html body nav#siteMenu a{
+  display:flex!important;position:relative!important;flex:0 0 auto!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  min-height:44px!important;height:auto!important;box-sizing:border-box!important;
+  margin:0!important;padding:12px 14px!important;float:none!important;
+  align-items:center!important;justify-content:flex-start!important;
+  white-space:normal!important;text-align:left!important;
+  transform:none!important;visibility:visible!important;opacity:1!important;
+}
+@media(max-width:760px){
+  html body nav#siteMenu,html body nav#siteMenu.is-open{
+    right:12px!important;top:calc(env(safe-area-inset-top, 0px) + 68px)!important;
+    width:min(320px,calc(100vw - 24px))!important;
+  }
+}
