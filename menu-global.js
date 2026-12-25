@@ -70,7 +70,8 @@
       }
     });
 
-    header.append(button,nav);
+    header.append(button);
+    document.body.appendChild(nav);
     const close=({restoreFocus=false}={})=>{
       nav.classList.remove('is-open');
       button.textContent='⋮';
