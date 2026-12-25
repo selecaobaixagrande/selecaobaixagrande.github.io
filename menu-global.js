@@ -6,8 +6,7 @@
     if(!header){
       header=document.createElement('header');
       header.className='site-global-header';
-      const main=document.querySelector('main');
-      document.body.insertBefore(header,main||document.body.firstChild);
+      document.body.insertBefore(header,document.body.firstElementChild);
     }
     header.classList.add('site-menu-host');
     if(getComputedStyle(header).position==='static') header.style.position='relative';
