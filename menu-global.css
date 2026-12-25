@@ -16,3 +16,5 @@
 .site-global-header .marca img{width:44px!important;height:44px!important;object-fit:contain!important}
 .site-global-header .marca span{color:#ff4658!important}
 @media(max-width:760px){.site-menu-host{padding-right:62px!important}.site-global-header{min-height:64px!important;padding:9px 62px 9px 12px!important}}
+
+.site-index-menu{position:absolute!important;top:0!important;left:0!important;right:0!important;z-index:100000!important;background:linear-gradient(180deg,rgba(5,6,10,.88),rgba(5,6,10,.2))!important;border:0!important;box-shadow:none!important}
