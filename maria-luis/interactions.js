@@ -5,7 +5,7 @@
   const SUPABASE_KEY='sb_publishable_kRrAPOTxdN0yCZuiGg0Ruw_L3BEwDrL';
   const endpoint=SUPABASE_URL+'/rest/v1/site_interactions';
   const page=(location.pathname.split('/').pop()||'index.html').slice(0,100);
-  const clean=(value,max=2000)=>String(value||'').replace(/\\s+/g,' ').trim().slice(0,max);
+  const clean=(value,max=2000)=>String(value||'').replace(/\s+/g,' ').trim().slice(0,max);
   const save=(payload)=>{
     fetch(endpoint,{method:'POST',mode:'cors',headers:{
       apikey:SUPABASE_KEY,
