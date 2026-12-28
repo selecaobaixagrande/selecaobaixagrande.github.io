@@ -82,7 +82,63 @@ body{ text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased }
 .family-photo:hover img,.people article:hover img{transform:scale(1.035);filter:saturate(1.08)}
 @media(prefers-reduced-motion:reduce){.snowflake{animation:none!important;display:none!important}}
 @media(max-width:700px){.snowfall{opacity:.88}}
-</style></head><body><video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"><source src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/1ce9bdc0e7e7c01bca06ea82c8c02cda_720w.mp4" type="video/mp4"></video><div class="video-shade"></div><button class="music-toggle" id="musicToggle" type="button">♫ Ativar música</button><header><nav class="nav"><a class="brand" href="index.html">L<span>&</span>M.</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navlinks">☰ Páginas</button><div class="navlinks" id="navlinks"><a href="index.html">Início</a><a href="historia.html">História</a><a href="familia.html">Família</a><a href="casal.html">Casal</a><a href="quiz.html">Quiz</a><a href="carta.html">Mensagem</a></div></nav></header><main><div class="hero"><div class="kicker">Capítulo especial</div><h1>Nossa história</h1><p>Nem tudo é perfeito — e é isso que torna a história de vocês única.</p></div><div class="content"><div class="feature"><div class="heart">♡</div><h2>Dois jeitos, uma caminhada.</h2><p>Entre conversas, brincadeiras, desafios e reconciliações, vocês constroem lembranças que ficam.</p><p>Que venham muitos capítulos felizes!</p></div><div style="text-align:center"><a class="back" href="index.html">← Voltar ao início</a></div></div></main><footer class="foot">FEITO COM CARINHO · LUÍS & MARIA ♡</footer><script>const pageMenu=document.getElementById('menu');const pageLinks=document.getElementById('navlinks');pageMenu.setAttribute('aria-expanded','false');pageMenu.addEventListener('click',()=>{const open=pageLinks.classList.toggle('open');pageMenu.setAttribute('aria-expanded',String(open));pageMenu.textContent=open?'✕ Fechar':'☰ Páginas';});pageLinks.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')===location.pathname.split('/').pop())a.setAttribute('aria-current','page');a.addEventListener('click',()=>{pageLinks.classList.remove('open');pageMenu.setAttribute('aria-expanded','false');pageMenu.textContent='☰ Páginas';});});const joke=document.getElementById('joke');if(joke){const lines=['Luís: “Eu ia ajudar… estava só criando suspense.”','Maria: “Você ouviu?” Luís: “Ouvi até o que você não falou.”','O segredo é conversar. E lembrar onde deixou o carregador.'];joke.onclick=()=>document.getElementById('jokeout').textContent=lines[Math.floor(Math.random()*lines.length)]}document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{document.getElementById('result').textContent=b.dataset.ok==='1'?'Acertou! Essa é a resposta mais bonita. ♡':'Quase! Amor e respeito vêm primeiro. ♡';document.querySelectorAll('[data-ok]').forEach(x=>x.disabled=true)});const bgVideo=document.getElementById('bgVideo');const musicToggle=document.getElementById('musicToggle');bgVideo.play().catch(()=>{});musicToggle.addEventListener('click',async()=>{try{if(bgVideo.muted){bgVideo.muted=false;bgVideo.volume=.85;await bgVideo.play();musicToggle.textContent='♫ Música ligada';}else{bgVideo.muted=true;musicToggle.textContent='♫ Ativar música';}}catch(e){bgVideo.muted=true;musicToggle.textContent='Toque para ativar ♫';}});</script>
+</style></head><body><video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"><source src="https://raw.githubusercontent.com/selecaobaixagrande/selecaobaixagrande.github.io/main/1ce9bdc0e7e7c01bca06ea82c8c02cda_720w.mp4" type="video/mp4"></video><div class="video-shade"></div><button class="music-toggle" id="musicToggle" type="button">♫ Ativar música</button><header><nav class="nav"><a class="brand" href="index.html">L<span>&</span>M.</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navlinks">☰ Páginas</button><div class="navlinks" id="navlinks"><a href="index.html">Início</a><a href="historia.html">História</a><a href="familia.html">Família</a><a href="casal.html">Casal</a><a href="quiz.html">Quiz</a><a href="carta.html">Mensagem</a></div></nav></header><main><div class="hero"><div class="kicker">Capítulo especial</div><h1>Nossa história</h1><p>Nem tudo é perfeito — e é isso que torna a história de vocês única.</p></div>
+<style>
+.story-wrap{max-width:860px;margin:0 auto}
+.story-intro{font:italic 19px/1.8 Georgia,serif;color:#fff0f5;text-align:center;max-width:700px;margin:0 auto 28px}
+.story-card{position:relative;overflow:hidden;background:rgba(255,249,247,.96);color:#39212d;border:1px solid #f6d9e2;border-radius:24px;padding:clamp(24px,5vw,46px);box-shadow:0 22px 65px #08030877}
+.story-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#8f3458,#d987a4,#e8c994)}
+.story-timeline{position:relative;margin:30px 0 8px;padding:0 0 0 28px;border-left:2px solid #e8b9ca}
+.story-step{position:relative;margin:0 0 30px}
+.story-step:last-child{margin-bottom:4px}
+.story-step:before{content:"♡";position:absolute;left:-43px;top:0;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#9d4567;color:#fff;font-size:16px;box-shadow:0 0 0 5px #f7e5eb}
+.story-step .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#9d4567;margin:0 0 5px}
+.story-step h2{font:700 clamp(21px,3.5vw,27px)/1.25 Georgia,serif;color:#51243a;margin:0 0 8px}
+.story-step p{font-size:16px;line-height:1.85;color:#49343e;margin:0}
+.story-highlight{margin:28px 0 0;padding:22px;border-radius:17px;background:linear-gradient(135deg,#f7e4eb,#fff5f1);text-align:center}
+.story-highlight p{font:italic 20px/1.65 Georgia,serif;color:#74334f;margin:0}
+.story-sign{margin:25px 0 0;text-align:center;color:#8d3d5d;font:italic 22px Georgia,serif}
+.story-sign span{display:block;font:12px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#9a7483;margin-top:8px}
+@media(max-width:600px){.story-intro{font-size:17px}.story-card{padding:27px 20px}.story-step p{font-size:15px}.story-timeline{padding-left:23px}.story-step:before{left:-38px}}
+</style>
+<div class="content story-wrap">
+ <p class="story-intro">Toda história de amor tem um começo. A deles começou com uma amiga levando um recado, uma resposta inesperada e um beijo que mudou tudo. ♡</p>
+ <article class="story-card">
+  <div class="heart">♡</div>
+  <h2 style="text-align:center">Como tudo começou</h2>
+  <p style="text-align:center;color:#775b67;font-size:15px">Uma história com timidez, insistência do destino e um amigo que ajudou a aproximar dois corações.</p>
+  <div class="story-timeline">
+   <section class="story-step">
+    <p class="eyebrow">O primeiro sentimento</p>
+    <h2>Quando Maria começou a gostar de Luís</h2>
+    <p>Foi na época da escola que tudo começou a ganhar um significado especial. Maria começou a gostar de Luís, mas, em vez de falar diretamente com ele, resolveu pedir ajuda a uma amiga para descobrir se ele também aceitaria ficar com ela.</p>
+   </section>
+   <section class="story-step">
+    <p class="eyebrow">O recado</p>
+    <h2>Um “não” que não encerrou a história</h2>
+    <p>A amiga foi conversar com Luís e voltou contando que ele tinha dito não. Mas havia um detalhe: Luís explicou que Maria precisava perguntar diretamente a ele. Se ela tivesse coragem de chegar e conversar, ele iria pensar.</p>
+   </section>
+   <section class="story-step">
+    <p class="eyebrow">O empurrãozinho</p>
+    <h2>Vinícius entrou em cena</h2>
+    <p>Maria acabou não fazendo aquela pergunta naquele momento. O tempo passou, até que Vinícius, melhor amigo de Luís, resolveu dar uma força para aproximar os dois. E parece que o plano deu certo!</p>
+   </section>
+   <section class="story-step">
+    <p class="eyebrow">O primeiro beijo</p>
+    <h2>Quando os dois finalmente se beijaram</h2>
+    <p>Luís beijou Maria, Maria beijou Luís — e aquele momento virou uma lembrança especial no começo da história dos dois. Às vezes, uma pequena coragem e uma ajudinha de um amigo mudam o rumo de tudo.</p>
+   </section>
+   <section class="story-step">
+    <p class="eyebrow">A família que construíram</p>
+    <h2>De dois, a família cresceu</h2>
+    <p>Hoje, Luís e Maria têm um menino de 2 anos e uma menina de 1 ano. Uma família cheia de vida, carinho, descobertas e momentos que ficam para sempre. E, pelo que você contou, os dois gostam muito um do outro e dos pequenos. ❤️</p>
+   </section>
+  </div>
+  <div class="story-highlight"><p>“Tudo começou com um recado que quase ficou pelo caminho. Hoje, essa história tem dois pequenos capítulos correndo pela casa.”</p></div>
+  <p class="story-sign">E a história continua… <span>Luís & Maria · com carinho</span></p>
+ </article>
+ <div style="text-align:center"><a class="back" href="index.html">← Voltar ao início</a></div>
+</div></main><footer class="foot">FEITO COM CARINHO · LUÍS & MARIA ♡</footer><script>const pageMenu=document.getElementById('menu');const pageLinks=document.getElementById('navlinks');pageMenu.setAttribute('aria-expanded','false');pageMenu.addEventListener('click',()=>{const open=pageLinks.classList.toggle('open');pageMenu.setAttribute('aria-expanded',String(open));pageMenu.textContent=open?'✕ Fechar':'☰ Páginas';});pageLinks.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')===location.pathname.split('/').pop())a.setAttribute('aria-current','page');a.addEventListener('click',()=>{pageLinks.classList.remove('open');pageMenu.setAttribute('aria-expanded','false');pageMenu.textContent='☰ Páginas';});});const joke=document.getElementById('joke');if(joke){const lines=['Luís: “Eu ia ajudar… estava só criando suspense.”','Maria: “Você ouviu?” Luís: “Ouvi até o que você não falou.”','O segredo é conversar. E lembrar onde deixou o carregador.'];joke.onclick=()=>document.getElementById('jokeout').textContent=lines[Math.floor(Math.random()*lines.length)]}document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{document.getElementById('result').textContent=b.dataset.ok==='1'?'Acertou! Essa é a resposta mais bonita. ♡':'Quase! Amor e respeito vêm primeiro. ♡';document.querySelectorAll('[data-ok]').forEach(x=>x.disabled=true)});const bgVideo=document.getElementById('bgVideo');const musicToggle=document.getElementById('musicToggle');bgVideo.play().catch(()=>{});musicToggle.addEventListener('click',async()=>{try{if(bgVideo.muted){bgVideo.muted=false;bgVideo.volume=.85;await bgVideo.play();musicToggle.textContent='♫ Música ligada';}else{bgVideo.muted=true;musicToggle.textContent='♫ Ativar música';}}catch(e){bgVideo.muted=true;musicToggle.textContent='Toque para ativar ♫';}});</script>
 <script>
 (()=> {
  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
