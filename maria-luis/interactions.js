@@ -16,7 +16,7 @@
   };
   document.addEventListener('click',(event)=>{
     const button=event.target.closest('main button');
-    if(!button || button.disabled) return;
+    if(!button) return;
     const scope=button.closest('.quiz-question,.game,.feature,.story-card,.people article')||button.parentElement;
     const title=scope?.querySelector('h2,h3');
     const label=clean(button.innerText||button.textContent,500);
