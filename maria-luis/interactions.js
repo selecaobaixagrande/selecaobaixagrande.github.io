@@ -6,13 +6,23 @@
   const endpoint=SUPABASE_URL+'/rest/v1/site_interactions';
   const page=(location.pathname.split('/').pop()||'index.html').slice(0,100);
   const clean=(value,max=2000)=>String(value||'').replace(/\s+/g,' ').trim().slice(0,max);
-  const save=(payload)=>{
-    fetch(endpoint,{method:'POST',mode:'cors',headers:{
-      apikey:SUPABASE_KEY,
-      Authorization:'Bearer '+SUPABASE_KEY,
-      'Content-Type':'application/json',
-      Prefer:'return=minimal'
-    },body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
+  const save=async(payload)=>{
+    try {
+      const response=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',headers:{
+        apikey:SUPABASE_KEY,
+        'Content-Type':'application/json',
+        Prefer:'return=minimal'
+      },body:JSON.stringify(payload),keepalive:true});
+      if(!response.ok){
+        const reason=await response.text().catch(()=> '');
+        console.error('[Luís & Maria] Supabase recusou o registro:',response.status,reason);
+        return false;
+      }
+      return true;
+    } catch(error) {
+      console.error('[Luís & Maria] Falha ao enviar registro ao Supabase:',error);
+      return false;
+    }
   };
   // Registra cada abertura de página com um identificador anônimo persistente neste navegador.
   let visitorId='';
