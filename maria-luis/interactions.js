@@ -14,6 +14,21 @@
       Prefer:'return=minimal'
     },body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
   };
+  // Registra cada abertura de página com um identificador anônimo persistente neste navegador.
+  let visitorId='';
+  try {
+    visitorId=localStorage.getItem('maria_luis_visitor_id')||'';
+    if(!visitorId){
+      visitorId=(window.crypto?.randomUUID?.()||('visitante-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)));
+      localStorage.setItem('maria_luis_visitor_id',visitorId);
+    }
+  } catch (_) {
+    visitorId=window.crypto?.randomUUID?.()||('visita-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10));
+  }
+  save({page,interaction:'Visita ao site',question:'Abertura da página',answer:visitorId,
+    details:{event:'page_view',visitor_id:visitorId,page_title:clean(document.title,200),
+      visited_at:new Date().toISOString()}});
+
   document.addEventListener('click',(event)=>{
     const button=event.target.closest('main button');
     if(!button) return;
