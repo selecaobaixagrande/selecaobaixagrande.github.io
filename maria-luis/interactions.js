@@ -35,9 +35,22 @@
   } catch (_) {
     visitorId=window.crypto?.randomUUID?.()||('visita-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10));
   }
-  save({page,interaction:'Visita ao site',question:'Abertura da página',answer:visitorId,
-    details:{event:'page_view',visitor_id:visitorId,page_title:clean(document.title,200),
-      visited_at:new Date().toISOString()}});
+  // Abertura da página: aguarda a página estabilizar e tenta novamente se a rede falhar.
+  // Evita repetir o mesmo page_view ao voltar do cache do navegador.
+  let pageViewSaved=false;
+  let pageViewAttempt=0;
+  const recordPageView=async()=>{
+    if(pageViewSaved || pageViewAttempt>=3) return;
+    pageViewAttempt++;
+    const ok=await save({page,interaction:'Visita ao site',question:'Abertura da página',answer:visitorId,
+      details:{event:'page_view',visitor_id:visitorId,page_title:clean(document.title,200),
+        visited_at:new Date().toISOString(),attempt:pageViewAttempt}});
+    if(ok){pageViewSaved=true;return;}
+    if(pageViewAttempt<3) window.setTimeout(recordPageView,1500*pageViewAttempt);
+  };
+  window.addEventListener('pageshow',()=>{window.setTimeout(recordPageView,300);},{once:true});
+  if(document.readyState==='complete') window.setTimeout(recordPageView,300);
+  else window.addEventListener('load',()=>window.setTimeout(recordPageView,300),{once:true});
 
   document.addEventListener('click',(event)=>{
     const button=event.target.closest('main button');
